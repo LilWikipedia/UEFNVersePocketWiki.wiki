@@ -1,0 +1,1 @@
+_taken from https://dev.epicgames.com/documentation/en-us/uefn/verse-code-style-guide-in-unreal-editor-for-fortnite_
