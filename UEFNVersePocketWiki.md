@@ -15,7 +15,7 @@ This guide provides recommendations, but ultimately the choice is up to your tea
 
 ## [1. Common Naming Patterns](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/1.-Common-Naming-Patterns)
 ## [2. Names](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/2.-Names)
-## 3. Formatting
+## [3. Formatting](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/3.-Formatting)
 ## 4. Functions
 ## 5. Failure Checks
 ## 6. Encapsulation
