@@ -12,7 +12,7 @@ This guide provides a set of recommended standards for writing consistent code t
 This guide provides recommendations, but ultimately the choice is up to your team.
 
 ## [1. Common Naming Patterns](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/1.-Common-Naming-Patterns)
-## 2. Names
+## [2. Names](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/2.-Names)
 ## 3. Formatting
 ## 4. Functions
 ## 5. Failure Checks
