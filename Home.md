@@ -37,7 +37,3 @@ This guide provides recommendations, but ultimately the choice is up to your tea
 * [Verse Scripting on the Epic Games Dev Community Forums](https://forums.unrealengine.com/tags/c/development-discussion/programming-scripting/148/fortnite/l/latest)
 
 ***
-# License
-
-Use of the Unreal Engine, Unreal Editor for Fortnite and Verse is governed by
-the terms of the Unreal® Engine [End User License Agreement](https://www.unrealengine.com/eula).
