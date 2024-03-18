@@ -1,6 +1,11 @@
 ![verse-icon](https://github.com/LilWikipedia/UEFNVersePocketWiki/assets/78571191/a894c872-b4e0-492e-b7dd-2c79dc971abe)
 ![uefnicon](https://github.com/LilWikipedia/UEFNVersePocketWiki/assets/78571191/fe7cbe1e-1b77-49b4-b4aa-a6c6866882ce)
 ![fortnite icon 256](https://github.com/LilWikipedia/UEFNVersePocketWiki/assets/78571191/16c1ae8d-0299-4f94-81dd-8c8997188c76)
+***
+
+# [TABLE OF CONTENTS](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Table-of-Contents)
+
+***
 
 ## Official Verse Documentation
 
