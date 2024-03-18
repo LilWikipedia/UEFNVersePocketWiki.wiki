@@ -22,4 +22,3 @@ This guide provides recommendations, but ultimately the choice is up to your tea
 ## 9. Attributes
 ## 10. Import Expressions
 ***
-_taken from https://dev.epicgames.com/documentation/en-us/uefn/verse-code-style-guide-in-unreal-editor-for-fortnite_
