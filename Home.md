@@ -19,7 +19,7 @@ This guide provides recommendations, but ultimately the choice is up to your tea
 ## [4. Functions](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/4.-Functions)
 ## [5. Failure Checks](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/5.-Failure-Checks)
 ## [6. Encapsulation](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/6.-Encapsulation)
-## 7. Events
+## [7. Events](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/7.-Events)
 ## 8. Concurrency
 ## 9. Attributes
 ## 10. Import Expressions
