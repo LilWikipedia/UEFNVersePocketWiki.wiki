@@ -10,3 +10,5 @@ Such content belongs to EPIC GAMES_
 _Verse icon, UEFN, UEFN icon, Unreal Engine, Unreal Engine logo, Fortnite, & Fortnite icon are property of EPIC GAMES_
 
 **This github is not maintained or endorsed by EPIC GAMES.** It is made for educational purposes only.
+
+This wiki was compiled by [Lil Wikipedia](https://allmylinks.com/lilwikipedia)
