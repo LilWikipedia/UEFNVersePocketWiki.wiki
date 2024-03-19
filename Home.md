@@ -24,7 +24,7 @@
 ## [7. Events](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/7.-Events)
 ## [8. Concurrency](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/8.-Concurrency)
 ## [9. Attributes](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/9.-Attributes)
-## [10. Import Expressions/Modules](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Import-Expressions-Modules)
+## [Importing Expressions or Modules](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Importing-Expressions-or-Modules)
 ***
 
 
