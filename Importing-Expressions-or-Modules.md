@@ -1,4 +1,4 @@
-## 10.1 Sort Import Expressions Alphabetically
+## Sort Import Expressions Alphabetically
 
 * For example:
 
