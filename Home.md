@@ -21,7 +21,7 @@ This guide provides recommendations, but ultimately the choice is up to your tea
 ## [6. Encapsulation](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/6.-Encapsulation)
 ## [7. Events](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/7.-Events)
 ## [8. Concurrency](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/8.-Concurrency)
-## 9. Attributes
+## [9. Attributes](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/9.-Attributes)
 ## 10. Import Expressions
 ***
 
