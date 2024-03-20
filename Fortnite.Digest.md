@@ -230,7 +230,7 @@
 
 ***
 
-# Devices
+# creative_devices
 
 * Animation<public> := module:
 
