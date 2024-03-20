@@ -1,4 +1,4 @@
-## `UI<public>`
+## UI
 
 * Button with text message common base class. Displays a button with a custom message string.
 
@@ -230,7 +230,7 @@
 
 ***
 
-## `Devices<public>`
+# Devices
 
 * Animation<public> := module:
 
@@ -261,7 +261,7 @@
        
 * Convenience interpolation modes. These built in modes are based on the [CSS animation standard](https://www.w3.org/TR/css-easing-1/)
 
-## InterpolationTypes<public>
+* InterpolationTypes<public>
 
 * Convenience interpolation modes. These built in modes are based on the [CSS animation standard](https://www.w3.org/TR/css-easing-1/)
 
@@ -420,12 +420,12 @@
 `(Prop:creative_prop).GetAnimationController<public>()<transacts><decides>:animation_controller = external {}`
 
 
-##  creative_device<native><public> := class<concrete>(creative_object_interface):
+##  creative_device
+
+`creative_device<native><public> := class<concrete>(creative_object_interface):`
 
 * Inherit from this to create a custom creative device. Inherited classes will appear in the UEFN content browser the next time Verse compiles. Instances of your derived `creative_device` can then be placed in the island by dragging them from the content browser into the scene.
     
-`creative_device<native><public> := class<concrete>(creative_object_interface):`
-        
 * Override to add custom logic when the game experience begins.
         
 `OnBegin<native_callable><public>()<suspends>:void = external {}`
@@ -612,11 +612,13 @@
         
 `WillNotReachDestination`
     
-## Patchwork<public>
+## patchwork_device
 
-* Base class for all Patchwork devices.
+
         
 `patchwork_device<public> := class<concrete>(creative_device_base):`
+
+* Base class for all Patchwork devices.
             
 * Enables this device.
             
@@ -682,7 +684,7 @@
         
 `note_sequencer_device<public> := class<concrete><final>(patchwork_device):`
 
-## player_spawner_device<public>
+## player_spawner_device
 
 `player_spawner_device<public> := class<concrete><final>(creative_device_base):`
         
@@ -916,14 +918,14 @@
 
 * Used to update the camera’s current viewpoint and rotation based on a fixed angle
     
-* Used to update the camera’s current viewpoint and rotation based on a fixed point.
-    
 `gameplay_camera_fixed_point_device<public> := class<concrete><final>(gameplay_camera_device):`
 
-* Used to update the camera’s current viewpoint and rotation based on current camera mode.
-    
+* Used to update the camera’s current viewpoint and rotation based on a fixed point.
+
 `gameplay_camera_device<public> := class<abstract><epic_internal>(creative_device_base):`
-        
+
+* Used to update the camera’s current viewpoint and rotation based on current camera mode.
+
 * Enables or Disables this device.
         
 `Enable<public>():void = external {}`
@@ -954,10 +956,10 @@
 
 ## gameplay_controls_device
 
+`gameplay_controls_device<public> := class<abstract><epic_internal>(creative_device_base):`
+
 * Used to update the gameplay controls scheme based on current control mode.
     
-`gameplay_controls_device<public> := class<abstract><epic_internal>(creative_device_base):`
-        
 * Enables or disables this device.
        
 `Enable<public>():void = external {}`
@@ -1016,7 +1018,7 @@
 
 * Used to apply Post Process Effects to players through the creative device rather than a Post Process Volume.
    
-*Signaled when a blend in event has finished. Sends the `agent` that used this device.
+* Signaled when a blend in event has finished. Sends the `agent` that used this device.
         
 `BlendingInCompleteEvent<public>:listenable(?agent) = external {}`
 
