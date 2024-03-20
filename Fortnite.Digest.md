@@ -1,4 +1,4 @@
-# UI
+# ui
 
 * Button with text message common base class. Displays a button with a custom message string.
 
