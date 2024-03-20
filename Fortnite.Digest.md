@@ -232,7 +232,7 @@
 
 ## `Devices<public>`
 
-### Animation<public> := module:
+* Animation<public> := module:
 
 * Module import path: `/Fortnite.com/Devices/Animation`
 
@@ -259,9 +259,9 @@
 `Y1<native><public>:float = external {}`
 
        
-* Convenience interpolation modes. These built in modes are based on the CSS animation standard: https://www.w3.org/TR/css-easing-1/
+* Convenience interpolation modes. These built in modes are based on the [CSS animation standard](https://www.w3.org/TR/css-easing-1/)
 
-### InterpolationTypes<public> := module:
+## InterpolationTypes<public>
 
 * Convenience interpolation modes. These built in modes are based on the [CSS animation standard](https://www.w3.org/TR/css-easing-1/)
 
@@ -506,440 +506,602 @@
     
 `GetCreativeObjectsWithTags<native><public>(SearchCriteria:tag_search_criteria)<transacts>:[]creative_object_interface`
 
-    # Returns a queryable `tag_view` which can be used to query the tags on `CreativeObject`.
-    (CreativeObject:creative_object_interface).GetTags<native><public>():tag_view
-
-    # Returns the `fort_playspace` that `CreativeObject` belongs to.
-    (CreativeObject:creative_object_interface).GetPlayspace<native><public>()<transacts>:fort_playspace
-
-    # A Fortnite prop that has been placed or spawned in the island.
-    creative_prop<native><public> := class<concrete><final>(creative_object, invalidatable):
-        # Destroys the `creative_prop` and remove it from the island.
-        Dispose<native><override>():void
-
-        # Succeeds if this object has not been disposed of either via `Dispose()` or through an external system.
-        IsValid<native><override>()<transacts><decides>:void
-
-        # Changes the Mesh used by this instance.
-        SetMesh<native><public>(Mesh:mesh)<transacts>:void
-
-        # Changes the Material of the Mesh used by this instance. Optionally can specify which Mesh element index to apply the material to, otherwise defaults to the 0 (default) Mesh element
-        SetMaterial<native><public>(Material:material, ?Index:int = external {})<transacts>:void
-
-        # Shows the `creative_prop` in the world and enable collisions.
-        Show<native><public>()<transacts>:void
-
-        # Hides the `creative_prop` in the world and disable collisions.
-        Hide<native><public>()<transacts>:void
-
-    # Asset used to spawn `creative_prop` instances.
-    creative_prop_asset<native><public> := class<computes><concrete><final><epic_internal>:
-
-    # A default asset to be used when creating an editor-specified `creative_prop_asset` variable.
-    DefaultCreativePropAsset<public>:creative_prop_asset = external {}
-
-    # Results for `SpawnProp`.
-    spawn_prop_result<native><public> := enum:
-        # Success.
-        Ok
-        # An unknown error occurred. If this happens frequently, contact Epic support.
-        UnknownError
-        # The spawn point contains NaN or Inf.
-        InvalidSpawnPoint
-        # The spawn point is outside the island's boundaries.
-        SpawnPointOutOfBounds
-        # The asset is not a valid `creative_prop`.
-        InvalidAsset
-        # More props have been spawned than are permitted by the island's rules (currently 100 per script device and 200 total per island).
-        TooManyProps
-
-    # Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm.
-    # Returns tuple:
-    #  0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
-    #  1: Success or failure results.
-    SpawnProp<native><public>(Asset:creative_prop_asset, Position:vector3, Rotation:rotation)<transacts>:tuple(?creative_prop, spawn_prop_result)
-
-    # Spawns a `creative_prop` at the specified `Transform`. `Units are in cm.
-    # Returns tuple:
-    #  0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
-    #  1: Success or failure results.
-    SpawnProp<native><public>(Asset:creative_prop_asset, Transform:transform)<transacts>:tuple(?creative_prop, spawn_prop_result)
-
-    # Payload of `device_event_ai_interaction`.
-    device_ai_interaction_result<native><public> := struct<epic_internal>:
-        # Optional agent that triggered the interaction
-        Source<native><public>:?agent
-
-        # Optional agent targeted by `Source`.
-        Target<native><public>:?agent
-
-    # Results for `MoveTo`.
-    move_to_result<public> := enum:
-        # The destination has been reached.
-        DestinationReached
-        # The destination will not be reached. See debug log in UEFN for more info.
-        WillNotReachDestination
-    Patchwork<public> := module:
-        # Base class for all Patchwork devices.
-        patchwork_device<public> := class<concrete>(creative_device_base):
-            # Enables this device.
-            Enable<public>():void = external {}
-
-            # Disables this device.
-            Disable<public>():void = external {}
-
-        # Define shared settings for Patchwork devices.
-        music_manager_device<public> := class<concrete><final>(patchwork_device):
-
-        # Apply a distortion effect to Patchwork audio inputs.
-        distortion_effect_device<public> := class<concrete><final>(patchwork_device):
-
-        # Modify a setting on another Patchwork device in a regularly repeating pattern.
-        lfo_modulator_device<public> := class<concrete><final>(patchwork_device):
-
-        # Turn Patchwork note inputs into audio using instrument samples.
-        instrument_player_device<public> := class<concrete><final>(patchwork_device):
-
-        # Output Patchwork audio for players to hear.
-        speaker_device<public> := class<concrete><final>(patchwork_device):
-
-        # Create drum note patterns for Patchwork devices.
-        drum_sequencer_device<public> := class<concrete><final>(patchwork_device):
-
-        # Send events to devices based on Patchwork note inputs.
-        note_trigger_device<public> := class<concrete><final>(patchwork_device):
-
-        # Apply an echo effect to Patchwork audio inputs.
-        echo_effect_device<public> := class<concrete><final>(patchwork_device):
-
-        # Turn Patchwork note inputs into audio using drum samples.
-        drum_player_device<public> := class<concrete><final>(patchwork_device):
-
-        # Modify a setting on another Patchwork device when triggered.
-        value_setter_device<public> := class<concrete><final>(patchwork_device):
-
-        # Transpose Patchwork note inputs to follow a chord progression.
-        note_progressor_device<public> := class<concrete><final>(patchwork_device):
-
-        # Turn Patchwork note inputs into audio using customizable sound synthesis.
-        omega_synthesizer_device<public> := class<concrete><final>(patchwork_device):
-
-        # Modify a setting on another Patchwork device in steps over time.
-        step_modulator_device<public> := class<concrete><final>(patchwork_device):
-
-        # Create melodic note patterns for Patchwork devices.
-        note_sequencer_device<public> := class<concrete><final>(patchwork_device):
-
-    using {/Verse.org/Simulation}
-    # Used to spawn an `agent` on an island. Use multiple `player_spawner_device`s to spawn multiple `agent`s.
-    player_spawner_device<public> := class<concrete><final>(creative_device_base):
-        # Signaled when an `agent` is spawned from this device.
-        # Sends the `agent` that spawned.
-        SpawnedEvent<public>:listenable(agent) = external {}
-
-        # Enables this device.
-        Enable<public>():void = external {}
-
-        # Disables this device.
-        Disable<public>():void = external {}
-
-    # Used to relay `agent` statistics to other devices and `agent`s. Can transmit statistics such as elimination count, eliminated count, or scores when certain conditions are met. Can also project a hologram of the `agent` and display text that can be altered in various positions and curvatures.
-    player_reference_device<public> := class<concrete><final>(creative_device_base):
-        # Signaled when this device is activated.
-        # Sends the `agent` stored in the device.
-        ActivatedEvent<public>:listenable(agent) = external {}
-
-        # Signaled when a stat tracked by this device is updated.
-        # Sends the `agent` stored in the device.
-        TrackedStatChangedEvent<public>:listenable(agent) = external {}
-
-        # Signaled when the `agent` tracked by this device is updated.
-        # Sends the new `agent` stored in the device.
-        AgentUpdatedEvent<public>:listenable(agent) = external {}
-
-        # Signaled when the `agent` tracked by this fails to be updated.
-        # Sends the `agent` that attempted to be stored in this device.
-        AgentUpdateFailsEvent<public>:listenable(agent) = external {}
-
-        # Signaled when the `agent` tracked by this device is replaced.
-        # Sends the new `agent` stored in the device.
-        AgentReplacedEvent<public>:listenable(agent) = external {}
-
-        # Enables this device.
-        Enable<public>():void = external {}
-
-        # Disables this device.
-        Disable<public>():void = external {}
-
-        # Ends the round/game.
-        Activate<public>():void = external {}
-
-        # Registers `Agent` as the `agent` being tracked by this device.
-        Register<public>(Agent:agent):void = external {}
-
-        # Clears the state of this device.
-        Clear<public>():void = external {}
-
-        # Is true when `Agent` is the player being referenced by the device.
-        IsReferenced<public>(Agent:agent)<transacts><decides>:void = external {}
-
-        # Returns the `agent` currently referenced by the device.
-        GetAgent<public>():?agent = external {}
-
-        # Returns the stat value that this device is currently tracking
-        GetStatValue<public>():int = external {}
-
-    # Used to select, spawn, and configure a skeletal mesh to play a specific animation.
-    animated_mesh_device<public> := class<concrete><final>(creative_device_base):
-        # Starts or resumes playback of the animation.
-        Play<public>():void = external {}
-
-        # Pauses playback of the animation.
-        Pause<public>():void = external {}
-
-        # Starts or resumes reverse playback of the animation.
-        PlayReverse<public>():void = external {}
-
-    # Used to create a customizable turret that can search for nearby targets.
-    automated_turret_device<public> := class<concrete><final>(creative_device_base):
-        # Triggers when someone enters the activation radius while nobody else is there.
-        # Sends the activating `agent`. If the activator is a non-agent then `false` is returned.
-        ActivatedEvent<public>:listenable(?agent) = external {}
-
-        # Triggers when the turret is damaged.
-        # Sends the triggering `agent`. If the activator is a non-agent then `false` is returned.
-        DamagedEvent<public>:listenable(?agent) = external {}
-
-        # Triggers when the turret is destroyed.
-        # Sends the triggering `agent`. If the activator is a non-agent then `false` is returned.
-        DestroyedEvent<public>:listenable(?agent) = external {}
-
-        # Triggers when the turret finds a target.
-        # Sends the `agent` that was found.
-        TargetFoundEvent<public>:listenable(agent) = external {}
-
-        # Triggers when the turret loses a target.
-        # Sends the `agent` that was lost.
-        TargetLostEvent<public>:listenable(agent) = external {}
-
-        # Enables the turret to rotate, target, and track.
-        Enable<public>():void = external {}
-
-        # Disables the turret, causing it to close and ignore its activation radius.
-        Disable<public>():void = external {}
-
-        # Set the turret to the Default Team.
-        #  * Only usable if `Possible Targets` is not set to `Everyone`.
-        UseDefaultTeam<public>():void = external {}
-
-        # Set the turret to the Wildlife & Creatures team.
-        #  * Only usable if `Possible Targets` is not set to `Everyone`.
-        UseTeamWildlifeAndCreatures<public>():void = external {}
-
-        # Set the turret to the same team as the supplied `Agent`.
-        #  * Only usable if `Possible Targets` is not set to `Everyone`.
-        SetTeam<public>(Agent:agent):void = external {}
-
-        # Set the supplied `Agent` as the turret's target.
-        #  * The target will only change if `Agent` is within the activation radius, has direct line-of-sight to the turret,
-        # is on a targetable team as determined by `Possible Targets`, and is not Down But Not Out.
-        SetTarget<public>(Agent:agent):void = external {}
-
-    # Used to trigger level sequences that allow coordination of cinematic animation, transformation, and audio tracks.
-    cinematic_sequence_device<public> := class<concrete><final>(creative_device_base):
-        # Signaled when the sequence is stopped.
-        StoppedEvent<public>:listenable(tuple()) = external {}
-
-        # Plays the sequence. This will only work when the device is set to *Everyone*
-        Play<public>():void = external {}
-
-        # Plays the sequence. An instigating 'Agent' is required when the device is set to anything except *Everyone*.
-        Play<public>(Agent:agent):void = external {}
-
-        # Stops the sequence.
-        Stop<public>():void = external {}
-
-        # Stops the sequence. An instigating 'Agent' is required when the device is set to anything except *Everyone*.
-        Stop<public>(Agent:agent):void = external {}
-
-        # Go to the end and stop the sequence.
-        GoToEndAndStop<public>():void = external {}
-
-        # Go to the end and stop the sequence. An instigating 'Agent' is required when the device is set to anything except *Everyone*.
-        GoToEndAndStop<public>(Agent:agent):void = external {}
-
-        # Pauses the sequence.
-        Pause<public>():void = external {}
-
-        # Pauses the sequence. An instigating 'Agent' is required when the device is set to anything except *Everyone*.
-        Pause<public>(Agent:agent):void = external {}
-
-        # Toggles between `Play` and `Stop`.
-        TogglePause<public>():void = external {}
-
-        # Toggles between `Play` and `Stop`. An instigating 'Agent' is required when the device is set to anything except *Everyone*.
-        TogglePause<public>(Agent:agent):void = external {}
-
-        # Set the playback position (in frames) of the sequence.
-        SetPlaybackFrame<public>(PlaybackFrame:int):void = external {}
-
-        # Returns the playback position (in frames) of the sequence.
-        GetPlaybackFrame<public>()<transacts>:int = external {}
-
-        # Set the playback position (in time/seconds) of the sequence.
-        SetPlaybackTime<public>(PlaybackTime:float):void = external {}
-
-        # Returns the playback position (in time/seconds) of the sequence.
-        GetPlaybackTime<public>()<transacts>:float = external {}
-
-        # Set the playback rate of the sequence.
-        SetPlayRate<public>(PlayRate:float):void = external {}
-
-        # Returns the playback rate of the sequence.
-        GetPlayRate<public>()<transacts>:float = external {}
-
-    # Used to update the camera’s current viewpoint and rotation based on a fixed angle.
-    gameplay_camera_fixed_angle_device<public> := class<concrete><final>(gameplay_camera_device):
-
-    # Used to update the camera’s current viewpoint and rotation based on a fixed point.
-    gameplay_camera_fixed_point_device<public> := class<concrete><final>(gameplay_camera_device):
-
-    # Used to update the camera’s current viewpoint and rotation based on current camera mode.
-    gameplay_camera_device<public> := class<abstract><epic_internal>(creative_device_base):
-        # Enables this device.
-        Enable<public>():void = external {}
-
-        # Disables this device.
-        Disable<public>():void = external {}
-
-        # Adds the camera to the `Agent`’s camera stack and pushes it to be the active camera.
-        AddTo<public>(Agent:agent):void = external {}
-
-        # Adds the camera to all `Agent`s camera stacks and pushes it to be the active camera.
-        AddToAll<public>():void = external {}
-
-        # Removes the camera from the `Agent`’s camera stack and pops from being the active camera replacing it with the next one in the stack.
-        RemoveFrom<public>(Agent:agent):void = external {}
-
-        # Removes the camera from all `Agent`s camera stacks and pops from being the active camera replacing it with the next one in the stack.
-        RemoveFromAll<public>():void = external {}
-
-    # Used to adapt the controls to the camera perspective
-    gameplay_controls_third_person_device<public> := class<concrete><final>(gameplay_controls_device):
-
-    # Used to update the gameplay controls scheme based on current control mode.
-    gameplay_controls_device<public> := class<abstract><epic_internal>(creative_device_base):
-        # Enables this device.
-        Enable<public>():void = external {}
-
-        # Disables this device.
-        Disable<public>():void = external {}
-
-        # Adds the gameplay control to the `Player`’s gameplay controls stack and pushes it to be the active control.
-        AddTo<public>(Agent:agent):void = external {}
-
-        # Adds the gameplay control to all `Agent`s gameplay controls stack and pushes it to be the active control.
-        AddToAll<public>():void = external {}
-
-        # Removes the gameplay control from the `Agent`’s gameplay controls stack and pops from being the active control replacing it with the next one in the stack.
-        RemoveFrom<public>(Agent:agent):void = external {}
-
-        # Removes the gameplay control from all `Agent`s gameplay controls stack and pops from being the active control replacing it with the next one in the stack.
-        RemoveFromAll<public>():void = external {}
-
-    # Used to allow players to select their *Class* from a *Class Selector UI*.
-    class_selector_ui_device<public> := class<concrete><final>(creative_device_base):
-        # Signaled when an `agent` selects a class.
-        # Sends the `agent` that selected a class.
-        ClassSelectedEvent<public>:listenable(agent) = external {}
-
-        # Signaled when an `agent` closes the UI.
-        # Sends the `agent` that closed the UI.
-        UIClosedEvent<public>:listenable(agent) = external {}
-
-        # Signaled when the UI is opened.
-        # Sends the `agent` that is responsible for opening the UI.
-        UIOpenedEvent<public>:listenable(agent) = external {}
-
-        # Enables this device.
-        Enable<public>():void = external {}
-
-        # Disables this device.
-        Disable<public>():void = external {}
-
-        # Show the *Class Selector UI* to `Agent`.
-        Show<public>(Agent:agent):void = external {}
-
-    # Used to apply Post Process Effects to players through the creative device rather than a Post Process Volume.
-    post_process_device<public> := class<concrete><final>(creative_device_base):
-        # Signaled when a blend in event has finished. Sends the `agent` that used this device.
-        BlendingInCompleteEvent<public>:listenable(?agent) = external {}
-
-        # Signaled when a blend out event has finished. Sends the `agent` that used this device.
-        BlendingOutCompleteEvent<public>:listenable(?agent) = external {}
-
-        # Enables this device only for the instigating `Agent`. 
-        Enable<public>(Agent:agent):void = external {}
-
-        # Enables this device for all players.
-        Enable<public>():void = external {}
-
-        # Disables this device only for the instigating `Agent`. 
-        Disable<public>(Agent:agent):void = external {}
-
-        # Disables this device for all players.
-        Disable<public>():void = external {}
-
-        # Starts blending in the post process effect to the set strength only for the instigating `Agent`. 
-        BlendIn<public>(Agent:agent):void = external {}
-
-        # Starts blending in the post process effect to the set strength for all players.
-        BlendInForAll<public>():void = external {}
-
-        # Starts blending out the post process effect to 0 strength only for the instigating `Agent`. 
-        BlendOut<public>(Agent:agent):void = external {}
-
-        # Starts blending out the post process effect to 0 strength for all players.
-        BlendOutForAll<public>():void = external {}
-
-        # Resets to the starting strength, ending any ongoing blending only for the instigating `Agent`.
-        Reset<public>(Agent:agent):void = external {}
-
-        # Resets to the starting strength, ending any ongoing blending for all players.
-        ResetForAll<public>():void = external {}
-
-    # Used to control the behavior of the map & minimap.
-    # Activation for a given `agent` can occur automatically via the device's *Activate Automatically* user option, by the `agent` entering and exiting the device's volume if using the *Activate on Trigger* user option, or via events from other devices or verse.
-    # When more than one map controller is activated for a given `agent`, the one with the highest *Map Priority* user option applies.
-    map_controller_device<public> := class<concrete><final>(creative_device_base):
-        # Adds the map controller to the provided `Agent`'s map controller stack.
-        # If multiple map controllers are active for an `agent`, the one with the highest *Map Priority* is used.
-        Activate<public>(Agent:agent):void = external {}
-
-        # Adds the map controller to all `agent`s in the experience.
-        # If multiple map controllers are active for an `agent`, the one with the highest *Map Priority* is used.
-        Activate<public>():void = external {}
-
-        # Removes the map controller from the provided `Agent`'s map controller stack.
-        # The next highest priority active map controller will be used, or if none exists, the default behavior will be restored.
-        Deactivate<public>(Agent:agent):void = external {}
-
-        # Removes the map controller from all `agent`s in the experience.
-        # The next highest priority active map controller will be used, or if none exists, the default behavior will be restored.
-        Deactivate<public>():void = external {}
-
-        # Enables the device.
-        # Enabling the device will allow it to be activated, both by incoming events, and by trigger if using *Activate on Trigger*.
-        Enable<public>():void = external {}
-
-        # Disables the device.
-        # Disabling the device will deactivate it for all `agents` in the experience, turn off the trigger functionality, and prevent it from responding to events.
-        Disable<public>():void = external {}
-
-        # Sets the *Capture Box Size* (in meters).
-        # *Capture Box Size* refers to the length and width of the area used for both the map capture image as well as the activation trigger.
-        # Value is clamped between `25.0` and `2500.0` meters. 
-        SetCaptureBoxSize<public>(Size:float):void = external {}
+* Returns a queryable `tag_view` which can be used to query the tags on `CreativeObject`.
+    
+`(CreativeObject:creative_object_interface).GetTags<native><public>():tag_view`
+
+* Returns the `fort_playspace` that `CreativeObject` belongs to.
+    
+`(CreativeObject:creative_object_interface).GetPlayspace<native><public>()<transacts>:fort_playspace`
+
+* A Fortnite prop that has been placed or spawned in the island.
+    
+`creative_prop<native><public> := class<concrete><final>(creative_object, invalidatable):`
+        
+* Destroys the `creative_prop` and remove it from the island.
+        
+`Dispose<native><override>():void`
+
+* Succeeds if this object has not been disposed of either via `Dispose()` or through an external system.
+        
+`IsValid<native><override>()<transacts><decides>:void`
+
+* Changes the Mesh used by this instance.
+        
+`SetMesh<native><public>(Mesh:mesh)<transacts>:void`
+
+* Changes the Material of the Mesh used by this instance. Optionally can specify which Mesh element index to apply the material to, otherwise defaults to the 0 (default) Mesh element
+        
+`SetMaterial<native><public>(Material:material, ?Index:int = external {})<transacts>:void`
+
+* Shows the `creative_prop` in the world and enable collisions.
+        
+`Show<native><public>()<transacts>:void`
+
+* Hides the `creative_prop` in the world and disable collisions.
+        
+`Hide<native><public>()<transacts>:void`
+
+* Asset used to spawn `creative_prop` instances.
+    
+`creative_prop_asset<native><public> := class<computes><concrete><final><epic_internal>:`
+
+* A default asset to be used when creating an editor-specified `creative_prop_asset` variable.
+    
+`DefaultCreativePropAsset<public>:creative_prop_asset = external {}`
+
+* Results for `SpawnProp`.
+`    `
+`spawn_prop_result<native><public> := enum:`
+
+
+        
+
+* The spawn point contains NaN or Inf.
+        
+`InvalidSpawnPoint`
+        
+* The spawn point is outside the island's boundaries.
+        
+`SpawnPointOutOfBounds`
+        
+* The asset is not a valid `creative_prop`.
+        
+`InvalidAsset`
+        
+* More props have been spawned than are permitted by the island's rules (currently 100 per script device and 200 total per island).
+        
+`TooManyProps`
+
+* Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm.
+    
+* Returns tuple:
+* 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+* 1: Success or failure results.
+    
+`SpawnProp<native><public>(Asset:creative_prop_asset, Position:vector3, Rotation:rotation)<transacts>:tuple(?creative_prop, spawn_prop_result)`
+
+* Spawns a `creative_prop` at the specified `Transform`. `Units are in cm.
+* Returns tuple:
+*  0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+*  1: Success or failure results.
+    
+`SpawnProp<native><public>(Asset:creative_prop_asset, Transform:transform)<transacts>:tuple(?creative_prop, spawn_prop_result)`
+
+* Payload of `device_event_ai_interaction`.
+    
+`device_ai_interaction_result<native><public> := struct<epic_internal>:`
+        
+* Optional agent that triggered the interaction
+        
+`Source<native><public>:?agent`
+
+* Optional agent targeted by `Source`.
+        
+`Target<native><public>:?agent`
+
+* Results for `MoveTo`.
+    
+`move_to_result<public> := enum:`
+        
+* The destination has been reached.
+        
+`DestinationReached`
+        
+* The destination will not be reached. See debug log in UEFN for more info.
+        
+`WillNotReachDestination`
+    
+## Patchwork<public>
+
+* Base class for all Patchwork devices.
+        
+`patchwork_device<public> := class<concrete>(creative_device_base):`
+            
+* Enables this device.
+            
+`Enable<public>():void = external {}`
+
+* Disables this device.
+            
+`Disable<public>():void = external {}`
+
+* Define shared settings for Patchwork devices.
+        
+`music_manager_device<public> := class<concrete><final>(patchwork_device):`
+
+* Apply a distortion effect to Patchwork audio inputs.
+        
+`distortion_effect_device<public> := class<concrete><final>(patchwork_device):`
+
+* Modify a setting on another Patchwork device in a regularly repeating pattern.
+        
+`lfo_modulator_device<public> := class<concrete><final>(patchwork_device):`
+
+*  Turn Patchwork note inputs into audio using instrument samples.
+        
+`instrument_player_device<public> := class<concrete><final>(patchwork_device):`
+
+* Output Patchwork audio for players to hear.
+        
+`speaker_device<public> := class<concrete><final>(patchwork_device):`
+
+* Create drum note patterns for Patchwork devices.
+        
+`drum_sequencer_device<public> := class<concrete><final>(patchwork_device):`
+
+* Send events to devices based on Patchwork note inputs.
+        
+`note_trigger_device<public> := class<concrete><final>(patchwork_device):`
+
+* Apply an echo effect to Patchwork audio inputs.
+        
+`echo_effect_device<public> := class<concrete><final>(patchwork_device):`
+
+* Turn Patchwork note inputs into audio using drum samples.
+        
+`drum_player_device<public> := class<concrete><final>(patchwork_device):`
+
+* Modify a setting on another Patchwork device when triggered.
+        
+`value_setter_device<public> := class<concrete><final>(patchwork_device):`
+
+* Transpose Patchwork note inputs to follow a chord progression.
+        
+`note_progressor_device<public> := class<concrete><final>(patchwork_device):`
+
+* Turn Patchwork note inputs into audio using customizable sound synthesis.
+        
+`omega_synthesizer_device<public> := class<concrete><final>(patchwork_device):`
+
+* Modify a setting on another Patchwork device in steps over time.
+        
+`step_modulator_device<public> := class<concrete><final>(patchwork_device):`
+
+* Create melodic note patterns for Patchwork devices.
+        
+`note_sequencer_device<public> := class<concrete><final>(patchwork_device):`
+
+## player_spawner_device<public>
+
+`player_spawner_device<public> := class<concrete><final>(creative_device_base):`
+        
+* Used to spawn an `agent` on an island. Use multiple `player_spawner_device`s to spawn multiple `agent`s.
+* Signaled when an `agent` is spawned from this device.
+
+* Sends the `agent` that spawned.
+       
+ `SpawnedEvent<public>:listenable(agent) = external {}`
+
+* Enables this device.
+        
+`Enable<public>():void = external {}`
+
+* Disables this device.
+        
+`Disable<public>():void = external {}`
+
+## player_reference_device
+
+`player_reference_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to relay `agent` statistics to other devices and `agent`s. Can transmit statistics such as elimination count, eliminated count, or scores when certain conditions are met. Can also project a hologram of the `agent` and display text that can be altered in various positions and curvatures.
+    
+* Signaled when this device is activated.
+* Sends the `agent` stored in the device.
+        
+`ActivatedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when a stat tracked by this device is updated.
+* Sends the `agent` stored in the device.
+        
+`TrackedStatChangedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the `agent` tracked by this device is updated.
+* Sends the new `agent` stored in the device.
+        
+`AgentUpdatedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the `agent` tracked by this fails to be updated.
+* Sends the `agent` that attempted to be stored in this device.
+        
+`AgentUpdateFailsEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the `agent` tracked by this device is replaced.
+* Sends the new `agent` stored in the device.
+        
+`AgentReplacedEvent<public>:listenable(agent) = external {}`
+
+* Enables or Disables this device.
+        
+`Enable<public>():void = external {}`
+`Disable<public>():void = external {}`
+
+* Ends the round/game.
+        
+`Activate<public>():void = external {}`
+
+* Registers `Agent` as the `agent` being tracked by this device.
+        
+`Register<public>(Agent:agent):void = external {}`
+
+* Clears the state of this device.
+        
+`Clear<public>():void = external {}`
+
+* Is true when `Agent` is the player being referenced by the device.
+        
+`IsReferenced<public>(Agent:agent)<transacts><decides>:void = external {}`
+
+* Returns the `agent` currently referenced by the device.
+        
+`GetAgent<public>():?agent = external {}`
+
+* Returns the stat value that this device is currently tracking
+        
+`GetStatValue<public>():int = external {}`
+
+## animated_mesh_device    
+
+`animated_mesh_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to select, spawn, and configure a skeletal mesh to play a specific animation.     
+
+* Starts or resumes playback of the animation.
+        
+`Play<public>():void = external {}`
+
+* Pauses playback of the animation.
+        
+`Pause<public>():void = external {}`
+
+* Starts or resumes reverse playback of the animation.
+        
+`PlayReverse<public>():void = external {}`
+
+* Used to create a customizable turret that can search for nearby targets.
+`automated_turret_device<public> := class<concrete><final>(creative_device_base):`
+        
+* Triggers when someone enters the activation radius while nobody else is there.
+        
+* Sends the activating `agent`. If the activator is a non-agent then `false` is returned.
+        
+`ActivatedEvent<public>:listenable(?agent) = external {}`
+
+* Triggers when the turret is damaged.
+* Sends the triggering `agent`. If the activator is a non-agent then `false` is returned.
+        
+`DamagedEvent<public>:listenable(?agent) = external {}`
+
+* Triggers when the turret is destroyed.
+* Sends the triggering `agent`. If the activator is a non-agent then `false` is returned.
+        
+`DestroyedEvent<public>:listenable(?agent) = external {}`
+
+* Sends the `agent` that was found.
+        
+`TargetFoundEvent<public>:listenable(agent) = external {}`
+
+* Triggers when the turret loses a target.
+* Sends the `agent` that was lost.
+        
+`TargetLostEvent<public>:listenable(agent) = external {}`
+
+* Enables or disable.
+        
+`Enable<public>():void = external {}`
+
+`Disable<public>():void = external {}`
+
+* Set the turret to the Default Team.
+* Only usable if Possible Targets is not set to Everyone
+        
+`UseDefaultTeam<public>():void = external {}`
+
+* Set the turret to the Wildlife & Creatures team.
+* Only usable if Possible Targets is not set to Everyone
+        
+`UseTeamWildlifeAndCreatures<public>():void = external {}`
+
+* Set the turret to the same team as the supplied `Agent`.
+* Only usable if Possible Targets is not set to Everyone
+        
+`SetTeam<public>(Agent:agent):void = external {}`
+
+* Set the supplied `Agent` as the turret's target.
+* The target will only change if `Agent` is within the activation radius, has direct line-of-sight to the turret,
+* is on a targetable team as determined by `Possible Targets`, and is not Down But Not Out.
+        
+`SetTarget<public>(Agent:agent):void = external {}`
+
+## cinematic_sequence_device
+
+`cinematic_sequence_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to trigger level sequences that allow coordination of cinematic animation, transformation, and audio tracks.
+
+   
+* Signaled when the sequence is stopped.
+      
+`StoppedEvent<public>:listenable(tuple()) = external {}`
+
+        
+* Plays the sequence. This will only work when the device is set to Everyone
+        
+`Play<public>():void = external {}`
+
+* Plays the sequence. An instigating 'Agent' is required when the device is set to anything except Everyone
+        
+`Play<public>(Agent:agent):void = external {}`
+
+* Stops the sequence.
+        
+`Stop<public>():void = external {}`
+
+* Stops the sequence. An instigating 'Agent' is required when the device is set to anything except Everyone
+        
+`Stop<public>(Agent:agent):void = external {}`
+
+* Go to the end and stop the sequence.
+        
+`GoToEndAndStop<public>():void = external {}`
+
+* Go to the end and stop the sequence. An instigating 'Agent' is required when the device is set to anything except Everyone
+        
+`GoToEndAndStop<public>(Agent:agent):void = external {}`
+
+* Pauses the sequence.
+        
+`Pause<public>():void = external {}`
+
+* Pauses the sequence. An instigating 'Agent' is required when the device is set to anything except Everyone
+        
+`Pause<public>(Agent:agent):void = external {}`
+
+* Toggles between `Play` and `Stop`.
+        
+`TogglePause<public>():void = external {}`
+
+* Toggles between `Play` and `Stop`. An instigating 'Agent' is required when the device is set to anything except Everyone
+        
+`TogglePause<public>(Agent:agent):void = external {}`
+
+* Set the playback position (in frames) of the sequence.
+        
+`SetPlaybackFrame<public>(PlaybackFrame:int):void = external {}`
+
+* Returns the playback position (in frames) of the sequence.
+        
+`GetPlaybackFrame<public>()<transacts>:int = external {}`
+
+* Set the playback position (in time/seconds) of the sequence.
+        
+`SetPlaybackTime<public>(PlaybackTime:float):void = external {}`
+
+* Returns the playback position (in time/seconds) of the sequence.
+        
+`GetPlaybackTime<public>()<transacts>:float = external {}`
+
+* Set the playback rate of the sequence.
+        
+`SetPlayRate<public>(PlayRate:float):void = external {}`
+
+* Returns the playback rate of the sequence.
+        
+`GetPlayRate<public>()<transacts>:float = external {}`
+
+## gameplay_camera_fixed_angle_device
+
+`gameplay_camera_fixed_angle_device<public> := class<concrete><final>(gameplay_camera_device):`
+
+* Used to update the camera’s current viewpoint and rotation based on a fixed angle
+    
+* Used to update the camera’s current viewpoint and rotation based on a fixed point.
+    
+`gameplay_camera_fixed_point_device<public> := class<concrete><final>(gameplay_camera_device):`
+
+* Used to update the camera’s current viewpoint and rotation based on current camera mode.
+    
+`gameplay_camera_device<public> := class<abstract><epic_internal>(creative_device_base):`
+        
+* Enables or Disables this device.
+        
+`Enable<public>():void = external {}`
+
+`Disable<public>():void = external {}`
+
+* Adds the camera to the `Agent`’s camera stack and pushes it to be the active camera.
+        
+`AddTo<public>(Agent:agent):void = external {}`
+
+* Adds the camera to all `Agent`s camera stacks and pushes it to be the active camera.
+        
+`AddToAll<public>():void = external {}`
+
+* Removes the camera from the `Agent`’s camera stack and pops from being the active camera replacing it with the next one in the stack.
+        
+`RemoveFrom<public>(Agent:agent):void = external {}`
+
+* Removes the camera from all `Agent`s camera stacks and pops from being the active camera replacing it with the next one in the stack.
+        
+`RemoveFromAll<public>():void = external {}`
+
+## gameplay_controls_third_person_device  
+    
+`gameplay_controls_third_person_device<public> := class<concrete><final>(gameplay_controls_device):`
+
+* Used to adapt the controls to the camera perspective
+
+## gameplay_controls_device
+
+* Used to update the gameplay controls scheme based on current control mode.
+    
+`gameplay_controls_device<public> := class<abstract><epic_internal>(creative_device_base):`
+        
+* Enables or disables this device.
+       
+`Enable<public>():void = external {}`
+
+`Disable<public>():void = external {}`
+
+* Adds the gameplay control to the `Player`’s gameplay controls stack and pushes it to be the active control.
+        
+`AddTo<public>(Agent:agent):void = external {}`
+
+* Adds the gameplay control to all `Agent`s gameplay controls stack and pushes it to be the active control.
+        
+`AddToAll<public>():void = external {}`
+
+* Removes the gameplay control from the `Agent`’s gameplay controls stack and pops from being the active control replacing it with the next one in the stack.
+        
+`RemoveFrom<public>(Agent:agent):void = external {}`
+
+* Removes the gameplay control from all `Agent`s gameplay controls stack and pops from being the active control replacing it with the next one in the stack.
+        
+`RemoveFromAll<public>():void = external {}`
+
+## class_selector_ui_device
+
+`class_selector_ui_device<public> := class<concrete><final>(creative_device_base):`
+ 
+* Used to allow players to select their `Class` from a `Class Selector UI`
+    
+* Signaled when an `agent` selects a class.
+* Sends the `agent` that selected a class.
+        
+`ClassSelectedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` closes the UI.
+* Sends the `agent` that closed the UI.
+        
+`UIClosedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the UI is opened.
+* Sends the `agent` that is responsible for opening the UI.
+        
+`UIOpenedEvent<public>:listenable(agent) = external {}`
+
+* Enables or disables this device.
+        
+`Enable<public>():void = external {}`
+`Disable<public>():void = external {}`
+
+* Show the *Class Selector UI* to `Agent`.
+        
+`Show<public>(Agent:agent):void = external {}`
+
+##  post_process_device
+
+`post_process_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to apply Post Process Effects to players through the creative device rather than a Post Process Volume.
+   
+*Signaled when a blend in event has finished. Sends the `agent` that used this device.
+        
+`BlendingInCompleteEvent<public>:listenable(?agent) = external {}`
+
+* Signaled when a blend out event has finished. Sends the `agent` that used this device.
+        
+`BlendingOutCompleteEvent<public>:listenable(?agent) = external {}`
+
+* Enables this device only for the instigating `Agent`. 
+        
+`Enable<public>(Agent:agent):void = external {}`
+
+* Enables this device for all players.
+        
+`Enable<public>():void = external {}`
+
+* Disables this device only for the instigating `Agent`. 
+        
+`Disable<public>(Agent:agent):void = external {}`
+
+* Disables this device for all players.
+        
+`Disable<public>():void = external {}`
+* Starts blending in the post process effect to the set strength only for the instigating `Agent`. 
+        
+`BlendIn<public>(Agent:agent):void = external {}`
+* Starts blending in the post process effect to the set strength for all players.
+        
+`BlendInForAll<public>():void = external {}`
+
+* Starts blending out the post process effect to 0 strength only for the instigating `Agent`. 
+        
+`BlendOut<public>(Agent:agent):void = external {}`
+
+* Starts blending out the post process effect to 0 strength for all players.
+        
+`BlendOutForAll<public>():void = external {}`
+
+* Resets to the starting strength, ending any ongoing blending only for the instigating `Agent`.
+        
+`Reset<public>(Agent:agent):void = external {}`
+
+* Resets to the starting strength, ending any ongoing blending for all players.
+        
+`ResetForAll<public>():void = external {}`
+
+## map_controller_device   
+
+`map_controller_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to control the behavior of the map & minimap.
+* Activation for a given `agent` can occur automatically via the device's _Activate Automatically_ user option, by the `agent` entering and exiting the device's volume if using the _Activate on Trigger_ user option, or via events from other devices or verse.
+    
+* When more than one map controller is activated for a given `agent`, the one with the highest *Map Priority* user option applies.
+    
+* Adds the map controller to the provided `Agent`'s map controller stack.
+* If multiple map controllers are active for an `agent`, the one with the highest *Map Priority* is used.
+        
+`Activate<public>(Agent:agent):void = external {}`
+
+* Adds the map controller to all `agent`s in the experience.
+* If multiple map controllers are active for an `agent`, the one with the highest Map Priority is used.
+        
+`Activate<public>():void = external {}`
+
+* Removes the map controller from the provided `Agent`'s map controller stack.
+`Deactivate<public>(Agent:agent):void = external {}`
+* Removes the map controller from all `agent`s in the experience.
+* The next highest priority active map controller will be used, or if none exists, the default behavior will be restored.
+`Deactivate<public>():void = external {}`
+
+* Enables the device.
+* Enabling the device will allow it to be activated, both by incoming events, and by trigger if using *Activate on Trigger*.
+        
+`Enable<public>():void = external {}`
+
+* Disables the device.
+* Disabling the device will deactivate it for all `agents` in the experience, turn off the trigger functionality, and prevent it from responding to events.
+        
+`Disable<public>():void = external {}`
+
+* Sets the Capture Box Size (in meters).
+* Capture Box Size refers to the length and width of the area used for both the map capture image as well as the activation trigger.
+* Value is clamped between `25.0` and `2500.0` meters. 
+        
+`SetCaptureBoxSize<public>(Size:float):void = external {}`
 
         # Returns the *Capture Box Size* (in meters).
         GetCaptureBoxSize<public>()<transacts>:float = external {}
