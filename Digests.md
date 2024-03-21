@@ -1,9 +1,9 @@
-##  Fortnite Digest
+##  [Fortnite Digest - Markdown WIP](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest-(markdown-WIP))
 
 ***
 
-##  UnrealEngine Digest
+##  UnrealEngine Digest - Markdown coming soon
 
 ***
 
-##  Verse Digest
+##  Verse Digest - Markdown coming soon
