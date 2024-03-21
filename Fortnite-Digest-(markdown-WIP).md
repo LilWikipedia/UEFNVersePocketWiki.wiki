@@ -1111,7 +1111,7 @@
 
 ## accolades_device
 
-` accolades_device<public> := class<concrete><final>(creative_device_base): `     
+`accolades_device<public> := class<concrete><final>(creative_device_base): `     
 
 * Used to set up islands so players will earn Battle Pass XP when they interact with your island. Accolades are achievements or accomplishments that players can complete to earn XP.
 
@@ -1177,91 +1177,99 @@
 
 `Extinguish<public>(Agent:agent):void = external {}`         
 * Extinguishes this device.
->         
+   
+## crowd_volume_device      
 
->     # Spawns a crowd to cheer you on.
->     crowd_volume_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+`crowd_volume_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Spawns a crowd to cheer you on.
 
->     # Used to cause `agent`s to drop or lose items from their inventory. For example, if an `agent` is *Down But Not Out*, they could drop items from their inventory, and other `agent`s could then pick up those items.
->     item_remover_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Enables this device.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+`Enable<public>():void = external {}`
 
->         # Remove items from `Agent`s inventory. The items that are removed can be configured using *Affected Items*.
->         Remove<public>(Agent:agent):void = external {}
+* Disables this device.
 
->     # Used to configure a single interactive mannequin, that can visualize characters, clothing, and perform emotes.
->     character_device<public> := class<concrete>(creative_device_base):
->         # Signaled when an `agent` interacts with this device.
->         # Sends the `agent` that interacted with this device.
->         InteractedWithEvent<public>:listenable(agent) = external {}
+`Disable<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+## item_remover_device
 
->         # Disables this device.
->         Disable<public>():void = external {}
+`item_remover_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Shows this device.
->         Show<public>():void = external {}
+* Used to cause `agent`s to drop or lose items from their inventory. For example, if an `agent` is Down But Not Out, they could drop items from their inventory, and other `agent`s could then pick up those items.
+     
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Hides this device.
->         Hide<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Plays an emote on the character created by this device.
->         PlayEmote<public>():void = external {}
+* Remove items from `Agent`s inventory. The items that are removed can be configured using *Affected Items*.
+`Remove<public>(Agent:agent):void = external {}`
 
->     # Used to mark an `agent`'s position on the minimap and configure the information shown for marked `agent`s.
->     # 
->     # Example configuration options:
->     #  * Health and shield bars for marked players.
->     #  * Distance to a marked player.
->     # 
->     # Example marker appearance options:
->     #  * Customized text label displayed on marked players.
->     #  * Alternative minimap icon and icon color.
->     player_marker_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the first item type monitored on marked agents has changed.
->         # Sends the marked `agent`.
->         FirstItemValueChangedEvent<public>:listenable(agent) = external {}
+## character_device
 
->         # Signaled when the second item type monitored on marked agents has changed.
->         # Sends the marked `agent`.
->         SecondItemValueChangedEvent<public>:listenable(agent) = external {}
+`character_device<public> := class<concrete>(creative_device_base):`
 
->         # Signaled when a marked `agent` meets the quantity condition for the first monitored item type (e.g. Fewer Than, Equal To, More Than X).
->         # Sends the marked `agent`.
->         FirstItemValueReachedEvent<public>:listenable(agent) = external {}
+* Used to configure a single interactive mannequin, that can visualize characters, clothing, and perform emotes.
 
->         # Signaled when a marked `agent` meets the quantity condition for the second monitored item type (e.g. Fewer Than, Equal To, More Than X).
->         # Sends the marked `agent`.
->         SecondItemValueReachedEvent<public>:listenable(agent) = external {}
+`InteractedWithEvent<public>:listenable(agent) = external {}`
+* Signaled when an `agent` interacts with this device, Sends the `agent` that interacted with this device.
 
->         # Enables this device.
->         Enable<public>():void = external {}
+`Enable<public>():void = external {} `      
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Enables this device.
 
->         # Attaches a marker to `Agent`.
->         Attach<public>(Agent:agent):void = external {}
+`Disable<public>():void = external {} `   
 
->         # Detaches a marker from `Agent`.
->         Detach<public>(Agent:agent):void = external {}
+* Disables this device.
+         
+`Show<public>():void = external {}`
+`Hide<public>():void = external {}`
 
->         # Detaches markers from all marked `agent`s.
->         DetachFromAll<public>():void = external {}
+* Toggle visibility 
+         
+`PlayEmote<public>():void = external {}`
 
->     # Used to set an `agent`'s spawn point when activated. This can also clear the `agent`'s inventory.
->     player_checkpoint_device<public> := class<concrete><final>(creative_device_base):
+* Plays an emote on the character created by this device.
+
+## player_marker_device
+         
+`player_marker_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to mark an `agent`'s position on the minimap and configure the information shown for marked `agent`s.
+
+`FirstItemValueChangedEvent<public>:listenable(agent) = external {}`
+* Signaled when the first item type monitored on marked agents has changed.
+* Sends the marked `agent`.
+
+`SecondItemValueChangedEvent<public>:listenable(agent) = external {}  `      
+* Signaled when the second item type monitored on marked agents has changed.
+* Sends the marked `agent`.
+         
+`FirstItemValueReachedEvent<public>:listenable(agent) = external {}`
+* Signaled when a marked `agent` meets the quantity condition for the first monitored item type (e.g. Fewer Than, Equal To, More Than X).
+* Sends the marked `agent`.
+        
+`SecondItemValueReachedEvent<public>:listenable(agent) = external {}`
+* Signaled when a marked `agent` meets the quantity condition for the second monitored item type (e.g. Fewer Than, Equal To, More Than X).
+* Sends the marked `agent`.
+         
+`Attach<public>(Agent:agent):void = external {}`
+`Detach<public>(Agent:agent):void = external {}`
+* Attaches a marker to `Agent`.
+* Detaches a marker from `Agent`.
+        
+`DetachFromAll<public>():void = external {}`
+* Detaches markers from all marked `agent`s.         
+
+## player_checkpoint_device
+`player_checkpoint_device<public> := class<concrete><final>(creative_device_base):`
+* Used to set an `agent`'s spawn point when activated. This can also clear the `agent`'s inventory.
+
+
+
+     
 >         # Signaled when this device is first activated by any `agent`.
 >         # Sends the `agent` that activated this device.
 >         FirstActivationEvent<public>:listenable(agent) = external {}
@@ -5030,35 +5038,35 @@
 >         Running<public>:movement_type = external {}
 
 >     navigatable<native><public> := interface<epic_internal>:
->         # Return the current destination of the character
->         GetCurrentDestination<public>()<transacts><decides>:vector3
+         # Return the current destination of the character
+         GetCurrentDestination<public>()<transacts><decides>:vector3
 
->         # Navigate toward the specified target
->         NavigateTo<public>(Target:navigation_target, ?MovementType:movement_type = external {}, ?ReachRadius:float = external {}, ?AllowPartialPath:logic = external {})<suspends>:navigation_result
+         # Navigate toward the specified target
+         NavigateTo<public>(Target:navigation_target, ?MovementType:movement_type = external {}, ?ReachRadius:float = external {}, ?AllowPartialPath:logic = external {})<suspends>:navigation_result
 
->         # Stop navigation
->         StopNavigation<public>():void
+         # Stop navigation
+         StopNavigation<public>():void
 
->         # Wait for a specific duration
->         Wait<public>(?Duration:float = external {})<suspends>:void
+         # Wait for a specific duration
+         Wait<public>(?Duration:float = external {})<suspends>:void
 
->         # Apply a multiplier on the movement speed (Multiplier is clamped between 0.5 and 2)
->         SetMovementSpeedMultiplier<public>(Multiplier:float):void
+         # Apply a multiplier on the movement speed (Multiplier is clamped between 0.5 and 2)
+         SetMovementSpeedMultiplier<public>(Multiplier:float):void
 
->     # Get the navigatable interface for the specified character
->     (InCharacter:fort_character).GetNavigatable<native><public>()<transacts><decides>:navigatable
+     # Get the navigatable interface for the specified character
+     (InCharacter:fort_character).GetNavigatable<native><public>()<transacts><decides>:navigatable
 
->     # Inherit from this to create a custom NPC behavior.
->     # The npc_behavior can be defined for a character in a CharacterDefinition asset, or in a npc_spawner_device.
->     npc_behavior<native><public> := class<abstract>:
->         # This function is called when the NPC is added to the simulation.
->         OnBegin<native_callable><public>()<suspends>:void = external {}
+     # Inherit from this to create a custom NPC behavior.
+     # The npc_behavior can be defined for a character in a CharacterDefinition asset, or in a npc_spawner_device.
+     npc_behavior<native><public> := class<abstract>:
+         # This function is called when the NPC is added to the simulation.
+         OnBegin<native_callable><public>()<suspends>:void = external {}
 
->         # This function is called when the NPC is removed from the simulation.
->         OnEnd<native_callable><public>():void = external {}
+         # This function is called when the NPC is removed from the simulation.
+         OnEnd<native_callable><public>():void = external {}
 
->         # Returns the agent associated with this behavior.
->         GetAgent<native><public>()<transacts><decides>:agent
+         # Returns the agent associated with this behavior.
+         GetAgent<native><public>()<transacts><decides>:agent
 
->     # Returns the `npc_behavior` for `InAgent`.
->     (InAgent:agent).GetNPCBehavior<native><public>()<transacts><decides>:npc_behavior
+     # Returns the `npc_behavior` for `InAgent`.
+     (InAgent:agent).GetNPCBehavior<native><public>()<transacts><decides>:npc_behavior
