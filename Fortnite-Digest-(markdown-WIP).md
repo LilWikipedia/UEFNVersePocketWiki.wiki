@@ -152,21 +152,31 @@
 
     hud_identifier_world_resource_ingredient<public> := class<final>(hud_element_identifier):
 
+## hud_element_identifier
+
 * Used to identify a HUD element.
     
 `hud_element_identifier<native><public> := class<abstract><epic_internal>:`
+
+## slider_regular
 
 * Slider with a text value. Displays a slider, its progress bar and value.
     
 `slider_regular<native><public> := class<final>(widget):`
 
+
+
 * The value to display to the user. Used only during initialization of the widget and not modified by `SetValue`
         
 `DefaultValue<native><public>:float = external {}`
 
+
+
 * The minimum value that the slider can haver. Used only during initialization of the widget and not modified by `SetMinValue`
         
 `DefaultMinValue<native><public>:float = external {}`
+
+
 
 * The maximum value that the slider can haver. Used only during initialization of the widget and not modified by `SetMaxValue`
         
@@ -211,6 +221,8 @@
 * Subscribable event that fires when the value of the slider has changed.
         
 `OnValueChanged<public>():listenable(widget_message) = external {}`
+
+## text_block
 
 * Text block widget. Displays text to the user.
     
