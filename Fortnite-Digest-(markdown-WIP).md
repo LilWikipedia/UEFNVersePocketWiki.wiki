@@ -574,6 +574,8 @@
         
 `Hide<native><public>()<transacts>:void`
 
+## creative_prop_asset
+
 * Asset used to spawn `creative_prop` instances.
     
 `creative_prop_asset<native><public> := class<computes><concrete><final><epic_internal>:`
@@ -582,12 +584,11 @@
     
 `DefaultCreativePropAsset<public>:creative_prop_asset = external {}`
 
-* Results for `SpawnProp`.
-`    `
+## SpawnProp
+
 `spawn_prop_result<native><public> := enum:`
 
-
-        
+* Results for `SpawnProp`.
 
 * The spawn point contains NaN or Inf.
         
@@ -620,10 +621,12 @@
     
 `SpawnProp<native><public>(Asset:creative_prop_asset, Transform:transform)<transacts>:tuple(?creative_prop, spawn_prop_result)`
 
-* Payload of `device_event_ai_interaction`.
-    
+## device_event_ai_interaction
+
 `device_ai_interaction_result<native><public> := struct<epic_internal>:`
-        
+
+* Payload of `device_event_ai_interaction`.
+   
 * Optional agent that triggered the interaction
         
 `Source<native><public>:?agent`
