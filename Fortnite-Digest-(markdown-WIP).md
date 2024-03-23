@@ -1,36 +1,54 @@
 # ui
 
+## text_button
+
 * Button with text message common base class. Displays a button with a custom message string.
 
 `text_button_base<native><public> := class<abstract><epic_internal>(widget):`
         
+## DefaultText
+
 * The text to display to the user. Used only during initialization of the widget and not modified by `SetText`.
 
 ` DefaultText<localizes><native><public>:message = external {}`
+
+## OnClick
 
 * Subscribable event that fires when the button is clicked.
         
 `OnClick<public>():listenable(widget_message) = external {}`
 
+## SetText
+
 * Sets the text displayed in the widget.
         
 `SetText<native><public>(InText:message):void`
+
+## GetText
 
 * Gets the text currently in the widget.
         
 `GetText<native><public>():string`
 
+## button_loud
+
 * Text button with big and loud styling applied.
     
 `button_loud<native><public> := class<final>(text_button_base):`
+
+## button_regular
 
 * Text button with normal styling applied.
     
 `button_regular<native><public> := class<final>(text_button_base):`
 
+## button_quiet
+
 * Text button with quiet styling applied.
 
  `button_quiet<native><public> := class<final>(text_button_base):`
+
+## HUDElements
 
 * Shows a set of HUD elements.
     
@@ -43,6 +61,8 @@
 * Resets the visibility for a set of HUD elements.
     
 `(PlayerUI:player_ui).ResetHUDElementVisibility<native><public>(HUDElements:[]hud_element_identifier):void`
+
+## fort_hud_controller
 
  * A HUD controller that allows for showing and hiding of HUD elements.
     
