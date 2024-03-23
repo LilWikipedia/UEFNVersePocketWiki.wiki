@@ -264,6 +264,8 @@
 
 # creative_devices
 
+## animation_controller
+
 * Animation<public> := module:
 
 * Module import path: `/Fortnite.com/Devices/Animation`
@@ -293,7 +295,7 @@
        
 * Convenience interpolation modes. These built in modes are based on the [CSS animation standard](https://www.w3.org/TR/css-easing-1/)
 
-* InterpolationTypes<public>
+### Interpolation Types
 
 * Convenience interpolation modes. These built in modes are based on the [CSS animation standard](https://www.w3.org/TR/css-easing-1/)
 
