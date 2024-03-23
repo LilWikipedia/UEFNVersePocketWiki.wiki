@@ -84,7 +84,7 @@
     
 `(Playspace:fort_playspace).GetHUDController<native><public>():fort_hud_controller`
 
-    HUD Identifiers:
+## HUD Identifiers:
 
     creative_hud_identifier_all<public> := class<final>(hud_element_identifier):
 
