@@ -1084,9 +1084,12 @@
 `Activate<public>():void = external {}`
 
 * Removes the map controller from the provided `Agent`'s map controller stack.
+
 `Deactivate<public>(Agent:agent):void = external {}`
+
 * Removes the map controller from all `agent`s in the experience.
 * The next highest priority active map controller will be used, or if none exists, the default behavior will be restored.
+
 `Deactivate<public>():void = external {}`
 
 * Enables the device.
@@ -1261,108 +1264,142 @@
 * Detaches a marker from `Agent`.
         
 `DetachFromAll<public>():void = external {}`
+
 * Detaches markers from all marked `agent`s.         
 
 ## player_checkpoint_device
 `player_checkpoint_device<public> := class<concrete><final>(creative_device_base):`
 * Used to set an `agent`'s spawn point when activated. This can also clear the `agent`'s inventory.
 
+`FirstActivationEvent<public>:listenable(agent) = external {}`
+
+* Signaled when this device is first activated by any `agent`.
+* Sends the `agent` that activated this device.
+         
+
+* Signaled each time a new `agent` activates this device.
+* Sends the `agent` that activated this device.
+
+`FirstActivationPerAgentEvent<public>:listenable(agent) = external {}`
+
+* Enables this device.
+
+`Enable<public>():void = external {}`
+
+* Disables this device.
+
+`Disable<public>():void = external {}`
+
+* Registers this checkpoint for `Agent`. This sets the respawn point and can clear `Agent`'s inventory depending on this device's settings. Multiple `agent`s can be registered to this device at one time.
+
+`Register<public>(Agent:agent):void = external {}`
 
 
-     
->         # Signaled when this device is first activated by any `agent`.
->         # Sends the `agent` that activated this device.
->         FirstActivationEvent<public>:listenable(agent) = external {}
+## real_time_clock_device
+`real_time_clock_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled each time a new `agent` activates this device.
->         # Sends the `agent` that activated this device.
->         FirstActivationPerAgentEvent<public>:listenable(agent) = external {}
+* Used to trigger in game events based on real world time.
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when the optional second *Duration* time has been reached.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+`DurationElapsedEvent<public>:listenable(tuple()) = external {}`
 
->         # Registers this checkpoint for `Agent`. This sets the respawn point and can clear `Agent`'s inventory depending on this device's settings. Multiple `agent`s can be registered to this device at one time.
->         Register<public>(Agent:agent):void = external {}
+* Signaled when the target time is reached.
 
->     # Used to trigger in game events based on real world time.
->     real_time_clock_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the optional second *Duration* time has been reached.
->         DurationElapsedEvent<public>:listenable(tuple()) = external {}
+`TimeReachedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when the target time is reached.
->         TimeReachedEvent<public>:listenable(tuple()) = external {}
+* Signaled when this device is enabled after the target time has been reached.
 
->         # Signaled when this device is enabled after the target time has been reached.
->         EnablingAfterTimeReachedEvent<public>:listenable(tuple()) = external {}
+`EnablingAfterTimeReachedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when this device is enabled before the target time has been reached.
->         EnablingBeforeTimeReachedEvent<public>:listenable(tuple()) = external {}
+* Signaled when this device is enabled before the target time has been reached.
 
->         # Enables this device.
->         Enable<public>():void = external {}
+`EnablingBeforeTimeReachedEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Enables this device.
 
->     # Used to move around a building or prop, and customize responses to various collision event types.
->     prop_mover_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device is enabled.
->         EnabledEvent<public>:listenable(tuple()) = external {}
+`Enable<public>():void = external {}`
 
->         # Signaled when this device is disabled.
->         DisabledEvent<public>:listenable(tuple()) = external {}
+* Disables this device.
 
->         # Signaled when the prop movement begins.
->         BeganEvent<public>:listenable(tuple()) = external {}
+`Disable<public>():void = external {}`
 
->         # Signaled when the prop movement ends.
->         EndedEvent<public>:listenable(tuple()) = external {}
 
->         # Signaled when the prop reaches its destination.
->         FinishedEvent<public>:listenable(tuple()) = external {}
+## prop_mover_device
+`prop_mover_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when the prop changes its direction.
->         MovementModeChangedEvent<public>:listenable(tuple()) = external {}
+* Used to move around a building or prop, and customize responses to various collision event types.
 
->         # Signaled when the prop hits an `agent`.
->         # Sends the `agent` hit by the prop.
->         AgentHitEvent<public>:listenable(agent) = external {}
+`EnabledEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when the prop hits a creature, animal, or NPC.
->         AIHitEvent<public>:listenable(tuple()) = external {}
+* Signaled when this device is disabled.
 
->         # Signaled when the prop hits another prop.
->         PropHitEvent<public>:listenable(tuple()) = external {}
+`DisabledEvent<public>:listenable(tuple()) = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when the prop movement begins.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+`BeganEvent<public>:listenable(tuple()) = external {}`
 
->         # Moves the prop to its original position.
->         Reset<public>():void = external {}
+* Signaled when the prop movement ends.
 
->         # Begins the prop moving.
->         Begin<public>():void = external {}
+`EndedEvent<public>:listenable(tuple()) = external {}`
 
->         # Ends the prop moving.
->         End<public>():void = external {}
+* Signaled when the prop reaches its destination.
 
->         # Moves the prop forward based on this device's default configuration, ignoring the prop's previous movement.
->         Advance<public>():void = external {}
+`FinishedEvent<public>:listenable(tuple()) = external {}`
 
->         # Reverses the prop's moving direction.
->         Reverse<public>():void = external {}
+* Signaled when the prop changes its direction.
 
->         # Sets the total distance (in meters) that the prop will move.
->         SetTargetDistance<public>(InDistance:float):void = external {}
+`MovementModeChangedEvent<public>:listenable(tuple()) = external {}`
 
->         # Returns the total distance (in meters) that the prop will move.
->         GetTargetDistance<public>()<transacts>:float = external {}
+* Signaled when the prop hits an `agent`.
+* Sends the `agent` hit by the prop.
+
+`AgentHitEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the prop hits a creature, animal, or NPC.
+
+`AIHitEvent<public>:listenable(tuple()) = external {}`
+
+* Signaled when the prop hits another prop.
+
+`PropHitEvent<public>:listenable(tuple()) = external {}`
+
+* Enables this device.
+
+`Enable<public>():void = external {}`
+
+* Disables this device.
+
+`Disable<public>():void = external {}`
+
+* Moves the prop to its original position.
+
+`Reset<public>():void = external {}`
+
+* Begins the prop moving.
+
+`Begin<public>():void = external {}`
+
+* Ends the prop moving.
+
+`End<public>():void = external {}`
+
+* Moves the prop forward based on this device's default configuration, ignoring the prop's previous movement.
+
+`Advance<public>():void = external {}`
+
+* Reverses the prop's moving direction.
+
+`Reverse<public>():void = external {}`
+
+* Sets the total distance (in meters) that the prop will move.
+
+`SetTargetDistance<public>(InDistance:float):void = external {}`
+
+* Returns the total distance (in meters) that the prop will move.
+
+`GetTargetDistance<public>()<transacts>:float = external {}`
 
 >         # Sets the speed (in meters per second) at which the prop will move to its destination.
 >         SetTargetSpeed<public>(Speed:float):void = external {}
