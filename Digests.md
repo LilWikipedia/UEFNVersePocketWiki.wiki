@@ -1,4 +1,4 @@
-##  [Fortnite Digest - Markdown WIP](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest-(markdown-WIP))
+##  [Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest)
 
 ***
 
