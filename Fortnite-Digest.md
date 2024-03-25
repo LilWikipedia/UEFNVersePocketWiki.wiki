@@ -5101,87 +5101,85 @@
 >             Await<public>()<suspends>:play_animation_result = external {}
 
 >             # Helper function that succeeds if the state is Playing, BlendingIn, or BlendingOut.
->             IsPlaying<public>()<transacts><decides>:void = external {}
+             IsPlaying<public>()<transacts><decides>:void = external {}
+         # The potential states of a play animation instance.
+         play_animation_state<native><public> := enum:
+             # The animation is blending in.
+             BlendingIn
+             # The animation has blended in, is playing, and has not begun blending out.
+             Playing
+             # The animation is playing and is blending out.
+             BlendingOut
+             # The animation completed successfully.
+             Completed
+             # The animation was stopped internally.
+             Stopped
+             # The animation was interrupted externally.
+             Interrupted
+             # An error occurred at creation or during playback.
+             Error
 
->         # The potential states of a play animation instance.
->         play_animation_state<native><public> := enum:
->             # The animation is blending in.
->             BlendingIn
->             # The animation has blended in, is playing, and has not begun blending out.
->             Playing
->             # The animation is playing and is blending out.
->             BlendingOut
->             # The animation completed successfully.
->             Completed
->             # The animation was stopped internally.
->             Stopped
->             # The animation was interrupted externally.
->             Interrupted
->             # An error occurred at creation or during playback.
->             Error
+         # Get the play_animation_controller for the specified character.
+         (InCharacter:fort_character).GetPlayAnimationController<native><public>()<transacts><decides>:play_animation_controller
 
->         # Get the play_animation_controller for the specified character.
->         (InCharacter:fort_character).GetPlayAnimationController<native><public>()<transacts><decides>:play_animation_controller
+ # Module import path: /Fortnite.com/AI
+ AI<public> := module:
+     focus_interface<native><public> := interface<epic_internal>:
+         # Look At specified location. Will never complete unless interrupted.
+         MaintainFocus<public>(Location:vector3)<suspends>:void
 
-> # Module import path: /Fortnite.com/AI
-> AI<public> := module:
->     focus_interface<native><public> := interface<epic_internal>:
->         # Look At specified location. Will never complete unless interrupted.
->         MaintainFocus<public>(Location:vector3)<suspends>:void
+         # Look At specified Agent. Will never complete unless interrupted.
+         MaintainFocus<public>(Agent:agent)<suspends>:void
 
->         # Look At specified Agent. Will never complete unless interrupted.
->         MaintainFocus<public>(Agent:agent)<suspends>:void
+     # Get the focus_interface interface for the specified character.
+     (InCharacter:fort_character).GetFocusInterface<native><public>()<transacts><decides>:focus_interface
+     fort_leashable<native><public> := interface<epic_internal>:
+         # Set custom leash position.
+         #  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
+         #  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
+         SetLeashPosition<public>(Location:vector3, InnerRadius:float, OuterRadius:float):void
 
->     # Get the focus_interface interface for the specified character.
->     (InCharacter:fort_character).GetFocusInterface<native><public>()<transacts><decides>:focus_interface
+         # Set the agent to be the new center of the leash.
+         #  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
+         #  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
+         SetLeashAgent<public>(Agent:agent, InnerRadius:float, OuterRadius:float):void
 
->     fort_leashable<native><public> := interface<epic_internal>:
->         # Set custom leash position.
->         #  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
->         #  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
->         SetLeashPosition<public>(Location:vector3, InnerRadius:float, OuterRadius:float):void
+         # Removes the current leash.
+         ClearLeash<public>():void
 
->         # Set the agent to be the new center of the leash.
->         #  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
->         #  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
->         SetLeashAgent<public>(Agent:agent, InnerRadius:float, OuterRadius:float):void
+     # Get the current fort_leashable interface for the specified character.
+     (InCharacter:fort_character).GetFortLeashable<native><public>()<transacts><decides>:fort_leashable
 
->         # Removes the current leash.
->         ClearLeash<public>():void
+     navigation_target<native><public> := class<epic_internal>:
 
->     # Get the current fort_leashable interface for the specified character.
->     (InCharacter:fort_character).GetFortLeashable<native><public>()<transacts><decides>:fort_leashable
+     # Generate a navigation_target from any position
+     MakeNavigationTarget<constructor><native><public>(Position:vector3):navigation_target
 
->     navigation_target<native><public> := class<epic_internal>:
+     # Generate a navigation_target from an agent
+     MakeNavigationTarget<constructor><native><public>(Target:agent):navigation_target
 
->     # Generate a navigation_target from any position
->     MakeNavigationTarget<constructor><native><public>(Position:vector3):navigation_target
+     # Result of a navigation request
+     navigation_result<native><public> := enum:
+         # The destination has been reached
+         Reached
+         # The destination has been partially reached (AllowPartialPath was used)
+         PartiallyReached
+         # Navigation has been interrupted before completion
+         Interrupted
+         # The navigating agent is blocked
+         Blocked
+         # The destination cannot be reached
+         Unreachable
 
->     # Generate a navigation_target from an agent
->     MakeNavigationTarget<constructor><native><public>(Target:agent):navigation_target
+     movement_type<native><public> := class<concrete><final><computes><epic_internal>:
 
->     # Result of a navigation request
->     navigation_result<native><public> := enum:
->         # The destination has been reached
->         Reached
->         # The destination has been partially reached (AllowPartialPath was used)
->         PartiallyReached
->         # Navigation has been interrupted before completion
->         Interrupted
->         # The navigating agent is blocked
->         Blocked
->         # The destination cannot be reached
->         Unreachable
+     # Module import path: /Fortnite.com/AI/movement_types
+     movement_types<public> := module:
+        Walking<public>:movement_type = external {}
 
->     movement_type<native><public> := class<concrete><final><computes><epic_internal>:
+         Running<public>:movement_type = external {}
 
->     # Module import path: /Fortnite.com/AI/movement_types
->     movement_types<public> := module:
->         Walking<public>:movement_type = external {}
-
->         Running<public>:movement_type = external {}
-
->     navigatable<native><public> := interface<epic_internal>:
+    navigatable<native><public> := interface<epic_internal>:
          # Return the current destination of the character
          GetCurrentDestination<public>()<transacts><decides>:vector3
 
