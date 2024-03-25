@@ -39,10 +39,10 @@
 
 # More Resources
 
-* [Verse Programming in Unreal Editor for Fortnite (UEFN) Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
-* [Learn Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
-* [Verse Language Reference](https://dev.epicgames.com/documentation/en-us/uefn/verse-language-reference)
-* [Verse Framework API](https://dev.epicgames.com/documentation/en-us/uefn/verse-api) - also look at the `.digest.verse` files included in this repository and with your Verse projects
-* [Verse Scripting on the Epic Games Dev Community Forums](https://forums.unrealengine.com/tags/c/development-discussion/programming-scripting/148/fortnite/l/latest)
+## [Verse Programming in Unreal Editor for Fortnite (UEFN) Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
+## [Learn Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
+## [Verse Language Reference](https://dev.epicgames.com/documentation/en-us/uefn/verse-language-reference)
+## [Verse Framework API](https://dev.epicgames.com/documentation/en-us/uefn/verse-api) - also look at the `.digest.verse` files included in this repository and with your Verse projects
+## [Verse Scripting on the Epic Games Dev Community Forums](https://forums.unrealengine.com/tags/c/development-discussion/programming-scripting/148/fortnite/l/latest)
 
 ***
