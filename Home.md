@@ -28,12 +28,16 @@
 
 ***
 # API
+
 ## [Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest)
 
+## Unreal Engine Digest
+
+## Verse Digest
 
 ***
 
-## More Resources
+# More Resources
 
 * [Verse Programming in Unreal Editor for Fortnite (UEFN) Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
 * [Learn Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
