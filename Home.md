@@ -4,7 +4,7 @@
 ![uefnicon](https://github.com/LilWikipedia/UEFNVersePocketWiki/assets/78571191/fe7cbe1e-1b77-49b4-b4aa-a6c6866882ce)
 ![fortnite icon 256](https://github.com/LilWikipedia/UEFNVersePocketWiki/assets/78571191/16c1ae8d-0299-4f94-81dd-8c8997188c76)
 ***
-# Programming with Verse
+ **Programming with Verse**
 
 * Create your own rules and behaviors for your game by programming with Verse in UEFN!
 * This guide provides a set of recommended standards for writing consistent code that's easy to maintain. 
@@ -13,7 +13,7 @@
 
 ***
 
-***
+# Syntax
 
 ## [1. Common Naming Patterns](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/1.-Common-Naming-Patterns)
 ## [2. Names](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/2.-Names)
