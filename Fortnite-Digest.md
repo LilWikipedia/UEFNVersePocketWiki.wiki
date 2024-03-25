@@ -2286,7 +2286,9 @@
 * Signaled when the sentry is alerted to an `agent`.
 * Sends the `agent` who alerted the sentry.
 `AlertedEvent<public>:listenable(agent) = external {}`
-
+***
+* W.I.P
+***
 >         # Signaled when the sentry exists the alert state.
 >         ExitsAlertEvent<public>:listenable(tuple()) = external {}
 
