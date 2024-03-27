@@ -743,115 +743,142 @@
 
 `Evaluate<native><public>(Time:float):float`
 
+# SpatialMath
 
-    using {/Verse.org/Native}
-    # Module import path: /UnrealEngine.com/Temporary/SpatialMath
-    SpatialMath<public> := module:
-        @editable
-        @import_as("/Script/EpicGamesTemporary.FVerseRotation")
-        rotation<native><public> := struct<concrete>:
+`using {/Verse.org/Native}`
 
-        # Makes a `rotation` from `Axis` and `AngleRadians` using a left-handed sign convention (e.g. a positive rotation around +Z takes +X to +Y). If `Axis.IsAlmostZero[]`, make the identity rotation.
-        MakeRotation<native><public>(Axis:vector3, AngleRadians:float)<varies>:rotation
+* Module import path: `/UnrealEngine.com/Temporary/SpatialMath`
+    
+`SpatialMath<public> := module:`
+        
+`@editable`
+ 
+`@import_as("/Script/EpicGamesTemporary.FVerseRotation")`
+        
+`rotation<native><public> := struct<concrete>:`
 
-        # Makes a `rotation` by applying `YawRightDegrees`, `PitchUpDegrees`, and `RollClockwiseDegrees`, in that order:
-        #  * first a *yaw* about the Z axis with a positive angle indicating a clockwise rotation when viewed from above,
-        #  * then a *pitch* about the new Y axis with a positive angle indicating 'nose up',
-        #  * followed by a *roll* about the new X axis axis with a positive angle indicating a clockwise rotation when viewed along +X.
-        # Note that these conventions differ from `MakeRotation` but match `ApplyYaw`, `ApplyPitch`, and `ApplyRoll`.
-        MakeRotationFromYawPitchRollDegrees<native><public>(YawRightDegrees:float, PitchUpDegrees:float, RollClockwiseDegrees:float)<varies>:rotation
+* Makes a `rotation` from `Axis` and `AngleRadians` using a left-handed sign convention (e.g. a positive rotation around +Z takes +X to +Y). If `Axis.IsAlmostZero[]`, make the identity rotation.
+        
+`MakeRotation<native><public>(Axis:vector3, AngleRadians:float)<varies>:rotation`
 
-        # Makes the identity `rotation`.
-        IdentityRotation<native><public>()<converges>:rotation
+* Makes a `rotation` by applying `YawRightDegrees`, `PitchUpDegrees`, and `RollClockwiseDegrees`, in that order: First a yaw about the Z axis with a positive angle indicating a clockwise rotation when viewed from above, then a pitch about the new Y axis with a positive angle indicating 'nose up' followed by a roll about the new X axis axis with a positive angle indicating a clockwise rotation when viewed along +X. Note that these conventions differ from `MakeRotation` but match `ApplyYaw`, `ApplyPitch`, and `ApplyRoll`.
+        
+`MakeRotationFromYawPitchRollDegrees<native><public>(YawRightDegrees:float, PitchUpDegrees:float, RollClockwiseDegrees:float)<varies>:rotation`
 
-        # Returns the 'distance' between `Rotation1` and `Rotation2`. The result will be between:
-        #  * `0.0`, representing equivalent rotations and
-        #  * `1.0` representing rotations which are 180 degrees apart (i.e., the shortest rotation between them is 180 degrees around some axis).
-        Distance<native><public>(Rotation1:rotation, Rotation2:rotation)<varies>:float
+ * Makes the identity `rotation`.
+        
+`IdentityRotation<native><public>()<converges>:rotation`
 
-        # Returns the 'smallest angular distance' between `Rotation1` and `Rotation2` in radians.
-        AngularDistance<native><public>(Rotation1:rotation, Rotation2:rotation)<varies>:float
+* Returns the 'distance' between `Rotation1` and `Rotation2`. The result will be between:
+* `0.0`, representing equivalent rotations and
+* `1.0` representing rotations which are 180 degrees apart (i.e., the shortest rotation between them is 180 degrees around some axis).
+        
+`Distance<native><public>(Rotation1:rotation, Rotation2:rotation)<varies>:float`
 
-        # Makes a `rotation` by applying `PitchUpRadians` of right-handed rotation around the local +Y axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyPitch<native><public>(PitchUpRadians:float)<transacts>:rotation
+* Returns the 'smallest angular distance' between `Rotation1` and `Rotation2` in radians.
+        
+`AngularDistance<native><public>(Rotation1:rotation, Rotation2:rotation)<varies>:float`
 
-        # Makes a `rotation` by applying `RollClockwiseRadians` of right-handed rotation around the local +X axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyRoll<native><public>(RollClockwiseRadians:float)<transacts>:rotation
+* Makes a `rotation` by applying `PitchUpRadians` of right-handed rotation around the local +Y axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyPitch<native><public>(PitchUpRadians:float)<transacts>:rotation`
 
-        # Makes a `rotation` by applying `YawRightRadians` of left-handed rotation around the local +Z axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyYaw<native><public>(YawRightRadians:float)<transacts>:rotation
+* Makes a `rotation` by applying `RollClockwiseRadians` of right-handed rotation around the local +X axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyRoll<native><public>(RollClockwiseRadians:float)<transacts>:rotation`
 
-        # Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the world +X axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyWorldRotationX<native><public>(AngleRadians:float)<transacts>:rotation
+* Makes a `rotation` by applying `YawRightRadians` of left-handed rotation around the local +Z axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyYaw<native><public>(YawRightRadians:float)<transacts>:rotation`
 
-        # Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the world +Y axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyWorldRotationY<native><public>(AngleRadians:float)<transacts>:rotation
+* Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the world +X axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyWorldRotationX<native><public>(AngleRadians:float)<transacts>:rotation`
 
-        # Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the world +Z axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyWorldRotationZ<native><public>(AngleRadians:float)<transacts>:rotation
+* Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the world +Y axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyWorldRotationY<native><public>(AngleRadians:float)<transacts>:rotation`
 
-        # Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the local +Y axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyLocalRotationY<public>(AngleRadians:float)<transacts>:rotation = external {}
+* Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the world +Z axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyWorldRotationZ<native><public>(AngleRadians:float)<transacts>:rotation`
 
-        # Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the local +Z axis to `InitialRotation`.
-        (InitialRotation:rotation).ApplyLocalRotationZ<public>(AngleRadians:float)<transacts>:rotation = external {}
+* Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the local +Y axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyLocalRotationY<public>(AngleRadians:float)<transacts>:rotation = external {}`
 
-        # Makes a `rotation` by composing `AdditionalRotation` to `InitialRotation`.
-        (InitialRotation:rotation).RotateBy<native><public>(AdditionalRotation:rotation)<transacts>:rotation
+* Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the local +Z axis to `InitialRotation`.
+        
+`(InitialRotation:rotation).ApplyLocalRotationZ<public>(AngleRadians:float)<transacts>:rotation = external {}`
 
-        # Makes a `rotation` by composing the inverse of `RotationToRemove` from `InitialRotation`. such that InitialRotation = RotateBy(UnrotateBy(InitialRotation, RotationToRemove), RotationToRemove). This is equivalent to RotateBy(InitialRotation, InvertRotation(RotationToRemove))
-        (InitialRotation:rotation).UnrotateBy<native><public>(RotationToRemove:rotation)<transacts>:rotation
+* Makes a `rotation` by composing `AdditionalRotation` to `InitialRotation`.
+        
+`(InitialRotation:rotation).RotateBy<native><public>(AdditionalRotation:rotation)<transacts>:rotation`
 
-        # Makes an `[]float` with three elements:
-        #  * *yaw* degrees of `rotation`
-        #  * *pitch* degrees of `rotation`
-        #  * *roll* degrees of `rotation`
-        # using the conventions of `MakeRotationFromYawPitchRollDegrees`.
-        (Rotation:rotation).GetYawPitchRollDegrees<native><public>()<varies>:[]float
+* Makes a `rotation` by composing the inverse of `RotationToRemove` from `InitialRotation`. such that InitialRotation = RotateBy(UnrotateBy(InitialRotation, RotationToRemove), RotationToRemove). This is equivalent to 
+`RotateBy(InitialRotation, InvertRotation(RotationToRemove))
+        (InitialRotation:rotation).UnrotateBy<native><public>(RotationToRemove:rotation)<transacts>:rotation`
 
-        # Makes a `vector3` from the axis of `rotation`.
-        # If `rotation` is nearly identity, this will return the +X axis. See also `GetAngle`.
-        (Rotation:rotation).GetAxis<native><public>()<varies>:vector3
+* Makes an `[]float` with three elements:
+* yaw degrees of `rotation`
+* pitch degrees of `rotation`
+* roll degrees of `rotation`
+* using the conventions of `MakeRotationFromYawPitchRollDegrees`.
+        
+`(Rotation:rotation).GetYawPitchRollDegrees<native><public>()<varies>:[]float`
 
-        # Returns the radians of `rotation` around the axis of `rotation`. See also `GetAxis`.
-        (Rotation:rotation).GetAngle<native><public>()<varies>:float
+* Makes a `vector3` from the axis of `rotation`.
+* If `rotation` is nearly identity, this will return the +X axis. See also `GetAngle`.
+`(Rotation:rotation).GetAxis<native><public>()<varies>:vector3`
 
-        # Makes the smallest angular `rotation` from `InitialRotation` to `FinalRotation` such that:
-        # `InitialRotation.RotateBy(MakeShortestRotationBetween(InitialRotation, FinalRotation)) = FinalRotation` and
-        # `MakeShortestRotationBetween(InitialRotation, FinalRotation)?.GetAngle()` is as small as possible.
-        MakeShortestRotationBetween<native><public>(InitialRotation:rotation, FinalRotation:rotation)<transacts>:rotation
+* Returns the radians of `rotation` around the axis of `rotation`. See also `GetAxis`.
+`(Rotation:rotation).GetAngle<native><public>()<varies>:float`
 
-        # Makes the smallest angular `rotation` from `InitialVector` to `FinalVector` such that:
-        # `InitialVector.RotateBy(MakeShortestRotationBetween(InitialVector, Vector)) = FinalVector` and
-        # `MakeShortestRotationBetween(InitialVector, FinalVector)?.GetAngle()` is as small as possible.
-        MakeShortestRotationBetween<native><public>(InitialVector:vector3, FinalVector:vector3)<transacts>:rotation
+* Makes the smallest angular `rotation` from `InitialRotation` to `FinalRotation` such that:
+* `InitialRotation.RotateBy(MakeShortestRotationBetween(InitialRotation, FinalRotation)) = FinalRotation` and
+* `MakeShortestRotationBetween(InitialRotation, FinalRotation)?.GetAngle()` is as small as possible.
+        
+`MakeShortestRotationBetween<native><public>(InitialRotation:rotation, FinalRotation:rotation)<transacts>:rotation`
 
-        # Makes a new `rotation` from the component wise subtraction of the Euler angle components in `RotationA` by 
-        # the Euler angle components in `RotationB` and ensures the returned value is normalized.
-        MakeComponentWiseDeltaRotation<native><public>(RotationA:rotation, RotationB:rotation)<transacts>:rotation
+* Makes the smallest angular `rotation` from `InitialVector` to `FinalVector` such that:
+* `InitialVector.RotateBy(MakeShortestRotationBetween(InitialVector, Vector)) = FinalVector` and
+* `MakeShortestRotationBetween(InitialVector, FinalVector)?.GetAngle()` is as small as possible.
+        
+`MakeShortestRotationBetween<native><public>(InitialVector:vector3, FinalVector:vector3)<transacts>:rotation`
 
-        # Used to perform spherical linear interpolation between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that `0.0 <= Parameter <= 1.0`.
-        Slerp<native><public>(InitialRotation:rotation, FinalRotation:rotation, Parameter:float)<transacts><decides>:rotation
+* Makes a new `rotation` from the component wise subtraction of the Euler angle components in `RotationA` by the Euler angle components in `RotationB` and ensures the returned value is normalized.
+        
+`MakeComponentWiseDeltaRotation<native><public>(RotationA:rotation, RotationB:rotation)<transacts>:rotation`
 
-        # Makes a `vector3` by applying `Rotation` to `Vector`.
-        (Rotation:rotation).RotateVector<native><public>(Vector:vector3)<transacts>:vector3
+* Used to perform spherical linear interpolation between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that `0.0 <= Parameter <= 1.0`.
+        
+`Slerp<native><public>(InitialRotation:rotation, FinalRotation:rotation, Parameter:float)<transacts><decides>:rotation`
 
-        # Makes a `vector3` by applying the inverse of `Rotation` to `Vector`.
-        (Rotation:rotation).UnrotateVector<native><public>(Vector:vector3)<transacts>:vector3
+* Makes a `vector3` by applying `Rotation` to `Vector`.
+        
+`(Rotation:rotation).RotateVector<native><public>(Vector:vector3)<transacts>:vector3`
 
-        # Makes a `rotation` by inverting `Rotation` such that `ApplyRotation(Rotation, Rotation.Invert())) = IdentityRotation`.
-        (Rotation:rotation).Invert<native><public>()<transacts>:rotation
+* Makes a `vector3` by applying the inverse of `Rotation` to `Vector`.
+        
+`(Rotation:rotation).UnrotateVector<native><public>(Vector:vector3)<transacts>:vector3`
 
-        # Returns `Rotation` if it does not contain `NaN`, `Inf` or `-Inf`.
-        (Rotation:rotation).IsFinite<native><public>()<computes><decides>:rotation
+* Makes a `rotation` by inverting `Rotation` such that `ApplyRotation(Rotation, Rotation.Invert())) = IdentityRotation`.
+        
+`(Rotation:rotation).Invert<native><public>()<transacts>:rotation`
 
-        # Makes a unit `vector3` pointing in the local space *forward* direction in world space coordinates.
-        # This is equivalent to: `RotateVector(Rotation, vector3{X:=1.0, Y:=0.0, Z:=0.0})`.
-        (Rotation:rotation).GetLocalForward<public>()<transacts>:vector3 = external {}
+* Returns `Rotation` if it does not contain `NaN`, `Inf` or `-Inf`.
+        
+`(Rotation:rotation).IsFinite<native><public>()<computes><decides>:rotation`
 
-        # Makes a unit `vector3` pointing in the the local space *right* direction in world space coordinates.
-        # This is equivalent to: `RotateVector(Rotation, vector3{X:=0.0, Y:=1.0, Z:=0.0})`.
-        (Rotation:rotation).GetLocalRight<public>()<transacts>:vector3 = external {}
+* Makes a unit `vector3` pointing in the local space *forward* direction in world space coordinates.
+* This is equivalent to: `RotateVector(Rotation, vector3{X:=1.0, Y:=0.0, Z:=0.0})`.
+        
+`(Rotation:rotation).GetLocalForward<public>()<transacts>:vector3 = external {}`
+
+* Makes a unit `vector3` pointing in the the local space *right* direction in world space coordinates.
+* This is equivalent to: `RotateVector(Rotation, vector3{X:=0.0, Y:=1.0, Z:=0.0})`.
+        
+`(Rotation:rotation).GetLocalRight<public>()<transacts>:vector3 = external {}
 
         # Makes a unit `vector3` pointing in the local space *up* direction in world space coordinates.
         # This is equivalent to: `RotateVector(Rotation, vector3{X:=0.0, Y:=0.0, Z:=1.0})`.
