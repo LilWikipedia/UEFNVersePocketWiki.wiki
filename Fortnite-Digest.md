@@ -2286,50 +2286,54 @@
 * Signaled when the sentry is alerted to an `agent`.
 * Sends the `agent` who alerted the sentry.
 `AlertedEvent<public>:listenable(agent) = external {}`
-***
-* W.I.P
-***
->         # Signaled when the sentry exists the alert state.
->         ExitsAlertEvent<public>:listenable(tuple()) = external {}
 
->         # Signaled when the sentry enters the alert state.
->         EntersAlertCooldownEvent<public>:listenable(tuple()) = external {}
+* Signaled when the sentry exists the alert state.
 
->         # Signaled when a sentry attacks an `agent`.
->         # Sends the `agent` who is being attacked.
->         AttackingEvent<public>:listenable(agent) = external {}
+`ExitsAlertEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when a sentry is eliminated.
->         # Sends the `agent` that eliminated the sentry. If the sentry was eliminated by a non-agent then `false` is returned.
->         EliminatedEvent<public>:listenable(?agent) = external {}
+* Signaled when the sentry enters the alert state.
+         
+`EntersAlertCooldownEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when the sentry eliminates a creature.
->         EliminatingACreatureEvent<public>:listenable(tuple()) = external {}
+* Signaled when a sentry attacks an `agent`.
+* Sends the `agent` who is being attacked.
 
->         # Signaled when a sentry eliminates an `agent`.
->         # Sends the `agent` who was eliminated by the sentry.
->         EliminatingAgentEvent<public>:listenable(agent) = external {}
+`AttackingEvent<public>:listenable(agent) = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when a sentry is eliminated.
+* Sends the `agent` that eliminated the sentry. If the sentry was eliminated by a non-agent then `false` is returned.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+`EliminatedEvent<public>:listenable(?agent) = external {}`
 
->         # Spawns the sentry.
->         Spawn<public>():void = external {}
+* Signaled when the sentry eliminates a creature.
 
->         # Destroys the current sentry.
->         DestroySentry<public>():void = external {}
+`EliminatingACreatureEvent<public>:listenable(tuple()) = external {}`
 
->         # Sets the sentry to the same team `Agent` is on.
->         JoinTeam<public>(Agent:agent):void = external {}
+* Signaled when a sentry eliminates an `agent`.
+* Sends the `agent` who was eliminated by the sentry.
 
->         # Resets the sentry to the original team designated in the device options.
->         ResetTeam<public>():void = external {}
+`EliminatingAgentEvent<public>:listenable(agent) = external {}`
 
->         # Puts the sentry into the pacify state, preventing from entering the alert (attacking) state.
->         Pacify<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Spawns the sentry.
+`Spawn<public>():void = external {}`
+
+* Destroys the current sentry.
+`DestroySentry<public>():void = external {}`
+
+* Sets the sentry to the same team `Agent` is on.
+`JoinTeam<public>(Agent:agent):void = external {}`
+
+* Resets the sentry to the original team designated in the device options.
+`ResetTeam<public>():void = external {}`
+
+* Puts the sentry into the pacify state, preventing from entering the alert (attacking) state.
+`Pacify<public>():void = external {}`
 
 >         # Puts the sentry into the alert state.
 >         EnableAlert<public>():void = external {}
