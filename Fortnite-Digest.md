@@ -2335,184 +2335,204 @@
 * Puts the sentry into the pacify state, preventing from entering the alert (attacking) state.
 `Pacify<public>():void = external {}`
 
->         # Puts the sentry into the alert state.
->         EnableAlert<public>():void = external {}
+* Puts the sentry into the alert state.
+`EnableAlert<public>():void = external {}`
 
->         # Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry.
->         Target<public>(Agent:agent):void = external {}
+* Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry.
+`Target<public>(Agent:agent):void = external {}`
 
->         # Resets the alert state.
->         ResetAlertCooldown<public>():void = external {}
+* Resets the alert state.
+`ResetAlertCooldown<public>():void = external {}`
 
->     # Used to spawn and configure an aerial supply drop that can provide players with customized weapons/supplies.
->     supply_drop_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the balloon on the supply crate is popped.
->         # Sends the `?agent` that popped the balloon. If no `agent` popped the balloon returns `false`.
->         BalloonPoppedEvent<public>:listenable(?agent) = external {}
+## supply_drop_spawner_device
 
->         # Signaled when the supply crate is opened.
->         # Sends the `agent` that opened the crate.
->         OpenedEvent<public>:listenable(agent) = external {}
+`supply_drop_spawner_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when the supply crate lands for the first time.
->         LandingEvent<public>:listenable(tuple()) = external {}
+* Used to spawn and configure an aerial supply drop that can provide players with customized weapons/supplies.
+     
+* Signaled when the balloon on the supply crate is popped.
+* Sends the `?agent` that popped the balloon. If no `agent` popped the balloon returns `false`.
+`BalloonPoppedEvent<public>:listenable(?agent) = external {}`
 
->         # Spawns a supply drop provided one hasn't already spawned. *Owning Team* is set to `Agent`'s team.
->         Spawn<public>(Agent:agent):void = external {}
+* Signaled when the supply crate is opened.
+* Sends the `agent` that opened the crate.
+`OpenedEvent<public>:listenable(agent) = external {}`
 
->         # Spawns a supply drop provided one hasn't already spawned.
->         Spawn<public>():void = external {}
+* Signaled when the supply crate lands for the first time.
+`LandingEvent<public>:listenable(tuple()) = external {}`
 
->         # Destroys the balloon and causes the supply crate to freefall.
->         DestroyBalloon<public>():void = external {}
+* Spawns a supply drop provided one hasn't already spawned. *Owning Team* is set to `Agent`'s team.
+`Spawn<public>(Agent:agent):void = external {}`
 
->         # Opens the supply crate, ignoring the locked or unlocked state. `Agent` acts as the instigator of the open action.
->         Open<public>(Agent:agent):void = external {}
+* Spawns a supply drop provided one hasn't already spawned.
+`Spawn<public>():void = external {}`
 
->         # Locks the supply crate so `agent`s cannot open it.
->         Lock<public>():void = external {}
+* Destroys the balloon and causes the supply crate to freefall.
+`DestroyBalloon<public>():void = external {}`
 
->         # Unlocks the supply crate so `agent`s can open it.
->         Unlock<public>():void = external {}
+* Opens the supply crate, ignoring the locked or unlocked state. `Agent` acts as the instigator of the open action.
+`Open<public>(Agent:agent):void = external {}`
 
->     # Used to create and customize your own visual effects. This is more flexible than the `vfx_spawner_device`, which gives you a selection of pre-made visual effects to choose from but limits how much you can customize or change those effects.
->     vfx_creator_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Locks the supply crate so `agent`s cannot open it.
+`Lock<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Unlocks the supply crate so `agent`s can open it.
+`Unlock<public>():void = external {}`
 
->         # Toggles between `Enable` and `Disable`.
->         ToggleEnabled<public>():void = external {}
+## vfx_creator_device
 
->         # Starts playing the effect.
->         Begin<public>():void = external {}
+`vfx_creator_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Starts the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled.
->         Begin<public>(Agent:agent):void = external {}
+* Used to create and customize your own visual effects. This is more flexible than the `vfx_spawner_device`, which gives you a selection of pre-made visual effects to choose from but limits how much you can customize or change those effects.
 
->         # Starts the effect at every `agent`'s location. This option is only valid if *Stick to Player* is enabled.
->         BeginForAll<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Ends playing the effect.
->         End<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Ends the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled.
->         End<public>(Agent:agent):void = external {}
+* Toggles between `Enable` and `Disable`.
+`ToggleEnabled<public>():void = external {}`
 
->         # Ends the effect at every `agent`'s locations. This option is only valid if *Stick to Player* is enabled.
->         EndForAll<public>():void = external {}
+* Starts playing the effect.
+`Begin<public>():void = external {}`
 
->         # Toggles between `Begin` and `End`.
->         Toggle<public>():void = external {}
+* Starts the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled.
+`Begin<public>(Agent:agent):void = external {}`
 
->         # Toggles between `Begin` and `End`.
->         Toggle<public>(Agent:agent):void = external {}
+* Starts the effect at every `agent`'s location. This option is only valid if *Stick to Player* is enabled.
+`BeginForAll<public>():void = external {}`
 
->         # Toggles between `BeginForAll` and `EndForAll`.
->         ToggleForAll<public>():void = external {}
+* Ends playing the effect.
+`End<public>():void = external {}`
 
->         # Pauses the effect if the effect is running. If the effect is paused, unpauses the effect. Pausing an effect causes the effect to freeze in place.
->         TogglePause<public>():void = external {}
+* Ends the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled.
+`End<public>(Agent:agent):void = external {}`
 
->         # Pauses the effect at `Agent`'s locations if it is playing, or resumes the effect if it is paused.
->         # When paused the effect freezes in place.
->         TogglePause<public>(Agent:agent):void = external {}
+* Ends the effect at every `agent`'s locations. This option is only valid if *Stick to Player* is enabled.
+`EndForAll<public>():void = external {}`
 
->         # Pauses the effect at every `agent`'s locations if it is playing, or resumes the effect if it is paused.
->         # When paused the effect freezes in place.
->         TogglePauseForAll<public>():void = external {}
+* Toggles between `Begin` and `End`.
+`Toggle<public>():void = external {}`
 
->         # Removes the effect from `Agent` and continues playing at the device location. This option is only valid if *Stick to Player* is enabled.
->         Remove<public>(Agent:agent):void = external {}
+* Toggles between `Begin` and `End`.
+`Toggle<public>(Agent:agent):void = external {}`
 
->         # Removes the effect for every `agent` and continues playing at the device location. This option is only valid if *Stick to Player* is enabled.
->         RemoveFromAll<public>():void = external {}
+* Toggles between `BeginForAll` and `EndForAll`.
+`ToggleForAll<public>():void = external {}`
 
->         # Spawns the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled.
->         SpawnAt<public>(Agent:agent):void = external {}
+* Pauses the effect if the effect is running. If the effect is paused, unpauses the effect. Pausing an effect causes the effect to freeze in place.
+`TogglePause<public>():void = external {}`
 
->     # Used to place visual effects around your island. You can use these effects to enhance the overall theme and experience of your game.
->     vfx_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the effect is enabled.
->         EffectEnabledEvent<public>:listenable(tuple()) = external {}
+* Pauses the effect at `Agent`'s locations if it is playing, or resumes the effect if it is paused.
+* When paused the effect freezes in place.
+`TogglePause<public>(Agent:agent):void = external {}`
 
->         # Signaled when the effect is disabled.
->         EffectDisabledEvent<public>:listenable(tuple()) = external {}
+* Pauses the effect at every `agent`'s locations if it is playing, or resumes the effect if it is paused.
+* When paused the effect freezes in place.
+`TogglePauseForAll<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Removes the effect from `Agent` and continues playing at the device location. This option is only valid if *Stick to Player* is enabled.
+`Remove<public>(Agent:agent):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Removes the effect for every `agent` and continues playing at the device location. This option is only valid if *Stick to Player* is enabled.
+`RemoveFromAll<public>():void = external {}`
 
->         # Restarts the VFX. Triggers the VFX if it's Burst VFX.
->         Restart<public>():void = external {}
+* Spawns the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled.
+`SpawnAt<public>(Agent:agent):void = external {}`
 
->     # Used to create and manipulate volumes of water where players can swim, fish, or drive boats.
->     water_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` enters the water.
->         # Sends `agent` that entered the water.
->         AgentEntersWaterEvent<public>:listenable(agent) = external {}
+## vfx_spawner_device
 
->         # Signaled when an `agent` exits the water.
->         # Sends `agent` that exited the water.
->         AgentExitsWaterEvent<public>:listenable(agent) = external {}
+`vfx_spawner_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signals when the volume is filled to the water level set in the *Default Vertical Water Percentage* option.
->         VerticalFillingCompletedEvent<public>:listenable(tuple()) = external {}
+* Used to place visual effects around your island. You can use these effects to enhance the overall theme and experience of your game.
 
->         # Signals when the water volume is completely empty.
->         VerticalEmptyingCompletedEvent<public>:listenable(tuple()) = external {}
+* Signaled when the effect is enabled.
+`EffectEnabledEvent<public>:listenable(tuple()) = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when the effect is disabled.
+`EffectDisabledEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Resets the water level in the volume to the value set in the *Default Vertical Water Percentage* option.
->         Reset<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Starts vertically emptying the water in the volume.
->         BeginVerticalEmptying<public>():void = external {}
+* Restarts the VFX. Triggers the VFX if it's Burst VFX.
+`Restart<public>():void = external {}`
 
->         # Starts vertically filling the water in the volume.
->         BeginVerticalFilling<public>():void = external {}
+##  water_device
 
->         # Stops filling or emptying the volume.
->         StopVerticalMovement<public>():void = external {}
+`water_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Resumes either filling or emptying the volume.
->         ResumeVerticalMovement<public>():void = external {}
+* Used to create and manipulate volumes of water where players can swim, fish, or drive boats.
 
->     # Used to create a zone where players are put into a skydive state. Can customize the amount of force used to push the player, and how fast players are launched into the air. The direction of the push is in relation to the device, so you can rotate and overlap several devices, then use variable speeds to create pneumatic tubes that propel players in different directions. You can even create unique traversal (traveling) options, where players can use these zones to reach places on your island they couldn't reach any other way.
->     skydive_volume_device<public> := class<concrete><final>(effect_volume_device):
->         # Signaled when an `agent` enters the volume.
->         # Sends the `agent` that entered the volume.
->         AgentEntersEvent<public>:listenable(agent) = external {}
+* Signaled when an `agent` enters the water.
+* Sends `agent` that entered the water.
+`AgentEntersWaterEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when an `agent` exits the volume.
->         # Sends the `agent` that exited the volume.
->         AgentExitsEvent<public>:listenable(agent) = external {}
+* Signaled when an `agent` exits the water.
+* Sends `agent` that exited the water.
+`AgentExitsWaterEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the zone changes from empty to occupied.
->         # Sends the `agent` that entered the volume.
->         ZoneOccupiedEvent<public>:listenable(agent) = external {}
+* Signals when the volume is filled to the water level set in the `Default Vertical Water Percentage` option.
+`VerticalFillingCompletedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when the zone changes from occupied to empty.
->         # Sends the `agent` that last left the volume.
->         ZoneEmptiedEvent<public>:listenable(agent) = external {}
+* Signals when the water volume is completely empty.
+`VerticalEmptyingCompletedEvent<public>:listenable(tuple()) = external {}`
 
->         # Enables volume locking which prevents users from leaving the volume once they've entered.
->         EnableVolumeLocking<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Disables volume locking which prevents users from leaving the volume once they've entered.
->         DisableVolumeLocking<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Is true when `Agent` is in the volume.
->         IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}
+* Resets the water level in the volume to the value set in the *Default Vertical Water Percentage* option.
+`Reset<public>():void = external {}`
+
+* Starts vertically emptying the water in the volume.
+`BeginVerticalEmptying<public>():void = external {}`
+
+* Starts vertically filling the water in the volume.
+`BeginVerticalFilling<public>():void = external {}`
+
+* Stops filling or emptying the volume.
+`StopVerticalMovement<public>():void = external {}`
+
+* Resumes either filling or emptying the volume.
+`ResumeVerticalMovement<public>():void = external {}`
+
+## skydive_volume_device
+
+`skydive_volume_device<public> := class<concrete><final>(effect_volume_device):`
+
+* Used to create a zone where players are put into a skydive state. 
+
+* Signaled when an `agent` enters the volume.
+* Sends the `agent` that entered the volume.
+`AgentEntersEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` exits the volume.
+* Sends the `agent` that exited the volume.
+`AgentExitsEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the zone changes from empty to occupied.
+* Sends the `agent` that entered the volume.
+`ZoneOccupiedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the zone changes from occupied to empty.
+* Sends the `agent` that last left the volume.
+`ZoneEmptiedEvent<public>:listenable(agent) = external {}`
+
+* Enables volume locking which prevents users from leaving the volume once they've entered.
+`EnableVolumeLocking<public>():void = external {}`
+
+* Disables volume locking which prevents users from leaving the volume once they've entered.
+`DisableVolumeLocking<public>():void = external {}`
+
+* Is true when `Agent` is in the volume.
+`IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}`
 
 >     # Used to specify a zone where custom gameplay effects can be applied (e.g. gravity, no build, no weapons).
 >     mutator_zone_device<public> := class<concrete><final>(effect_volume_device):
