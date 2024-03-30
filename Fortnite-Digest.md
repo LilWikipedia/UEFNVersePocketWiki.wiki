@@ -4192,272 +4192,315 @@
 * Returns the *Capture Radius* (in meters) of the capture area.
 `GetRadius<public>()<varies>:float = external {}`
 
->     # Used to create a button which can trigger other devices when an agent interacts with it.
->     button_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` successfully interacts with the button for `GetInteractionTime` seconds.
->         # Sends the `agent` that interacted with the button.
->         InteractedWithEvent<public>:listenable(agent) = external {}
+## button_device
 
->         # Enables this device.
->         Enable<public>():void = external {}
+`button_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Used to create a button which can trigger other devices when an agent interacts with it.
+     
+* Signaled when an `agent` successfully interacts with the button for `GetInteractionTime` seconds.
+* Sends the `agent` that interacted with the button.
+`InteractedWithEvent<public>:listenable(agent) = external {}`
 
->         # Sets the text that displays when an `agent` is close to this button and looks at it. `Text` is limited to `64` characters.
->         SetInteractionText<public>(Text:message):void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Sets the duration of the interaction required to activate this device (in seconds).
->         SetInteractionTime<public>(Time:float):void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Returns the duration of the interaction required to activate this device (in seconds).
->         GetInteractionTime<public>()<transacts>:float = external {}
+* Sets the text that displays when an `agent` is close to this button and looks at it. `Text` is limited to `64` characters.
+`SetInteractionText<public>(Text:message):void = external {}`
 
->         # Sets the maximum amount of times this button can be interacted with before it will be disabled.
->         #  * `MaxCount` must be between `0` and `10`.
->         #  * `0` indicates no limit on trigger count.
->         SetMaxTriggerCount<public>(MaxCount:int):void = external {}
+* Sets the duration of the interaction required to activate this device (in seconds).
+`SetInteractionTime<public>(Time:float):void = external {}`
 
->         # Returns the maximum amount of times this button can be interacted with before it will be disabled.
->         #  * `GetTriggerMaxCount` will be between `0` and `10`.
->         #  * `0` indicates no limit on trigger count.
->         GetMaxTriggerCount<public>()<transacts>:int = external {}
+* Returns the duration of the interaction required to activate this device (in seconds).
+`GetInteractionTime<public>()<transacts>:float = external {}`
 
->         # Returns the number of times that this button can still be interacted with before it will be disabled. Will return `0` if `GetMaxTriggerCount` is unlimited.
->         GetTriggerCountRemaining<public>()<transacts>:int = external {}
+* Sets the maximum amount of times this button can be interacted with before it will be disabled.
+* `MaxCount` must be between `0` and `10`.
+* `0` indicates no limit on trigger count.
+`SetMaxTriggerCount<public>(MaxCount:int):void = external {}`
 
->     # Used to display custom text messages on a billboard.
->     billboard_device<public> := class<concrete><final>(creative_device_base):
->         # Shows the billboard text.
->         ShowText<public>():void = external {}
+* Returns the maximum amount of times this button can be interacted with before it will be disabled.
+* `GetTriggerMaxCount` will be between `0` and `10`.
+* `0` indicates no limit on trigger count.
+`GetMaxTriggerCount<public>()<transacts>:int = external {}`
 
->         # Hides the billboard text.
->         HideText<public>():void = external {}
+* Returns the number of times that this button can still be interacted with before it will be disabled. Will return `0` if `GetMaxTriggerCount` is unlimited.
+`GetTriggerCountRemaining<public>()<transacts>:int = external {}`
 
->         # Updates the device display to show the current *Text*.
->         UpdateDisplay<public>():void = external {}
+## billboard_device
 
->         # Sets the visibility of the device border mesh. This also determines whether the device collision is enabled.
->         SetShowBorder<public>(Show:logic):void = external {}
+`billboard_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Returns `true` if the device border is enabled.
->         GetShowBorder<public>()<transacts>:logic = external {}
+* Used to display custom text messages on a billboard.
 
->         # Sets the device *Text*.
->         SetText<public>(Text:message):void = external {}
+* Shows the billboard text.
+`ShowText<public>():void = external {}`
 
->         # Sets the *Text Size* of the device *Text*. Clamped to range [8, 24].
->         SetTextSize<public>(Size:int):void = external {}
+* Hides the billboard text.
+`HideText<public>():void = external {}`
 
->         # Returns the *Text Size* of the device *Text*.
->         GetTextSize<public>()<transacts>:int = external {}
+* Updates the device display to show the current *Text*.
+`UpdateDisplay<public>():void = external {}`
 
->     # Used to show an in world visual effect and/or a HUD marker at the desired location.
->     beacon_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Sets the visibility of the device border mesh. This also determines whether the device collision is enabled.
+`SetShowBorder<public>(Show:logic):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Returns `true` if the device border is enabled.
+`GetShowBorder<public>()<transacts>:logic = external {}`
 
->         # Adds the specified `agent` to a list of `agent`s that the Beacon will be shown to. This list of `agent`s is maintained separately from the Team Visibility set of `agent`s.
->         AddToShowList<public>(Agent:agent):void = external {}
+* Sets the device *Text*.
+`SetText<public>(Text:message):void = external {}`
 
->         # Removes the specified `agent` from the show list. The `agent` will still see the Beacon if they meet the Team Visibility check.
->         RemoveFromShowList<public>(Agent:agent):void = external {}
+* Sets the *Text Size* of the device *Text*. Clamped to range [8, 24].
+`SetTextSize<public>(Size:int):void = external {}`
 
->         # Removes all `agent`s from the show list. `Agent`s will still see the Beacon if they meet the Team Visibility check.
->         RemoveAllFromShowList<public>():void = external {}
+* Returns the *Text Size* of the device *Text*.
+`GetTextSize<public>()<transacts>:int = external {}`
 
->     # A simplified storm device that provides a way to create a single-phase storm and control its basic behaviors.
->     # To control multiple phases of the storm see `advanced_storm_controller_device`.
->     basic_storm_controller_device<public> := class<concrete><final>(storm_controller_device):
+## beacon_device
 
->     # Base class for devices that spawn items.
->     base_item_spawner_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Signaled when an `agent` picks up the spawned item.
->         # Sends the `agent` that picked up the item.
->         ItemPickedUpEvent<public>:listenable(agent) = external {}
+`beacon_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Used to show an in world visual effect and/or a HUD marker at the desired location.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->     # Used to spawn various types of balls. Can be used to control HUD elements related to the spawned balls.
->     ball_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Shows the floating HUD Icons to players, if these have been configured by the device.
->         ShowHUD<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Hides the floating HUD Icons from players, if these have been configured by the device.
->         HideHUD<public>():void = external {}
+* Adds the specified `agent` to a list of `agent`s that the Beacon will be shown to. This list of `agent`s is maintained separately from the Team Visibility set of `agent`s.
+`AddToShowList<public>(Agent:agent):void = external {}`
 
->     # Evaluates attributes for `agent` when signaled from other devices. Acts as branching logic, checking whether the `agent` associated with the signal passes all of the tests setup in this device, then sends a signal on either `PassEvent` or `FailEvent`.
->     attribute_evaluator_device<public> := class<concrete><final>(trigger_base_device):
->         # Signaled when the `agent` from `EvaluateAgent` passes the requirements specified by this device.
->         # Sends the `agent` originally passed to this device in `EvaluateAgent`.
->         PassEvent<public>:listenable(agent) = external {}
-
->         # Signaled when the `agent` from `EvaluateAgent` fails the requirements specified by this device.
->         # Sends the `agent` originally passed to this device in `EvaluateAgent`.
->         FailEvent<public>:listenable(agent) = external {}
-
->         # Tests whether the specified agent satisfies the required conditions specified on the device (e.g. eliminations/score), and fires either the `PassEvent` or `FailEvent` accordingly.
->         EvaluateAgent<public>(Agent:agent):void = external {}
-
->     # Used to boost `agent`s, vehicles, and other objects upwards into the air.
->     air_vent_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
-
->         # Disables this device.
->         Disable<public>():void = external {}
-
->         # Activates this device.
->         Activate<public>():void = external {}
+* Removes the specified `agent` from the show list. The `agent` will still see the Beacon if they meet the Team Visibility check.
+`RemoveFromShowList<public>(Agent:agent):void = external {}`
 
->     # Used to control a Battle Royale-style storm with up to 50 phases.
->     # 
->     # Like `basic_storm_controller_device`s, you can use this storm to keep players inside a playable area, but unlike the `basic_storm_controller_device`, this device generates multiple storm phases. When used in conjunction with `advanced_storm_beacon_device`s, you can customize each phase of the storm by applying one or more beacons and setting customization options for the specific phase you assign to that beacon.
->     advanced_storm_controller_device<public> := class<concrete><final>(storm_controller_device):
+* Removes all `agent`s from the show list. `Agent`s will still see the Beacon if they meet the Team Visibility check.
+`RemoveAllFromShowList<public>():void = external {}`
 
->     # Used in conjunction with `advanced_storm_controller_device` to customize individual storm phases.
->     advanced_storm_beacon_device<public> := class<concrete><final>(creative_device_base):
->         # Teleports the `advanced_storm_beacon_device` to the specified `Position` and `Rotation`. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         TeleportTo<override>(Position:vector3, Rotation:rotation)<transacts><decides>:void = external {}
+## basic_storm_controller_device
 
->         # Teleports the `advanced_storm_beacon_device` to the specified location defined by `Transform`, also applies rotation and scale accordingly. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         TeleportTo<override>(Transform:transform)<transacts><decides>:void = external {}
+`basic_storm_controller_device<public> := class<concrete><final>(storm_controller_device):`
 
->         # Moves the `advanced_storm_beacon_device` to the specified `Position` and `Rotation` over the specified time, in seconds. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         MoveTo<override>(Position:vector3, Rotation:rotation, OverTime:float)<suspends>:move_to_result = external {}
+* A simplified storm device that provides a way to create a single-phase storm and control its basic behaviors.
+*  To control multiple phases of the storm see `advanced_storm_controller_device`.
 
->         # Moves the `advanced_storm_beacon_device` to the specified `Transform` over the specified time, in seconds. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         MoveTo<override>(Transform:transform, OverTime:float)<suspends>:move_to_result = external {}
+## base_item_spawner_device
 
->     # Creates a chair where `Agent`s can sit.
->     chair_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` sits on the Chair.
->         # Sends the sitting `agent`.
->         SeatedEvent<public>:listenable(agent) = external {}
+`base_item_spawner_device<public> := class<abstract><epic_internal>(creative_device_base):`
 
->         # Signaled when an `agent` stops sitting on the Chair.
->         # Sends the standing `Agent`.
->         ExitedEvent<public>:listenable(agent) = external {}
+* Base class for devices that spawn items.
 
->         # Enables the Chair.
->         # An enabled Chair can be interacted with and occupied
->         # by any `agent` that meets the requirements.
->         Enable<public>():void = external {}
+* Signaled when an `agent` picks up the spawned item.
+* Sends the `agent` that picked up the item.
+`ItemPickedUpEvent<public>:listenable(agent) = external {}`
 
->         # Disables the Chair.
->         # A disabled Chair cannot be interacted with
->         # and any `agent` currently occupying the Chair will be ejected.
->         Disable<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Allows any seated `agent` to leave the chair manually.
->         EnableExit<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Prevents any seated `agent` from leaving the Chair manually.
->         # While Exit is disabled, call Eject to force them out.
->         DisableExit<public>():void = external {}
+## ball_spawner_device
 
->         # Makes `Agent` sit on this chair if they meet the requirements.
->         Seat<public>(Agent:agent):void = external {}
+`ball_spawner_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Ejects any `agent` currently in the chair.
->         Eject<public>():void = external {}
+* Used to spawn various types of balls. Can be used to control HUD elements related to the spawned balls.
+    
+* Shows the floating HUD Icons to players, if these have been configured by the device.
+`ShowHUD<public>():void = external {}`
 
->         # Makes `Agent` exit this chair if they are currently in the chair.
->         Eject<public>(Agent:agent):void = external {}
+* Hides the floating HUD Icons from players, if these have been configured by the device.
+`HideHUD<public>():void = external {}`
 
->         # Succeeds if `Agent` is currently in the chair .
->         IsSeated<public>(Agent:agent)<transacts><decides>:void = external {}
+## attribute_evaluator_device
 
->         # Succeeds if the chair is currently occupied.
->         IsOccupied<public>()<transacts><decides>:void = external {}
+`attribute_evaluator_device<public> := class<concrete><final>(trigger_base_device):`
 
->         # Returns the `agent` currently occupying the chair.
->         GetSeatedAgent<public>():?agent = external {}
+* Evaluates attributes for `agent` when signaled from other devices. Acts as branching logic, checking whether the `agent` associated with the signal passes all of the tests setup in this device, then sends a signal on either `PassEvent` or `FailEvent`.
 
->     using {/Fortnite.com/Vehicles}
->     # Specialized `vehicle_spawner_device` that allows a Whiplash sports car to be configured and spawned.
->     vehicle_spawner_sports_car_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Signaled when the `agent` from `EvaluateAgent` passes the requirements specified by this device.
+* Sends the `agent` originally passed to this device in `EvaluateAgent`.
+`PassEvent<public>:listenable(agent) = external {}`
 
->     # Base class for various specialized vehicle spawners which allow specific vehicle types to be spawned and configured with specialized options.
->     vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Signaled when an `agent` enters the vehicle.
->         # Sends the `agent` that entered the vehicle.
->         AgentEntersVehicleEvent<public>:listenable(agent) = external {}
+* Signaled when the `agent` from `EvaluateAgent` fails the requirements specified by this device.
+* Sends the `agent` originally passed to this device in `EvaluateAgent`.
+`FailEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when an `agent` exits the vehicle.
->         # Sends the `agent` that exited the vehicle.
->         AgentExitsVehicleEvent<public>:listenable(agent) = external {}
+* Tests whether the specified agent satisfies the required conditions specified on the device (e.g. eliminations/score), and fires either the `PassEvent` or `FailEvent` accordingly.
+`EvaluateAgent<public>(Agent:agent):void = external {}`
 
->         # Signaled when a vehicle is spawned or respawned by this device.
->         # Sends the fort_vehicle who was spawned.
->         SpawnedEvent<public>:listenable(fort_vehicle) = external {}
+## air_vent_device
 
->         # Signaled when a vehicle is spawned or respawned by this device.
->         # Deprecated, use SpawnedEvent instead.
->         VehicleSpawnedEvent<public>:listenable(tuple()) = external {}
+`air_vent_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when a vehicle is destroyed.
->         # Deprecated, use DestroyedEvent instead.
->         VehicleDestroyedEvent<public>:listenable(tuple()) = external {}
+* Used to boost `agent`s, vehicles, and other objects upwards into the air.
+     
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Signaled when a vehicle is destroyed.
->         DestroyedEvent<public>:listenable(tuple()) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Activates this device.
+`Activate<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+## advanced_storm_controller_device
 
->         # Sets `agent` as the vehicle's driver.
->         AssignDriver<public>(Agent:agent):void = external {}
+`advanced_storm_controller_device<public> := class<concrete><final>(storm_controller_device):`
 
->         # Destroys the vehicle if it exists.
->         DestroyVehicle<public>():void = external {}
+* Storm with custom phases
 
->         # Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns.
->         RespawnVehicle<public>():void = external {}
+## advanced_storm_beacon_device
 
->     # Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
->     vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):
+`advanced_storm_beacon_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
->     vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Use with `advanced_storm_controller_device` to customize storm phases
 
->     # Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
->     vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Teleports the `advanced_storm_beacon_device` to the specified `Position` and `Rotation`. 
+* Existing storms will not target the new location, but newly generated storms will.
+`TeleportTo<override>(Position:vector3, Rotation:rotation)<transacts><decides>:void = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
->     vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Teleports the `advanced_storm_beacon_device` to the specified location defined by `Transform`, also applies rotation and scale accordingly. 
+* Existing storms will not target the new location, but newly generated storms will.
+`TeleportTo<override>(Transform:transform)<transacts><decides>:void = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
->     vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Moves the `advanced_storm_beacon_device` to the specified `Position` and `Rotation` over the specified time, in seconds. 
+* Existing storms will not target the new location, but newly generated storms will.
+`MoveTo<override>(Position:vector3, Rotation:rotation, OverTime:float)<suspends>:move_to_result = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
->     vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Moves the `advanced_storm_beacon_device` to the specified `Transform` over the specified time, in seconds. 
+* Existing storms will not target the new location, but newly generated storms will.
+`MoveTo<override>(Transform:transform, OverTime:float)<suspends>:move_to_result = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
->     vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):
 
->     # Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
->     vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):
+## chair_device
 
->     # Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
->     vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):
+`chair_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
->     vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Creates a chair where `Agent`s can sit.
+
+* Signaled when an `agent` sits on the Chair.
+* Sends the sitting `agent`.
+`SeatedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` stops sitting on the Chair.
+* Sends the standing `Agent`.
+`ExitedEvent<public>:listenable(agent) = external {}`
+
+* Enables the Chair.
+`Enable<public>():void = external {}`
+
+* Disables the Chair.
+`Disable<public>():void = external {}`
+
+* Allows any seated `agent` to leave the chair manually.
+`EnableExit<public>():void = external {}`
+
+* Prevents any seated `agent` from leaving the Chair manually.
+* While Exit is disabled, call Eject to force them out.
+`DisableExit<public>():void = external {}`
+
+* Makes `Agent` sit on this chair if they meet the requirements.
+`Seat<public>(Agent:agent):void = external {}`
+
+* Ejects any `agent` currently in the chair.
+`Eject<public>():void = external {}`
+
+* Makes `Agent` exit this chair if they are currently in the chair.
+`Eject<public>(Agent:agent):void = external {}`
+
+* Succeeds if `Agent` is currently in the chair .
+`IsSeated<public>(Agent:agent)<transacts><decides>:void = external {}`
+
+* Succeeds if the chair is currently occupied.
+`IsOccupied<public>()<transacts><decides>:void = external {}`
+
+* Returns the `agent` currently occupying the chair.
+`GetSeatedAgent<public>():?agent = external {}`
+
+##  vehicle_spawner_device
+
+`using {/Fortnite.com/Vehicles}`
+
+` vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device_base):`
+
+* Base class for various specialized vehicle spawners which allow specific vehicle types to be spawned and configured with specialized options.
+
+` vehicle_spawner_sports_car_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Whiplash sports car to be configured and spawned.
+
+* Signaled when an `agent` enters the vehicle.
+* Sends the `agent` that entered the vehicle.
+`AgentEntersVehicleEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` exits the vehicle.
+* Sends the `agent` that exited the vehicle.
+`AgentExitsVehicleEvent<public>:listenable(agent) = external {}`
+
+* Signaled when a vehicle is spawned or respawned by this device.
+* Sends the fort_vehicle who was spawned.
+`SpawnedEvent<public>:listenable(fort_vehicle) = external {}`
+
+* Signaled when a vehicle is spawned or respawned by this device.
+* Deprecated, use SpawnedEvent instead.
+`VehicleSpawnedEvent<public>:listenable(tuple()) = external {}`
+
+* Signaled when a vehicle is destroyed.
+* Deprecated, use DestroyedEvent instead.
+`VehicleDestroyedEvent<public>:listenable(tuple()) = external {}`
+
+* Signaled when a vehicle is destroyed.
+`DestroyedEvent<public>:listenable(tuple()) = external {}`
+
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Sets `agent` as the vehicle's driver.
+`AssignDriver<public>(Agent:agent):void = external {}`
+
+* Destroys the vehicle if it exists.
+`DestroyVehicle<public>():void = external {}`
+
+* Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns.
+`RespawnVehicle<public>():void = external {}`
+
+     # Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
+     vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
+     vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
+     vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
+     vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
+     vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
+     vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
+     vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
+     vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
+     vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):
+
+     # Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
+     vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):
 
 >     # Specialized `vehicle_spawner_device` that allows a pickup truck to be configured and spawned.
 >     vehicle_spawner_pickup_truck_device<public> := class<concrete><final>(vehicle_spawner_device):
