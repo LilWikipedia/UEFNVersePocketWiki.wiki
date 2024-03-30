@@ -2534,433 +2534,465 @@
 * Is true when `Agent` is in the volume.
 `IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->     # Used to specify a zone where custom gameplay effects can be applied (e.g. gravity, no build, no weapons).
->     mutator_zone_device<public> := class<concrete><final>(effect_volume_device):
->         # Signaled when an `agent` in this zone begins emoting. This will not signal if the `agent` is on the *Safe Team* or if *Affects Players* is disabled.
->         # Sends the `agent` that started emoting.
->         AgentBeginsEmotingEvent<public>:listenable(agent) = external {}
+## mutator_zone_device
+`mutator_zone_device<public> := class<concrete><final>(effect_volume_device):`
 
->         # Signaled when an `agent` in this zone ends emoting. This will not signal if the `agent` is on the *Safe Team* or if *Affects Players* is disabled.
->         # Sends the `agent` that stopped emoting.
->         AgentEndsEmotingEvent<public>:listenable(agent) = external {}
+* Used to specify a zone where custom gameplay effects can be applied (e.g. gravity, no build, no weapons).
 
->         # Signaled when an `agent` enters this zone.
->         # Sends the `agent` entering this zone.
->         AgentEntersEvent<public>:listenable(agent) = external {}
+* Signaled when an `agent` in this zone begins emoting. This will not signal if the `agent` is on the *Safe Team* or if *Affects Players* is disabled.
+* Sends the `agent` that started emoting.
+`AgentBeginsEmotingEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when an `agent` exits this zone.
->         # Sends the `agent` exiting this zone.
->         AgentExitsEvent<public>:listenable(agent) = external {}
+* Signaled when an `agent` in this zone ends emoting. This will not signal if the `agent` is on the *Safe Team* or if *Affects Players* is disabled.
+* Sends the `agent` that stopped emoting.
+`AgentEndsEmotingEvent<public>:listenable(agent) = external {}`
 
->         # Updates *Selected Class* to `Agent`'s class.
->         UpdateSelectedClass<public>(Agent:agent):void = external {}
+* Signaled when an `agent` enters this zone.
+* Sends the `agent` entering this zone.
+`AgentEntersEvent<public>:listenable(agent) = external {}`
 
->         # Updates *Selected Team* to `Agent`'s team.
->         UpdateSelectedTeam<public>(Agent:agent):void = external {}
+* Signaled when an `agent` exits this zone.
+* Sends the `agent` exiting this zone.
+`AgentExitsEvent<public>:listenable(agent) = external {}`
 
->         # Is true when `Agent` is in the zone.
->         IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}
+* Updates `Selected Class` to `Agent`'s class.
+`UpdateSelectedClass<public>(Agent:agent):void = external {}`
 
->     # Used to specify an area which allows (or prevents) various objects, terrain, or buildings from being set on fire.
->     fire_volume_device<public> := class<concrete><final>(effect_volume_device):
->         # Extinguishes objects inside this device area.
->         Extinguish<public>():void = external {}
+* Updates `Selected Team` to `Agent`'s team.
+`UpdateSelectedTeam<public>(Agent:agent):void = external {}`
 
->         # Ignites objects inside this device area.
->         Ignite<public>():void = external {}
+* Is true when `Agent` is in the zone.
+`IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->     # Base class for types of volumes with special gameplay properties.
->     effect_volume_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+## fire_volume_device
+`fire_volume_device<public> := class<concrete><final>(effect_volume_device):`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Used to specify an area which allows (or prevents) various objects, terrain, or buildings from being set on fire.
+    
+* Extinguishes objects inside this device area.
+`Extinguish<public>():void = external {}`
 
->     # Used to specify an area volume which can damage `agent`s, vehicles, and creatures.
->     damage_volume_device<public> := class<concrete><final>(effect_volume_device):
->         # Signaled when an `agent` enters the volume.
->         # Sends the `agent` entering the volume.
->         AgentEntersEvent<public>:listenable(agent) = external {}
+* Ignites objects inside this device area.
+`Ignite<public>():void = external {}`
 
->         # Signaled when an `agent` exits the volume.
->         # Sends the `agent` exiting the volume.
->         AgentExitsEvent<public>:listenable(agent) = external {}
+## effect_volume_device
+`effect_volume_device<public> := class<abstract><epic_internal>(creative_device_base):`
+* Base class for types of volumes with special gameplay properties.
+     
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Updates *Selected Class* to `Agent`'s class.
->         UpdateSelectedClass<public>(Agent:agent):void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Updates *Selected Team* to `Agent`'s team.
->         UpdateSelectedTeam<public>(Agent:agent):void = external {}
+## damage_volume_device
+`damage_volume_device<public> := class<concrete><final>(effect_volume_device):`
+* Used to specify an area volume which can damage `agent`s, vehicles, and creatures.
+     
+* Signaled when an `agent` enters the volume.
+* Sends the `agent` entering the volume.
+`AgentEntersEvent<public>:listenable(agent) = external {}`
 
->         # Sets the damage to be applied each tick within the volume. `Damage` is clamped between `1` and `500`.
->         SetDamage<public>(Damage:int):void = external {}
+* Signaled when an `agent` exits the volume.
+* Sends the `agent` exiting the volume.
+`AgentExitsEvent<public>:listenable(agent) = external {}`
 
->         # Returns the damage to be applied each tick within the volume.
->         GetDamage<public>()<transacts>:int = external {}
+`UpdateSelectedClass<public>(Agent:agent):void = external {}`
 
->         # Is true when `Agent` is in the zone.
->         IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}
+`UpdateSelectedTeam<public>(Agent:agent):void = external {}`
 
->     # Creates an impenetrable zone that can block `agent` movement and weapon fire.
->     barrier_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Sets the damage to be applied each tick within the volume. `Damage` is clamped between `1` and `500`.
+`SetDamage<public>(Damage:int):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Returns the damage to be applied each tick within the volume.
+`GetDamage<public>()<transacts>:int = external {}`
 
->         # Adds the specified `agent` to a list of additional `agent`s that the Barrier should ignore. This list is in addition to the Ignore Team and Ignore Class options. Note: Has no effect on bullets.
->         AddToIgnoreList<public>(Agent:agent):void = external {}
+* Is true when `Agent` is in the zone.
+`IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Removes the specified `agent` from the ignore list. The `agent` will still be ignored if they are on an ignored team or of an ignored class.
->         RemoveFromIgnoreList<public>(Agent:agent):void = external {}
+## barrier_device
+`barrier_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Removes all `agent`s from the ignore list. `Agent`s will still be ignored if they are on an ignored team or of an ignored class.
->         RemoveAllFromIgnoreList<public>():void = external {}
+* Creates an impenetrable zone that can block `agent` movement and weapon fire.
 
->     using {/UnrealEngine.com/Temporary/SpatialMath}
->     # Used to trigger a visual effect (a glow or an outline) when `agent`s pick it up.
->     visual_effect_powerup_device<public> := class<concrete><final>(powerup_device):
+*  Enables this device.
+`Enable<public>():void = external {}`
 
->     # Holds and spawns items, with an optional cost for each item. Can hold up to three items, and `agent`s can cycle between these by hitting the machine with their pickaxe.
->     vending_machine_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an item is spawned from this device.
->         # Sends the `agent` that used this device.
->         ItemSpawnedEvent<public>:listenable(agent) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Adds the specified `agent` to a list of additional `agent`s that the Barrier should ignore. This list is in addition to the Ignore Team and Ignore Class options. Note: Has no effect on bullets.
+`AddToIgnoreList<public>(Agent:agent):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Removes the specified `agent` from the ignore list. The `agent` will still be ignored if they are on an ignored team or of an ignored class.
+`RemoveFromIgnoreList<public>(Agent:agent):void = external {}`
 
->         # Cycles the screen to show the next item.
->         CycleToNextItem<public>():void = external {}
+* Removes all `agent`s from the ignore list. `Agent`s will still be ignored if they are on an ignored team or of an ignored class.
+`RemoveAllFromIgnoreList<public>():void = external {}`
 
->         # Spawns an item.
->         SpawnItem<public>():void = external {}
 
->     # Used to relay events to other linked devices.
->     trigger_device<public> := class<concrete><final>(trigger_base_device):
->         # Signaled when an `agent` triggers this device.
->         # Sends the `agent` that used this device. Returns `false` if no `agent` triggered the action (ex: it was triggered through code).
->         TriggeredEvent<public>:listenable(?agent) = external {}
+## visual_effect_powerup_device
+`visual_effect_powerup_device<public> := class<concrete><final>(powerup_device):` 
+* Used to trigger a visual effect (a glow or an outline) when `agent`s pick it up.
+ `using {/UnrealEngine.com/Temporary/SpatialMath}`
 
->         # Triggers this device with `Agent` being passed as the `agent` that triggered the action. Use an `agent` reference when this device is setup to require one (for instance, you want to trigger the device only with a particular `agent`.
->         Trigger<public>(Agent:agent):void = external {}
 
->         # Triggers this device, causing it to activate its `TriggeredEvent` event.
->         Trigger<public>():void = external {}
+## vending_machine_device
+`vending_machine_device<public> := class<concrete><final>(creative_device_base):`
+* Holds and spawns items, with an optional cost for each item. Can hold up to three items, and `agent`s can cycle between these by hitting the machine with their pickaxe.
 
->     # Base class for various specialized trigger devices. See also: * `trigger_device` * `perception_trigger_device` * `attribute_evaluator_device`
->     trigger_base_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when an item is spawned from this device.
+* Sends the `agent` that used this device.
+`ItemSpawnedEvent<public>:listenable(agent) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Resets the number of times this device has been activated. This will set `GetTriggerCountRemaining` back to `0`
->         Reset<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Sets the maximum amount of times this device can trigger.
->         #  * `0` can be used to indicate no limit on trigger count.
->         #  * `MaxCount` is clamped between [0,20].
->         SetMaxTriggerCount<public>(MaxCount:int):void = external {}
+* Cycles the screen to show the next item.
+`CycleToNextItem<public>():void = external {}`
 
->         # Gets the maximum amount of times this device can trigger.
->         #  * `0` indicates no limit on trigger count.
->         GetMaxTriggerCount<public>()<transacts>:int = external {}
+* Spawns an item.
+`SpawnItem<public>():void = external {}`
 
->         # Returns the number of times that this device can still be triggered before hitting `GetMaxTriggerCount`.
->         # Returns `0` if `GetMaxTriggerCount` is unlimited.
->         GetTriggerCountRemaining<public>()<transacts>:int = external {}
+## trigger_device
 
->         # Sets the time (in seconds) after triggering, before the device can be triggered again (if `MaxTrigger` count allows).
->         SetResetDelay<public>(Time:float):void = external {}
+`trigger_device<public> := class<concrete><final>(trigger_base_device):`
 
->         # Gets the time (in seconds) before the device can be triggered again (if `MaxTrigger` count allows).
->         GetResetDelay<public>()<transacts>:float = external {}
+* Used to relay events to other linked devices.
+    
+* Signaled when an `agent` triggers this device.
+* Sends the `agent` that used this device. Returns `false` if no `agent` triggered the action (ex: it was triggered through code).
+`TriggeredEvent<public>:listenable(?agent) = external {}`
 
->         # Sets the time (in seconds) which must pass after triggering, before this device informs other external devices that it has been triggered.
->         SetTransmitDelay<public>(Time:float):void = external {}
+* Triggers this device with `Agent` being passed as the `agent` that triggered the action. Use an `agent` reference when this device is setup to require one for instance, you want to trigger the device only with a particular `agent`.
+`Trigger<public>(Agent:agent):void = external {}`
 
->         # Gets the time (in seconds) which must pass after triggering, before this device informs other external devices that it has been triggered.
->         GetTransmitDelay<public>()<transacts>:float = external {}
+* Triggers this device, causing it to activate its `TriggeredEvent` event.
+`Trigger<public>():void = external {}`
 
->     # A trap device that destroys the tile it's placed on when activated.
->     trick_tile_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the tile this device is attached to is removed. This may occur later than `TriggeredEvent` if *Activation Delay* is set on the device.
->         # Sends the `agent` that activated this device.
->         ActivatedEvent<public>:listenable(agent) = external {}
+##  trigger_base_device
 
->         # Signaled when this device is triggered.
->         # Sends the `agent` that triggered this device.
->         TriggeredEvent<public>:listenable(agent) = external {}
+` trigger_base_device<public> := class<abstract><epic_internal>(creative_device_base):`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Base class for various specialized trigger devices. See also: * `trigger_device` * `perception_trigger_device` * `attribute_evaluator_device`
+   
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Disables this device. While disabled this device will not react to incoming events.
->         Disable<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Flips the device between `Enabled` and `Disable`.
->         ToggleEnabled<public>():void = external {}
+* Resets the number of times this device has been activated. This will set `GetTriggerCountRemaining` back to `0`
+`Reset<public>():void = external {}`
 
->         # Restores the tile removed when this device was triggered.
->         Reset<public>():void = external {}
+* Sets max times device can be triggered
+* `0` can be used to indicate no limit on trigger count.
+* `MaxCount` is clamped between [0,20].
+`SetMaxTriggerCount<public>(MaxCount:int):void = external {}`
 
->         # Enables this device to trigger when an `agent` makes contact with the device.
->         EnableAgentContactTrigger<public>():void = external {}
+* Gets the maximum amount of times this device can trigger.
+* `0` indicates no limit on trigger count.
+`GetMaxTriggerCount<public>()<transacts>:int = external {}`
 
->         # Disables this device from triggering when an `agent` makes contact with the device.
->         DisableAgentContactTrigger<public>():void = external {}
+* Returns the number of times that this device can still be triggered before hitting `GetMaxTriggerCount`.
+* Returns `0` if `GetMaxTriggerCount` is unlimited.
+`GetTriggerCountRemaining<public>()<transacts>:int = external {}`
 
->         # Flips the device between `EnableAgentContactTrigger` and `DisableAgentContactTrigger.
->         ToggleAgentContactTrigger<public>():void = external {}
+* Sets the time (in seconds) after triggering, before the device can be triggered again if `MaxTrigger` count allows.
+`SetResetDelay<public>(Time:float):void = external {}`
 
->         # Triggers the device, removing the associated tile.
->         Trigger<public>():void = external {}
+* Gets the time (in seconds) before the device can be triggered again if `MaxTrigger` count allows.
+`GetResetDelay<public>()<transacts>:float = external {}`
 
->         # Teleports the `trick_tile_device` to the specified `Position` and `Rotation`. 
->         # Only the trigger will teleport, the target buildings will not change. 
->         TeleportTo<override>(Position:vector3, Rotation:rotation)<transacts><decides>:void = external {}
+* Sets the time (in seconds) which must pass after triggering, before this device informs other external devices that it has been triggered.
+`SetTransmitDelay<public>(Time:float):void = external {}`
 
->         # Teleports the `trick_tile_device` to the specified location defined by `Transform`, also applies rotation and scale accordingly. 
->         # Only the trigger will teleport, the target buildings will not change. 
->         TeleportTo<override>(Transform:transform)<transacts><decides>:void = external {}
+* Gets the time (in seconds) which must pass after triggering, before this device informs other external devices that it has been triggered.
+`GetTransmitDelay<public>()<transacts>:float = external {}`
 
->         # Moves the `trick_tile_device` to the specified `Position` and `Rotation` over the specified time, in seconds. 
->         # Only the trigger will move, the target buildings will not change. 
->         MoveTo<override>(Position:vector3, Rotation:rotation, OverTime:float)<suspends>:move_to_result = external {}
+## trick_tile_device
+`trick_tile_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Moves the `trick_tile_device` to the specified `Transform` over the specified time, in seconds. 
->         # Only the trigger will move, the target buildings will not change. 
->         MoveTo<override>(Transform:transform, OverTime:float)<suspends>:move_to_result = external {}
+* A trap device that destroys the tile it's placed on when activated.
+     
+* Signaled when the tile this device is attached to is removed. This may occur later than `TriggeredEvent` if *Activation Delay* is set on the device.
+* Sends the `agent` that activated this device.
+`ActivatedEvent<public>:listenable(agent) = external {}`
 
->     # Allows creation and HUD tracking of custom objectives for `agent`s to complete.
->     tracker_device<public> := class<concrete><final>(creative_device_base):
->         # Resets the progress for `Agent` (and any `agent`s sharing progress).
->         Reset<public>(Agent:agent):void = external {}
+* Signaled when this device is triggered.
+* Sends the `agent` that triggered this device.
+`TriggeredEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the tracked value reaches `GetTarget` for an `agent`.
->         # Sends the `agent` that reached `GetTarget` for their tracked value.
->         CompleteEvent<public>:listenable(agent) = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Assigns the device to `Agent` (and any `agent`s sharing progress).
->         Assign<public>(Agent:agent):void = external {}
+* Disables this device. While disabled this device will not react to incoming events.
+`Disable<public>():void = external {}`
 
->         # Assigns this device to all valid `agent`s.
->         AssignToAll<public>():void = external {}
+* Flips the device between `Enabled` and `Disable`.
+`ToggleEnabled<public>():void = external {}`
 
->         # Removes this device from `Agent` (and any `agent`s sharing progress).
->         Remove<public>(Agent:agent):void = external {}
+* Restores the tile removed when this device was triggered.
+`Reset<public>():void = external {}`
 
->         # Removes this device from all valid `agent`s.
->         RemoveFromAll<public>():void = external {}
+* Enables this device to trigger when an `agent` makes contact with the device.
+`EnableAgentContactTrigger<public>():void = external {}`
 
->         # The objective immediately completes.
->         Complete<public>(Agent:agent):void = external {}
+* Disables this device from triggering when an `agent` makes contact with the device.
+`DisableAgentContactTrigger<public>():void = external {}`
 
->         # Increases the tracked value by *Amount to Change on Received Signal* for `Agent`.
->         Increment<public>(Agent:agent):void = external {}
+* Flips the device between `EnableAgentContactTrigger` and `DisableAgentContactTrigger.
+`ToggleAgentContactTrigger<public>():void = external {}`
 
->         # Decrease the tracked value by *Amount to Change on Received Signal* for `Agent`.
->         Decrement<public>(Agent:agent):void = external {}
+* Triggers the device, removing the associated tile.
+`Trigger<public>():void = external {}`
 
->         # Increases the target value for `Agent` by 1.
->         IncreaseTargetValue<public>(Agent:agent):void = external {}
+* Teleports the `trick_tile_device` to the specified `Position` and `Rotation`. 
+* Only the trigger will teleport, the target buildings will not change. 
+`TeleportTo<override>(Position:vector3, Rotation:rotation)<transacts><decides>:void = external {}`
 
->         # Decreases the target value for `Agent` by 1.
->         DecreaseTargetValue<public>(Agent:agent):void = external {}
+* Teleports the `trick_tile_device` to the specified location defined by `Transform`, also applies rotation and scale accordingly. 
+* Only the trigger will teleport, the target buildings will not change. 
+`TeleportTo<override>(Transform:transform)<transacts><decides>:void = external {}`
 
->         # Saves tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*.
->         Save<public>(Agent:agent):void = external {}
+* Moves the `trick_tile_device` to the specified `Position` and `Rotation` over the specified time, in seconds. 
+* Only the trigger will move, the target buildings will not change. 
+`MoveTo<override>(Position:vector3, Rotation:rotation, OverTime:float)<suspends>:move_to_result = external {}`
 
->         # Loads tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*.
->         Load<public>(Agent:agent):void = external {}
+* Moves the `trick_tile_device` to the specified `Transform` over the specified time, in seconds. 
+* Only the trigger will move, the target buildings will not change. 
+`MoveTo<override>(Transform:transform, OverTime:float)<suspends>:move_to_result = external {}`
 
->         # Loads tracked progress for all valid `agent`s. Only valid if *Use Persistence* is set to *Use*.
->         LoadForAll<public>():void = external {}
+## tracker_device
+`tracker_device<public> := class<concrete><final>(creative_device_base):`
+* Allows creation and HUD tracking of custom objectives for `agent`s to complete.
 
->         # Clears tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*.
->         ClearPersistence<public>(Agent:agent):void = external {}
+* Resets the progress for `Agent` and any `agent`s sharing progress.
+`Reset<public>(Agent:agent):void = external {}`
 
->         # Sets a description for the `tracker_device`, which is displayed if *Show on HUD* is enabled.
->         # `Text` has a 64 character limit.
->         SetDescriptionText<public>(Text:message):void = external {}
+* Signaled when the tracked value reaches `GetTarget` for an `agent`.
+* Sends the `agent` that reached `GetTarget` for their tracked value.
+`CompleteEvent<public>:listenable(agent) = external {}`
 
->         # Sets the target value that must be achieved in order for `CompleteEvent` to trigger.
->         # Clamped to `0 <= TargetValue <= 10000`.
->         SetTarget<public>(TargetValue:int):void = external {}
+* Assigns the device to `Agent` (and any `agent`s sharing progress).
+`Assign<public>(Agent:agent):void = external {}`
 
->         # Returns the target value that must be achieved in order for `CompleteEvent` to trigger.
->         # Clamped to `0 <= GetTarget <= 10000`.
->         GetTarget<public>()<transacts>:int = external {}
+* Assigns this device to all valid `agent`s.
+`AssignToAll<public>():void = external {}`
 
->         # Sets the current tracked value for the device for all active players.
->         SetValue<public>(Value:int):void = external {}
+* Removes this device from `Agent` and any `agent`s sharing progress.
+`Remove<public>(Agent:agent):void = external {}`
 
->         # Sets the current tracked value for the device for the Team at the `TeamIndex`.
->         # If *Sharing* is set to *Individual*, this will set the value for all team members.
->         # If *Sharing* is set to *All*, this will set the value for all players.
->         SetValue<public>(TeamIndex:int, Value:int):void = external {}
+* Removes this device from all valid `agent`s.
+`RemoveFromAll<public>():void = external {}`
 
->         # Sets the current tracked value for the device for a specific 'Agent'.
->         # If *Sharing* is set to *Team*, this will set the value for their team.
->         # If *Sharing* is set to *All*, this will set the value for everyone.
->         SetValue<public>(Agent:agent, Value:int):void = external {}
+* The objective immediately completes.
+`Complete<public>(Agent:agent):void = external {}`
 
->         # Returns the current total tracked value for all players.
->         GetValue<public>()<transacts>:int = external {}
+* Increases the tracked value by *Amount to Change on Received Signal* for `Agent`.
+`Increment<public>(Agent:agent):void = external {}`
 
->         # Returns the current total tracked value for the team at `TeamIndex`.
->         GetValue<public>(TeamIndex:int)<transacts>:int = external {}
+* Decrease the tracked value by *Amount to Change on Received Signal* for `Agent`.
+`Decrement<public>(Agent:agent):void = external {}`
 
->         # Returns the current tracked value for `Agent`.
->         GetValue<public>(Agent:agent)<transacts>:int = external {}
+* Increases the target value for `Agent` by 1.
+`IncreaseTargetValue<public>(Agent:agent):void = external {}`
 
->         # Sets the title for the `tracker_device`, which is displayed if *Show on HUD* is enabled.
->         # `Text` has a 32 character limit.
->         SetTitleText<public>(Text:message):void = external {}
+* Decreases the target value for `Agent` by 1.
+`DecreaseTargetValue<public>(Agent:agent):void = external {}`
 
->         # Is true if `Agent` currently has the quest active.
->         IsActive<public>(Agent:agent)<transacts><decides>:void = external {}
+* Saves tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*.
+`Save<public>(Agent:agent):void = external {}`
 
->         # Is true if `Agent` has reached the *TargetValue* for the tracker.
->         HasReachedTarget<public>(Agent:agent)<transacts><decides>:void = external {}
+* Loads tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*.
+`Load<public>(Agent:agent):void = external {}`
 
->     # Provides a way to keep track of the time something has taken, either for scoreboard purposes, or to trigger actions. It can be configured in several ways, either acting as a countdown to an event that is triggered at the end, or as a stopwatch for an action that needs to be completed before a set time runs out.
->     timer_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the timer completes or ends with success.
->         # Sends the `agent` that activated the timer, if any.
->         SuccessEvent<public>:listenable(?agent) = external {}
+* Loads tracked progress for all valid `agent`s. Only valid if *Use Persistence* is set to *Use*.
+`LoadForAll<public>():void = external {}`
 
->         # Signaled when the timer completes or ends with failure.
->         # Sends the `agent` that activated the timer, if any.
->         FailureEvent<public>:listenable(?agent) = external {}
+* Clears tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*.
+`ClearPersistence<public>(Agent:agent):void = external {}`
 
->         # Signaled when the timer enters *Urgency Mode*.
->         # Sends the `agent` that activated the timer, if any.
->         StartUrgencyModeEvent<public>:listenable(?agent) = external {}
+* Sets a description for the `tracker_device`, which is displayed if *Show on HUD* is enabled.
+* `Text` has a 64 character limit.
+`SetDescriptionText<public>(Text:message):void = external {}`
 
->         # Enables this device for `Agent`.
->         Enable<public>(Agent:agent):void = external {}
+* Sets the target value that must be achieved in order for `CompleteEvent` to trigger.
+* Clamped to `0 <= TargetValue <= 10000`.
+`SetTarget<public>(TargetValue:int):void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Returns the target value that must be achieved in order for `CompleteEvent` to trigger.
+* Clamped to `0 <= GetTarget <= 10000`.
+`GetTarget<public>()<transacts>:int = external {}`
 
->         # Disables this device for `Agent`. While disabled this device will not receive signals.
->         Disable<public>(Agent:agent):void = external {}
+* Sets the current tracked value for the device for all active players.
+`SetValue<public>(Value:int):void = external {}`
 
->         # Disables this device. While disabled this device will not receive signals.
->         Disable<public>():void = external {}
+* Sets the current tracked value for the device for the Team at the `TeamIndex`.
+* If *Sharing* is set to *Individual*, this will set the value for all team members.
+* If *Sharing* is set to *All*, this will set the value for all players.
+`SetValue<public>(TeamIndex:int, Value:int):void = external {}`
 
->         # Resets the timer back to its base time and stops it for `Agent`.
->         Reset<public>(Agent:agent):void = external {}
+* Sets the current tracked value for the device for a specific 'Agent'.
+* If *Sharing* is set to *Team*, this will set the value for their team.
+* If *Sharing* is set to *All*, this will set the value for everyone.
+`SetValue<public>(Agent:agent, Value:int):void = external {}`
 
->         # Resets the timer back to its base time and stops it.
->         Reset<public>():void = external {}
+* Returns the current total tracked value for all players.
+`GetValue<public>()<transacts>:int = external {}`
 
->         # Resets the timer back to its base time and stops it for all `agent`s.
->         ResetForAll<public>(Agent:agent):void = external {}
+* Returns the current total tracked value for the team at `TeamIndex`.
+`GetValue<public>(TeamIndex:int)<transacts>:int = external {}`
 
->         # Resets the timer back to its base time and stops it for all `agent`s.
->         ResetForAll<public>():void = external {}
+* Returns the current tracked value for `Agent`.
+`GetValue<public>(Agent:agent)<transacts>:int = external {}`
 
->         # Starts the timer for `Agent`.
->         Start<public>(Agent:agent):void = external {}
+* Set HUD title
+* `Text` has a 32 character limit.
+`SetTitleText<public>(Text:message):void = external {}`
 
->         # Starts the timer.
->         Start<public>():void = external {}
+* Is true if `Agent` currently has the quest active.
+`IsActive<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Pauses the timer for `Agent`.
->         Pause<public>(Agent:agent):void = external {}
+* Is true if `Agent` has reached the *TargetValue* for the tracker.
+`HasReachedTarget<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Pauses the timer.
->         Pause<public>():void = external {}
+## timer_device
+`timer_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Resumes the timer for `Agent`.
->         Resume<public>(Agent:agent):void = external {}
+* Provides a way to keep track of the time something has taken, either for scoreboard purposes, or to trigger actions. It can be configured in several ways, either acting as a countdown to an event that is triggered at the end, or as a stopwatch for an action that needs to be completed before a set time runs out.
 
->         # Resumes the timer.
->         Resume<public>():void = external {}
+* Signaled when the timer completes or ends with success.
+* Sends the `agent` that activated the timer, if any.
+`SuccessEvent<public>:listenable(?agent) = external {}`
 
->         # Completes the timer for `Agent`.
->         Complete<public>(Agent:agent):void = external {}
+* Signaled when the timer completes or ends with failure.
+* Sends the `agent` that activated the timer, if any.
+`FailureEvent<public>:listenable(?agent) = external {}`
 
->         # Completes the timer.
->         Complete<public>():void = external {}
+* Signaled when the timer enters *Urgency Mode*.
+* Sends the `agent` that activated the timer, if any.
+`StartUrgencyModeEvent<public>:listenable(?agent) = external {}`
 
->         # Starts the timer for all `agent`s.
->         StartForAll<public>(Agent:agent):void = external {}
+* Enables this device for `Agent`.
+`Enable<public>(Agent:agent):void = external {}`
 
->         # Starts the timer for all `agent`s.
->         StartForAll<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Pauses the timer for all `agent`s.
->         PauseForAll<public>(Agent:agent):void = external {}
+* Disables this device for `Agent`. While disabled this device will not receive signals.
+`Disable<public>(Agent:agent):void = external {}`
 
->         # Pauses the timer for all `agent`s.
->         PauseForAll<public>():void = external {}
+* Disables this device. While disabled this device will not receive signals.
+`Disable<public>():void = external {}`
 
->         # Resumes the timer for all `agent`s.
->         ResumeForAll<public>(Agent:agent):void = external {}
+* Resets the timer back to its base time and stops it for `Agent`.
+`Reset<public>(Agent:agent):void = external {}`
 
->         # Resumes the timer for all `agent`s.
->         ResumeForAll<public>():void = external {}
+* Resets the timer back to its base time and stops it.
+`Reset<public>():void = external {}`
 
->         # Completes the timer for all `agent`s.
->         CompleteForAll<public>(Agent:agent):void = external {}
+* Resets the timer back to its base time and stops it for all `agent`s.
+`ResetForAll<public>(Agent:agent):void = external {}`
 
->         # Completes the timer for all `agent`s.
->         CompleteForAll<public>():void = external {}
+* Resets the timer back to its base time and stops it for all `agent`s.
+`ResetForAll<public>():void = external {}`
 
->         # Saves this device's data for `Agent`.
->         Save<public>(Agent:agent):void = external {}
+* Starts the timer for `Agent`.
+`Start<public>(Agent:agent):void = external {}`
 
->         # Loads this device's saved data for `Agent`.
->         Load<public>(Agent:agent):void = external {}
+* Starts the timer.
+`Start<public>():void = external {}`
 
->         # Clears this device's saved data for `Agent`.
->         ClearPersistenceData<public>(Agent:agent):void = external {}
+* Pauses the timer for `Agent`.
+`Pause<public>(Agent:agent):void = external {}`
 
->         # Clears this device's saved data for all `agent`s.
->         ClearPersistenceDataForAll<public>(Agent:agent):void = external {}
+* Pauses the timer.
+`Pause<public>():void = external {}`
 
->         # Clears this device's saved data for all `agent`s.
->         ClearPersistenceDataForAll<public>():void = external {}
+* Resumes the timer for `Agent`.
+`Resume<public>(Agent:agent):void = external {}`
 
->         # Sets the remaining time (in seconds) on the timer, if active, on `Agent`.
->         SetActiveDuration<public>(Time:float, Agent:agent):void = external {}
+* Resumes the timer.
+`Resume<public>():void = external {}`
 
->         # Sets the remaining time (in seconds) on the timer, if active. Use this function if the timer is set to use the same time for all `agent`'s.
->         SetActiveDuration<public>(Time:float):void = external {}
+* Completes the timer for `Agent`.
+`Complete<public>(Agent:agent):void = external {}`
 
->         # Returns the remaining time (in seconds) on the timer for `Agent`.
->         GetActiveDuration<public>(Agent:agent)<transacts>:float = external {}
+* Completes the timer.
+`Complete<public>():void = external {}`
 
->         # Returns the remaining time (in seconds) on the timer if it is set to be global.
->         GetActiveDuration<public>()<transacts>:float = external {}
+* Starts the timer for all `agent`s.
+`StartForAll<public>(Agent:agent):void = external {}
 
->         # Sets the lap time indicator for `Agent`.
->         SetLapTime<public>(Agent:agent):void = external {}
+* Starts the timer for all `agent`s.
+`StartForAll<public>():void = external {}`
 
->         # Sets the lap time indicator for all `agent`s.
->         SetLapTimeForAll<public>(Agent:agent):void = external {}
+* Pauses the timer for all `agent`s.
+`PauseForAll<public>(Agent:agent):void = external {}`
 
->         # Sets the lap time indicator for all `agent`s.
->         SetLapTimeForAll<public>():void = external {}
+* Pauses the timer for all `agent`s.
+`PauseForAll<public>():void = external {}`
 
->         # Sets the maximum duration of the timer (in seconds).
->         SetMaxDuration<public>(Time:float):void = external {}
+* Resumes the timer for all `agent`s.
+`ResumeForAll<public>(Agent:agent):void = external {}`
 
->         # Returns the maximum duration of the timer (in seconds).
->         GetMaxDuration<public>()<transacts>:float = external {}
+* Resumes the timer for all `agent`s.
+`ResumeForAll<public>():void = external {}`
 
->         # Succeeds if this device is tracking timer state for each individual `agent` independently. Fails if state is being tracked globally for all `agent`'s.
->         IsStatePerAgent<public>()<transacts><decides>:void = external {}
+* Completes the timer for all `agent`s.
+`CompleteForAll<public>(Agent:agent):void = external {}`
+
+* Completes the timer for all `agent`s.
+`CompleteForAll<public>():void = external {}`
+
+* Saves this device's data for `Agent`.
+`Save<public>(Agent:agent):void = external {}`
+
+* Loads this device's saved data for `Agent`.
+`Load<public>(Agent:agent):void = external {}`
+
+* Clears this device's saved data for `Agent`.
+`ClearPersistenceData<public>(Agent:agent):void = external {}`
+
+* Clears this device's saved data for all `agent`s.
+`ClearPersistenceDataForAll<public>(Agent:agent):void = external {}`
+
+* Clears this device's saved data for all `agent`s.
+`ClearPersistenceDataForAll<public>():void = external {}`
+
+* Sets the remaining time (in seconds) on the timer, if active, on `Agent`.
+`SetActiveDuration<public>(Time:float, Agent:agent):void = external {}`
+
+* Sets the remaining time (in seconds) on the timer, if active. Use this function if the timer is set to use the same time for all `agent`'s.
+`SetActiveDuration<public>(Time:float):void = external {}`
+
+* Returns the remaining time (in seconds) on the timer for `Agent`.
+`GetActiveDuration<public>(Agent:agent)<transacts>:float = external {}`
+
+* Returns the remaining time (in seconds) on the timer if it is set to be global.
+`GetActiveDuration<public>()<transacts>:float = external {}`
+
+* Sets the lap time indicator for `Agent`.
+`SetLapTime<public>(Agent:agent):void = external {}`
+
+* Sets the lap time indicator for all `agent`s.
+`SetLapTimeForAll<public>(Agent:agent):void = external {}`
+
+* Sets the lap time indicator for all `agent`s.
+`SetLapTimeForAll<public>():void = external {}`
+
+* Sets the maximum duration of the timer (in seconds).
+`SetMaxDuration<public>(Time:float):void = external {}`
+
+* Returns the maximum duration of the timer (in seconds).
+`GetMaxDuration<public>()<transacts>:float = external {}`
+
+* Succeeds if this device is tracking timer state for each individual `agent` independently. Fails if state is being tracked globally for all `agent`'s.
+`IsStatePerAgent<public>()<transacts><decides>:void = external {}`
 
 >     # Configures game modes where players can start or stop timers to advance gameplay objectives, such as Attack/Defend Bomb objectives.
 >     timed_objective_device<public> := class<concrete><final>(creative_device_base):
