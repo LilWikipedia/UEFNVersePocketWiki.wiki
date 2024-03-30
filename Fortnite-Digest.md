@@ -3052,431 +3052,483 @@
 * Completes the objective with `Agent` acting as the user the interacted this device.
 `Complete<public>(Agent:agent):void = external {}`
 
->     # Customizable rift that allows `agent`s to move instantly between locations. You can use this to move players around your island, or create multi-island experiences with teleporters that take players from one island to another.
->     teleporter_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` enters this device.
->         # Sends the `agent` that entered this device.
->         EnterEvent<public>:listenable(agent) = external {}
 
->         # Signaled when an `agent` emerges from this device.
->         # Sends the `agent` that emerged from this device.
->         TeleportedEvent<public>:listenable(agent) = external {}
+## teleporter_device
+`teleporter_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Customizable rift that allows `agent`s to move instantly between locations. You can use this to move players around your island, or create multi-island experiences with teleporters that take players from one island to another.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when an `agent` enters this device.
+* Sends the `agent` that entered this device.
+`EnterEvent<public>:listenable(agent) = external {}`
 
->         # Teleport `Agent` to the target group using this device.
->         Activate<public>(Agent:agent):void = external {}
+* Signaled when an `agent` emerges from this device.
+* Sends the `agent` that emerged from this device.
+* TeleportedEvent<public>:listenable(agent) = external {}`
 
->         # When a link is activated, the current destination teleporter will be able to bring the `agent` back to this origin teleporter. Both origin and destination teleporters need to have this activated to work as expected.
->         ActivateLinkToTarget<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Deactivates any currently active Link. The current destination teleporter will no longer be able to return the agent to this origin teleporter.
->         DeactivateLinkToTarget<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Resets the currently selected destination teleporter, and selects an eligible destination. If the target is a *Teleporter Group*, this may be another randomly chosen `teleporter_device` from that group.
->         ResetLinkToTarget<public>():void = external {}
+* Teleport `Agent` to the target group using this device.
+`Activate<public>(Agent:agent):void = external {}`
 
->         # Teleport `Agent` to this device.
->         Teleport<public>(Agent:agent):void = external {}
+* When a link is activated, the current destination teleporter will be able to bring the `agent` back to this origin teleporter. Both origin and destination teleporters need to have this activated to work as expected.
+`ActivateLinkToTarget<public>():void = external {}`
 
->     # Provides team and inventory configurations that go beyond the choices the My Island settings provide.
->     # Can also be used to customize individual devices and create variations in team setup.
->     team_settings_and_inventory_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an enemy of *Team* is eliminated by a team member.
->         # Sends the `agent` team member who eliminated the enemy.
->         EnemyEliminatedEvent<public>:listenable(agent) = external {}
+* Deactivates any currently active Link. The current destination teleporter will no longer be able to return the agent to this origin teleporter.
+`DeactivateLinkToTarget<public>():void = external {}`
 
->         # Signaled when a member of *Team* is eliminated.
->         # Sends the `agent` that was eliminated.
->         TeamMemberEliminatedEvent<public>:listenable(agent) = external {}
+* Resets the currently selected destination teleporter, and selects an eligible destination. If the target is a *Teleporter Group*, this may be another randomly chosen `teleporter_device` from that group.
+`ResetLinkToTarget<public>():void = external {}`
 
->         # Signaled when a member of *Team* is spawned.Sends the `agent` that has spawned.
->         TeamMemberSpawnedEvent<public>:listenable(agent) = external {}
+* Teleport `Agent` to this device.
+`Teleport<public>(Agent:agent):void = external {}`
 
->         # Signaled when *Team* runs out of respawns.
->         TeamOutOfRespawnsEvent<public>:listenable(tuple()) = external {}
 
->         # Ends the round and *Team* wins the round.
->         EndRound<public>():void = external {}
+## team_settings_and_inventory_device
+`team_settings_and_inventory_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Is true if `Agent` is on *Team*.
->         IsOnTeam<public>(Agent:agent)<transacts><decides>:void = external {}
 
->     # Used to place the Infinity Blade on your island. When placed, the Infinity Blade becomes available to any player regardless of team affiliation.
->     sword_in_the_stone_device<public> := class<concrete><final>(creative_device_base):
 
->     # DEPRECATED This device is no longer supported.Used to inform players of other content made by a creator using a Support-A-Creator code. When players activate the device, it will bring up the same Support-A-Creator dialog box they would see in the Creative hub. The Support-A-Creator information shows when the dialog box opens for the player.
->     support_a_creator_device<public> := class<concrete><final>(creative_device_base):
+* Provides team and inventory configurations that go beyond the choices the My Island settings provide.
+* Can also be used to customize individual devices and create variations in team setup.
+     
+* Signaled when an enemy of *Team* is eliminated by a team member.
+* Sends the `agent` team member who eliminated the enemy.
+`EnemyEliminatedEvent<public>:listenable(agent) = external {}`
 
->     # Base class for various specialized storm devices. See also: * `basic_storm_controller_device` * `advanced_storm_controller_device`
->     storm_controller_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Signaled when storm resizing ends. Use this with the *On Finish Behavior* option for better controls.
->         PhaseEndedEvent<public>:listenable(tuple()) = external {}
+* Signaled when a member of *Team* is eliminated.
+* Sends the `agent` that was eliminated.
+`TeamMemberEliminatedEvent<public>:listenable(agent) = external {}`
 
->         # Generates the storm. *Generate Storm On Game Start* must be set to *No* if you choose to use `GenerateStorm`.
->         GenerateStorm<public>():void = external {}
+* Signaled when a member of *Team* is spawned. Sends the `agent` that has spawned.
+`TeamMemberSpawnedEvent<public>:listenable(agent) = external {}`
 
->         # Destroys the storm.
->         DestroyStorm<public>():void = external {}
+* Signaled when *Team* runs out of respawns.
+`TeamOutOfRespawnsEvent<public>:listenable(tuple()) = external {}`
 
->         # Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         TeleportTo<override>(Position:vector3, Rotation:rotation)<transacts><decides>:void = external {}
+* Ends the round and *Team* wins the round.
+`EndRound<public>():void = external {}`
 
->         # Teleports the `storm_controller_device` to the specified location defined by `Transform`, also applies rotation and scale accordingly. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         TeleportTo<override>(Transform:transform)<transacts><decides>:void = external {}
+* Is true if `Agent` is on *Team*.
+`IsOnTeam<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         MoveTo<override>(Position:vector3, Rotation:rotation, OverTime:float)<suspends>:move_to_result = external {}
 
->         # Moves the `storm_controller_device` to the specified `Transform` over the specified time, in seconds. 
->         # Existing storms will not target the new location, but newly generated storms will.
->         MoveTo<override>(Transform:transform, OverTime:float)<suspends>:move_to_result = external {}
+## sword_in_the_stone_device
 
->     # A set of customizable pop up targets that can be hit by players to trigger various events.
->     shooting_range_target_track_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when target is hit in the bullseye area.
->         BullseyeHitEvent<public>:listenable(tuple()) = external {}
+* Used to place the Infinity Blade on your island. When placed, the Infinity Blade becomes available to any player regardless of team affiliation.
+`sword_in_the_stone_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when the target is hit by a player.
->         HitEvent<public>:listenable(tuple()) = external {}
+## storm_controller_device
 
->         # Signaled when the target is hit by a player.
->         KnockdownEvent<public>:listenable(tuple()) = external {}
+`storm_controller_device<public> := class<abstract><epic_internal>(creative_device_base):`
 
->         # Signaled when the target moves up slightly, making it harder to hit.
->         HopUpEvent<public>:listenable(tuple()) = external {}
+* Base class for various specialized storm devices. See also: * `basic_storm_controller_device` * `advanced_storm_controller_device`
+     
+* Signaled when storm resizing ends. Use this with the *On Finish Behavior* option for better controls.
+`PhaseEndedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when the target moves down slightly, making it harder to hit.
->         HopDownEvent<public>:listenable(tuple()) = external {}
+* Generates the storm. *Generate Storm On Game Start* must be set to *No* if you choose to use `GenerateStorm`.
+`GenerateStorm<public>():void = external {}`
 
->         # Signaled when the target moves from laying flat to standing upright.
->         PopUpEvent<public>:listenable(tuple()) = external {}
+* Destroys the storm.
+`DestroyStorm<public>():void = external {}`
 
->         # Signaled when the target moves from standing upright to laying flat.
->         PopDownEvent<public>:listenable(tuple()) = external {}
+* Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. 
+* Existing storms will not target the new location, but newly generated storms will.
+`TeleportTo<override>(Position:vector3, Rotation:rotation)<transacts><decides>:void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Teleports the `storm_controller_device` to the specified location defined by `Transform`, also applies rotation and scale accordingly. 
+* Existing storms will not target the new location, but newly generated storms will.
+`TeleportTo<override>(Transform:transform)<transacts><decides>:void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. 
+* Existing storms will not target the new location, but newly generated storms will.
+`MoveTo<override>(Position:vector3, Rotation:rotation, OverTime:float)<suspends>:move_to_result = external {}`
 
->         # Resets the target to its initial settings.
->         Reset<public>():void = external {}
+* Moves the `storm_controller_device` to the specified `Transform` over the specified time, in seconds. 
+* Existing storms will not target the new location, but newly generated storms will.
+`MoveTo<override>(Transform:transform, OverTime:float)<suspends>:move_to_result = external {}`
 
->         # Moves an active (standing upright) target attached to the track up slightly, in an effort to make it harder to hit
->         HopUp<public>():void = external {}
+## shooting_range_target_track_device
+`shooting_range_target_track_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Moves an active (standing upright) target attached to the track down slightly, in an effort to make it harder to hit
->         HopDown<public>():void = external {}
 
->         # Causes the target attached to the track to transition from lying flat (inactive) to standing upright (active)
->         PopUp<public>():void = external {}
 
->         # Causes the target attached to the track to transition from standing upright (active) to lying flat (inactive)
->         PopDown<public>():void = external {}
+* A set of customizable pop up targets that can be hit by players to trigger various events.
+     
+* Signaled when target is hit in the bullseye area.
+`BullseyeHitEvent<public>:listenable(tuple()) = external {}`
 
->         # Enables movement on the track. This does not start the target moving, it only enables movement.
->         EnableTrackMovement<public>():void = external {}
+* Signaled when the target is hit by a player.
+`HitEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables movement on the track. This prevents any movement from occurring, until track movement is enabled again.
->         DisableTrackMovement<public>():void = external {}
+* Signaled when the target is hit by a player.
+`KnockdownEvent<public>:listenable(tuple()) = external {}`
 
->         # Activates the movement track.
->         ActivateTrack<public>():void = external {}
+* Signaled when the target moves up slightly, making it harder to hit.
+`HopUpEvent<public>:listenable(tuple()) = external {}`
 
->         # Deactivates the movement track.
->         DeactivateTrack<public>():void = external {}
+* Signaled when the target moves down slightly, making it harder to hit.
+`HopDownEvent<public>:listenable(tuple()) = external {}`
 
->         # Starts the target moving toward the end of the track.
->         MoveToEnd<public>():void = external {}
+* Signaled when the target moves from laying flat to standing upright.
+`PopUpEvent<public>:listenable(tuple()) = external {}`
 
->         # Starts the target moving toward the start of the track.
->         MoveToStart<public>():void = external {}
+* Signaled when the target moves from standing upright to laying flat.
+`PopDownEvent<public>:listenable(tuple()) = external {}`
 
->     # A single customizable pop up target that can be hit by `agent`s to trigger various events.
->     shooting_range_target_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the target is hit in the bullseye area.
->         BullseyeHitEvent<public>:listenable(tuple()) = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Signaled when the target is hit by an `agent`.
->         HitEvent<public>:listenable(tuple()) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Signaled when the target takes enough damage to get knocked down.
->         KnockdownEvent<public>:listenable(tuple()) = external {}
+* Resets the target to its initial settings.
+`Reset<public>():void = external {}`
 
->         # Signaled when the target moves up slightly, making it harder to hit.
->         HopUpEvent<public>:listenable(tuple()) = external {}
+* Moves an active (standing upright) target attached to the track up slightly, in an effort to make it harder to hit
+`HopUp<public>():void = external {}`
 
->         # Signaled when the target moves down slightly, making it harder to hit.
->         HopDownEvent<public>:listenable(tuple()) = external {}
+* Moves an active (standing upright) target attached to the track down slightly, in an effort to make it harder to hit
+`HopDown<public>():void = external {}`
 
->         # Signaled when the target moves from laying flat to standing upright.
->         PopUpEvent<public>:listenable(tuple()) = external {}
+* Causes the target attached to the track to transition from lying flat (inactive) to standing upright (active)
+`PopUp<public>():void = external {}`
 
->         # Signaled when the target moves from standing upright to laying flat.
->         PopDownEvent<public>:listenable(tuple()) = external {}
+* Causes the target attached to the track to transition from standing upright (active) to lying flat (inactive)
+`PopDown<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Enables movement on the track. This does not start the target moving, it only enables movement.
+`EnableTrackMovement<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Disables movement on the track. This prevents any movement from occurring, until track movement is enabled again.
+`DisableTrackMovement<public>():void = external {}`
 
->         # Resets the target to its initial settings.
->         Reset<public>():void = external {}
+* Activates the movement track.
+`ActivateTrack<public>():void = external {}`
 
->         # Moves an active (standing upright) target up slightly, in an effort to make it harder to hit.
->         HopUp<public>():void = external {}
+* Deactivates the movement track.
+`DeactivateTrack<public>():void = external {}`
 
->         # Moves an active (standing upright) target down slightly, in an effort to make it harder to hit.
->         HopDown<public>():void = external {}
+* Starts the target moving toward the end of the track.
+`MoveToEnd<public>():void = external {}`
 
->         # Causes a target to transition from lying flat (inactive) to standing upright (active).
->         PopUp<public>():void = external {}
+* Starts the target moving toward the start of the track.
+`MoveToStart<public>():void = external {}`
 
->         # Causes a target to transition from standing upright (active) to lying flat (inactive).
->         PopDown<public>():void = external {}
+## shooting_range_target_device
+`shooting_range_target_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Used to manipulate scores using in-experience triggers. If *Activating Team* is set to a specific team, then you should use the `agent` overloads of each function. The `agent`'s team will be used to determine if that `agent` is allowed to affect the state of the device.
->     score_manager_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the this device reaches its maximum number of triggers as defined by *Times Can Trigger*.
->         # Sends the `agent` who last triggered the device.
->         MaxTriggersEvent<public>:listenable(agent) = external {}
 
->         # Signaled when the this device awards points to an `agent`.
->         # Sends the `agent` who received the points.
->         ScoreOutputEvent<public>:listenable(agent) = external {}
 
->         # Enables this device.
->         Enable<public>(Agent:agent):void = external {}
+* A single customizable pop up target that can be hit by `agent`s to trigger various events.
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when the target is hit in the bullseye area.
+`BullseyeHitEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables this device.
->         Disable<public>(Agent:agent):void = external {}
+* Signaled when the target is hit by an `agent`.
+`HitEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when the target takes enough damage to get knocked down.
+`KnockdownEvent<public>:listenable(tuple()) = external {}`
 
->         # Resets this device to its original state.
->         Reset<public>(Agent:agent):void = external {}
+* Signaled when the target moves up slightly, making it harder to hit.
+`HopUpEvent<public>:listenable(tuple()) = external {}`
 
->         # Resets this device to its original state.
->         Reset<public>():void = external {}
+* Signaled when the target moves down slightly, making it harder to hit.
+`HopDownEvent<public>:listenable(tuple()) = external {}`
 
->         # Grant points to `Agent`.
->         Activate<public>(Agent:agent):void = external {}
+* Signaled when the target moves from laying flat to standing upright.
+`PopUpEvent<public>:listenable(tuple()) = external {}`
 
->         # Grants points.
->         Activate<public>():void = external {}
+* Signaled when the target moves from standing upright to laying flat.
+`PopDownEvent<public>:listenable(tuple()) = external {}`
 
->         # Increments the score quantity to be awarded by the next activation by `1`.
->         Increment<public>(Agent:agent):void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Increments the score quantity to be awarded by the next activation by `1`.
->         Increment<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Decrements the score quantity to be awarded by the next activation by `1`.
->         Decrement<public>(Agent:agent):void = external {}
+* Resets the target to its initial settings.
+`Reset<public>():void = external {}`
 
->         # Decrements the score quantity to be awarded by the next activation by `1`.
->         Decrement<public>():void = external {}
+* Moves an active (standing upright) target up slightly, in an effort to make it harder to hit.
+`HopUp<public>():void = external {}`
 
->         # Sets the score to be awarded by the next activation to `Value`.
->         SetScoreAward<public>(Value:int):void = external {}
+* Moves an active (standing upright) target down slightly, in an effort to make it harder to hit.
+`HopDown<public>():void = external {}`
 
->         # Returns the score to be awarded by the next activation.
->         GetScoreAward<public>()<transacts>:int = external {}
+* Causes a target to transition from lying flat (inactive) to standing upright (active).
+`PopUp<public>():void = external {}`
 
->         # Sets the score to be awarded by the next activation to `Agent`'s current score.
->         SetToAgentScore<public>(Agent:agent):void = external {}
+* Causes a target to transition from standing upright (active) to lying flat (inactive).
+`PopDown<public>():void = external {}`
 
->         # Returns the current score for `Agent`.
->         GetCurrentScore<public>(Agent:agent)<transacts>:int = external {}
 
->     # Used to customize gameplay for any round-based game. It generally defines what happens to the`agent`'s inventory and rewards in each round.
->     round_settings_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when a game round starts.
->         RoundBeginEvent<public>:listenable(tuple()) = external {}
+## score_manager_device
 
->         # Enables this device.
->         Enable<public>():void = external {}
+`score_manager_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Disables this device.
->         Disable<public>():void = external {}
 
->         # Enables the ability for players to Matchmake into the Island. Only applies to published games that have matchmaking turned on in the Island settings
->         EnableMatchmaking<public>():void = external {}
+* Used to manipulate scores using in-experience triggers. If *Activating Team* is set to a specific team, then you should use the `agent` overloads of each function. The `agent`'s team will be used to determine if that `agent` is allowed to affect the state of the device.
 
->         # Disables the ability for players to Matchmake into the Island. Only applies to published games that have matchmaking turned on in the Island settings
->         DisableMatchmaking<public>():void = external {}
+* Signaled when the this device reaches its maximum number of triggers as defined by *Times Can Trigger*.
+* Sends the `agent` who last triggered the device.
+`MaxTriggersEvent<public>:listenable(agent) = external {}`
 
->         # Toggles between `EnableMatchmaking` and `DisableMatchmaking`.
->         ToggleMatchmaking<public>():void = external {}
+* Signaled when the this device awards points to an `agent`.
+* Sends the `agent` who received the points.
+`ScoreOutputEvent<public>:listenable(agent) = external {}`
 
->         # Disables all end-round conditions. The round must be ended through calling `EndRound` or a creative event after this is called.
->         DisableEndRoundConditions<public>():void = external {}
+* Enables this device.
+`Enable<public>(Agent:agent):void = external {}`
 
->         # Ends the round immediately with `Agent`'s team set as the winner of the round.
->         EndRound<public>(Agent:agent):void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->     # Used to generate random numbers between a minimum and maximum value. Events are signaled when numbers are generated.
->     #  * *Value Limit 1* is the minimum value for generation.
->     #  * *Value Limit 2* is the maximum value for generation.
->     rng_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the generated number >= *Winning Value*.
->         WinEvent<public>:listenable(tuple()) = external {}
+* Disables this device.
+`Disable<public>(Agent:agent):void = external {}`
 
->         # Signaled when the generated number < *Winning Value*.
->         LoseEvent<public>:listenable(tuple()) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Signaled when the generated number = maximum.
->         RolledMaxEvent<public>:listenable(tuple()) = external {}
+* Resets this device to its original state.
+`Reset<public>(Agent:agent):void = external {}`
 
->         # Signaled when the generated number = minimum.
->         RolledMinEvent<public>:listenable(tuple()) = external {}
+* Resets this device to its original state.
+`Reset<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Grant points to `Agent`.
+`Activate<public>(Agent:agent):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Grants points.
+`Activate<public>():void = external {}`
 
->         # Randomly generate a number between *Value Limit 1* and *Value Limit 2*.
->         #  * If the number is >= *Winning Value* then `WinEvent` is fired.
->         #  * If the number is < *Winning Value* then `LoseEvent` is fired.
->         #  * If the number = minimum then `RolledMinEvent` is fired.
->         #  * If the number = maximum then `RolledMaxEvent` is fired.
->         #  * `Agent` is used as the Instigator of the roll event.
->         Activate<public>(Agent:agent):void = external {}
+* Increments the score quantity to be awarded by the next activation by `1`.
+`Increment<public>(Agent:agent):void = external {}`
 
->         # Randomly roll a number within the configured min + max value range.
->         #  * If the number is >= *Winning Value* then `WinEvent` is fired.
->         #  * If the number is < *Winning Value* then `LoseEvent` is fired.
->         #  * If the number = minimum then `RolledMinEvent` is fired.
->         #  * If the number = maximum then `RolledMaxEvent` is fired.
->         Activate<public>():void = external {}
+* Increments the score quantity to be awarded by the next activation by `1`.
+`Increment<public>():void = external {}`
 
->         # Cancels the active number generation.
->         Cancel<public>():void = external {}
+* Decrements the score quantity to be awarded by the next activation by `1`.
+`Decrement<public>(Agent:agent):void = external {}`
 
->     # Used to play curated music from the device or one or more registered `agent`s.
->     radio_device<public> := class<concrete><final>(creative_device_base):
->         # Starts playing audio from this device.
->         Play<public>():void = external {}
+* Decrements the score quantity to be awarded by the next activation by `1`.
+`Decrement<public>():void = external {}`
 
->         # Stops playing audio from this device.
->         Stop<public>():void = external {}
+* Sets the score to be awarded by the next activation to `Value`.
+`SetScoreAward<public>(Value:int):void = external {}`
 
->         # Adds the specified agent as a target for the Radio to play audio from
->         Register<public>(Agent:agent):void = external {}
+* Returns the score to be awarded by the next activation.
+`GetScoreAward<public>()<transacts>:int = external {}`
 
->         # Removes the specified agent as a target for the Radio to play audio from if previously Registered
->         Unregister<public>(Agent:agent):void = external {}
+* Sets the score to be awarded by the next activation to `Agent`'s current score.
+`SetToAgentScore<public>(Agent:agent):void = external {}`
 
->         # Removes all previously registered agents as targets for the Radio to play audio from
->         UnregisterAll<public>():void = external {}
+* Returns the current score for `Agent`.
+`GetCurrentScore<public>(Agent:agent)<transacts>:int = external {}`
 
->         # Shows this device in the world.
->         Show<public>()<transacts>:void = external {}
+## round_settings_device
+`round_settings_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Hides this device from the world.
->         Hide<public>()<transacts>:void = external {}
+* Used to customize gameplay for any round-based game. It generally defines what happens to the`agent`'s inventory and rewards in each round.
 
->     # A device used to damage players who collide with it. Can also be used as a trigger to activate other devices.
->     pulse_trigger_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when a game round starts.
+`RoundBeginEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Starts the damage sequence.
->         Begin<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Stops the damage sequence.
->         End<public>():void = external {}
+* Enables the ability for players to Matchmake into the Island. Only applies to published games that have matchmaking turned on in the Island settings
+`EnableMatchmaking<public>():void = external {}`
 
->         # Resumes the damage sequence from the last position where it was stopped.
->         ResumeSequence<public>():void = external {}
+* Disables the ability for players to Matchmake into the Island. Only applies to published games that have matchmaking turned on in the Island settings
+`DisableMatchmaking<public>():void = external {}`
 
->         # Sets the damage to be applied to those hit by an active wave. Clamped between `0 <= GetDamage <= 100000`.
->         # Wave visuals will change to reflect whether the wave causes damage or not.
->         SetDamage<public>(Damage:float):void = external {}
+* Toggles between `EnableMatchmaking` and `DisableMatchmaking`.
+`ToggleMatchmaking<public>():void = external {}`
 
->         # Returns the damage to be applied to those hit by an active wave. Clamped between `0 <= GetDamage <= 100000`.
->         GetDamage<public>()<transacts>:float = external {}
+* Disables all end-round conditions. The round must be ended through calling `EndRound` or a creative event after this is called.
+`DisableEndRoundConditions<public>():void = external {}`
 
->         # Sets the total number of waves this sequence will complete before ending its sequence. `LoopCount = 0` indicates the sequence should continue indefinitely.
->         SetLoopCount<public>(LoopCount:int):void = external {}
+*Ends the round immediately with `Agent`'s team set as the winner of the round.
+`EndRound<public>(Agent:agent):void = external {}`
 
->         # Returns the total number of waves this sequence will complete before ending its sequence.
->         # `0` indicates the sequence will continue indefinitely.
->         GetLoopCount<public>()<transacts>:int = external {}
+##  rng_device
+` rng_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Sets the speed (in meters per second) at which the waves generated by this sequencer will travel.
->         SetWaveSpeed<public>(Speed:float):void = external {}
 
->         # Returns the speed (in meters per second) at which the waves generated by this sequencer will travel.
->         GetWaveSpeed<public>()<transacts>:float = external {}
+* Used to generate random numbers between a minimum and maximum value. Events are signaled when numbers are generated.
+* *Value Limit 1* is the minimum value for generation.
+* *Value Limit 2* is the maximum value for generation.
 
->     # Base class for devices that spawn a prop object.
->     prop_spawner_base_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when the generated number >= *Winning Value*.
+`WinEvent<public>:listenable(tuple()) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when the generated number < *Winning Value*.
+`LoseEvent<public>:listenable(tuple()) = external {}`
 
->         # Spawns the prop associated with this device.
->         SpawnObject<public>():void = external {}
+* Signaled when the generated number = maximum.
+`RolledMaxEvent<public>:listenable(tuple()) = external {}`
 
->         # Destroys all props spawned from this device.
->         DestroyAllSpawnedObjects<public>():void = external {}
+* Signaled when the generated number = minimum.
+`RolledMinEvent<public>:listenable(tuple()) = external {}`
 
->     # Allows customization of the Prop-o-Matic weapon functions and how the game reacts to players using it.
->     prop_o_matic_manager_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` begins entering a disguise.
->         # Sends the `agent` that began entering the disguise.
->         BeginEnteringDisguiseEvent<public>:listenable(agent) = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Signaled when an `agent` finishes entering a disguise.
->         # Sends the `agent` that finished entering the disguise.
->         FinishEnteringDisguiseEvent<public>:listenable(agent) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Signaled when an `agent` exits a disguise.
->         # Sends the `agent` that exited the disguise.
->         ExitingDisguiseEvent<public>:listenable(agent) = external {}
+* Randomly generate a number between *Value Limit 1* and *Value Limit 2*.
+* If the number is >= *Winning Value* then `WinEvent` is fired.
+* If the number is < *Winning Value* then `LoseEvent` is fired.
+* If the number = minimum then `RolledMinEvent` is fired.
+* If the number = maximum then `RolledMaxEvent` is fired.
+* `Agent` is used as the Instigator of the roll event.
+`Activate<public>(Agent:agent):void = external {}`
 
->         # Toggle Pinging props on/off.
->         SetPingProps<public>(On:logic):void = external {}
+* Randomly roll a number within the configured min + max value range.
+* If the number is >= *Winning Value* then `WinEvent` is fired.
+* If the number is < *Winning Value* then `LoseEvent` is fired.
+* If the number = minimum then `RolledMinEvent` is fired.
+* If the number = maximum then `RolledMaxEvent` is fired.
+`Activate<public>():void = external {}`
 
->         # Adjust the ping time.
->         SetPingFrequency<public>(Time:float):void = external {}
+* Cancels the active number generation.
+`Cancel<public>():void = external {}`
 
->         # Toggle showing the props remaining on the UI.
->         SetShowPropsRemaining<public>(On:logic):void = external {}
+## radio_device
+`radio_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Toggle showing the prop ping cooldown.
->         SetShowPropPingCooldown<public>(On:logic):void = external {}
 
->         # Manually ping all players that are currently hiding as props.
->         PingPlayerProps<public>():void = external {}
+* Used to play curated music from the device or one or more registered `agent`s.
 
->         # Manually ping a specific player if they are currently a prop.
->         PingPlayerProp<public>(Agent:agent):void = external {}
+* Starts playing audio from this device.
+`Play<public>():void = external {}`
 
->         # Returns whether a player is currently hiding or not.
->         IsPlayerProp<public>(Agent:agent)<transacts><decides>:void = external {}
+* Stops playing audio from this device.
+`Stop<public>():void = external {}`
+
+* Adds the specified agent as a target for the Radio to play audio from
+`Register<public>(Agent:agent):void = external {}`
+
+* Removes the specified agent as a target for the Radio to play audio from if previously Registered
+`Unregister<public>(Agent:agent):void = external {}`
+
+* Removes all previously registered agents as targets for the Radio to play audio from
+`UnregisterAll<public>():void = external {}`
+
+* Shows this device in the world.
+`Show<public>()<transacts>:void = external {}`
+
+* Hides this device from the world.
+`Hide<public>()<transacts>:void = external {}`
+
+## pulse_trigger_device
+`pulse_trigger_device<public> := class<concrete><final>(creative_device_base):`
+
+* A device used to damage players who collide with it. Can also be used as a trigger to activate other devices.
+     
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Starts the damage sequence.
+`Begin<public>():void = external {}`
+
+* Stops the damage sequence.
+`End<public>():void = external {}`
+
+* Resumes the damage sequence from the last position where it was stopped.
+`ResumeSequence<public>():void = external {}`
+
+* Sets the damage to be applied to those hit by an active wave. Clamped between `0 <= GetDamage <= 100000`.
+* Wave visuals will change to reflect whether the wave causes damage or not.
+`SetDamage<public>(Damage:float):void = external {}`
+
+* Returns the damage to be applied to those hit by an active wave. Clamped between `0 <= GetDamage <= 100000`.
+`GetDamage<public>()<transacts>:float = external {}`
+
+* Sets the total number of waves this sequence will complete before ending its sequence. `LoopCount = 0` indicates the sequence should continue indefinitely.
+`SetLoopCount<public>(LoopCount:int):void = external {}`
+
+* Returns the total number of waves this sequence will complete before ending its sequence.
+* `0` indicates the sequence will continue indefinitely.
+`GetLoopCount<public>()<transacts>:int = external {}`
+
+* Sets the speed (in meters per second) at which the waves generated by this sequencer will travel.
+`SetWaveSpeed<public>(Speed:float):void = external {}`
+
+* Returns the speed (in meters per second) at which the waves generated by this sequencer will travel.
+`GetWaveSpeed<public>()<transacts>:float = external {}`
+
+## prop_spawner_base_device
+
+`prop_spawner_base_device<public> := class<abstract><epic_internal>(creative_device_base):`
+
+* Base class for devices that spawn a prop object.
+     
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Spawns the prop associated with this device.
+`SpawnObject<public>():void = external {}`
+
+* Destroys all props spawned from this device.
+`DestroyAllSpawnedObjects<public>():void = external {}`
+
+## prop_o_matic_manager_device
+
+`prop_o_matic_manager_device<public> := class<concrete><final>(creative_device_base):`
+
+* Allows customization of the Prop-o-Matic weapon functions and how the game reacts to players using it.
+
+* Signaled when an `agent` begins entering a disguise.
+* Sends the `agent` that began entering the disguise.
+`BeginEnteringDisguiseEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` finishes entering a disguise.
+* Sends the `agent` that finished entering the disguise.
+`FinishEnteringDisguiseEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` exits a disguise.
+* Sends the `agent` that exited the disguise.
+`ExitingDisguiseEvent<public>:listenable(agent) = external {}`
+
+* Toggle Pinging props on/off.
+`SetPingProps<public>(On:logic):void = external {}`
+
+* Adjust the ping time.
+`SetPingFrequency<public>(Time:float):void = external {}`
+
+* Toggle showing the props remaining on the UI.
+`SetShowPropsRemaining<public>(On:logic):void = external {}`
+
+* Toggle showing the prop ping cooldown.
+`SetShowPropPingCooldown<public>(On:logic):void = external {}`
+
+* Manually ping all players that are currently hiding as props.
+`PingPlayerProps<public>():void = external {}`
+
+* Manually ping a specific player if they are currently a prop.
+`PingPlayerProp<public>(Agent:agent):void = external {}`
+
+* Returns whether a player is currently hiding or not.
+`IsPlayerProp<public>(Agent:agent)<transacts><decides>:void = external {}`
 
 >     # Base class for various powerup devices offering common events like `ItemPickedUpEvent`.
 >     powerup_device<public> := class<abstract><epic_internal>(creative_device_base):
