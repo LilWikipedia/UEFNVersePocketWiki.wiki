@@ -3530,560 +3530,667 @@
 * Returns whether a player is currently hiding or not.
 `IsPlayerProp<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->     # Base class for various powerup devices offering common events like `ItemPickedUpEvent`.
->     powerup_device<public> := class<abstract><epic_internal>(creative_device_base):
->         # Signaled when the powerup is picked up by an `agent`.
->         # Sends the `agent` that picked up the powerup.
->         ItemPickedUpEvent<public>:listenable(agent) = external {}
+## powerup_device
+`powerup_device<public> := class<abstract><epic_internal>(creative_device_base):`
 
->         # Spawns the powerup into the experience so users can interact with it.
->         Spawn<public>():void = external {}
 
->         # Despawns this powerup from the experience.
->         Despawn<public>():void = external {}
+* Base class for various powerup devices offering common events like `ItemPickedUpEvent`.
 
->         # Updates the *Duration* for this powerup, clamped to the Min and Max defined in the device.
->         # Will not apply to any currently applied effects.
->         SetDuration<public>(Time:float):void = external {}
+* Signaled when the powerup is picked up by an `agent`.
+* Sends the `agent` that picked up the powerup.
+`ItemPickedUpEvent<public>:listenable(agent) = external {}`
 
->         # Returns the *Duration* that this powerup will be active for on any player it is applied to.
->         GetDuration<public>()<transacts>:float = external {}
+* Spawns the powerup into the experience so users can interact with it.
+`Spawn<public>():void = external {}`
 
->         # If the `Agent` has the effect applied to them, this will return the remaining time the effect has.
->         # Returns -1.0 if the effect has an infinite duration.
->         # Returns 0 if the `Agent` does not have the effect applied.
->         GetRemainingTime<public>(Agent:agent)<transacts>:float = external {}
+* Despawns this powerup from the experience.
+`Despawn<public>():void = external {}`
 
->         # Returns the `Agent` has the powerup's effect (or another of the same type) applied to them.
->         HasEffect<public>(Agent:agent)<transacts><decides>:void = external {}
+* Updates the *Duration* for this powerup, clamped to the Min and Max defined in the device.
+* Will not apply to any currently applied effects.
+`SetDuration<public>(Time:float):void = external {}`
 
->         # Grants this powerup to `Agent`.
->         Pickup<public>(Agent:agent):void = external {}
+* Returns the *Duration* that this powerup will be active for on any player it is applied to.
+`GetDuration<public>()<transacts>:float = external {}`
 
->         # Grants this powerup without an agent reference.
->         # Requires *Apply To* set to *All Players*.
->         Pickup<public>():void = external {}
+* If the `Agent` has the effect applied to them, this will return the remaining time the effect has.
+* Returns -1.0 if the effect has an infinite duration.
+* Returns 0 if the `Agent` does not have the effect applied.
+`GetRemainingTime<public>(Agent:agent)<transacts>:float = external {}`
 
->     # Used to move, damage, and give scores to players that interact with it. By default, it is activated by any player touching its front face, which rotates it counterclockwise and knocks those players away from it and slightly upward.
->     pinball_flipper_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device is activated by an `agent`.
->         # Sends the `agent` that activated this device.
->         ActivatedEvent<public>:listenable(agent) = external {}
+* Returns the `Agent` has the powerup's effect (or another of the same type) applied to them.
+`HasEffect<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Grants this powerup to `Agent`.
+`Pickup<public>(Agent:agent):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Grants this powerup without an agent reference.
+* Requires *Apply To* set to *All Players*.
+`Pickup<public>():void = external {}`
 
->         # Causes `Agent` to activate this device.
->         Activate<public>(Agent:agent):void = external {}
+## pinball_flipper_device
+`pinball_flipper_device<public> := class<concrete><final>(creative_device_base):`
 
->     # A triggered bumper that can knock players back, damage them, and award points.
->     pinball_bumper_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device is activated by an `agent`.
->         # Sends the `agent` that activated this device.
->         ActivatedEvent<public>:listenable(agent) = external {}
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Used to move, damage, and give scores to players that interact with it. By default, it is activated by any player touching its front face, which rotates it counterclockwise and knocks those players away from it and slightly upward.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when this device is activated by an `agent`.
+* Sends the `agent` that activated this device.
+`ActivatedEvent<public>:listenable(agent) = external {}`
 
->         # Activates this device.
->         Activate<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->     # Specialized `trigger_base_device` that will fire output events based on line of sight between `agent`s and the device.
->     perception_trigger_device<public> := class<concrete><final>(trigger_base_device):
->         # Signaled when an `agent` has direct line of sight to this device.
->         # Sends the `agent` that has seen this device.
->         AgentLooksAtDeviceEvent<public>:listenable(agent) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Signaled when an `agent` has lost direct line of sight to this device.
->         # Sends the `agent` that has lost sight of this device.
->         AgentLooksAwayFromDeviceEvent<public>:listenable(agent) = external {}
+* Causes `Agent` to activate this device.
+`Activate<public>(Agent:agent):void = external {}`
 
->         # Signaled when this device has direct line of sight to an `agent`.
->         # Sends the `agent` seen by this device.
->         DeviceSeesAgentEvent<public>:listenable(agent) = external {}
+## pinball_bumper_device
 
->         # Signaled when this device loses direct line of sight to an `agent`.
->         # Sends the `agent` this device has lost sight of.
->         DeviceLosesSightOfAgentEvent<public>:listenable(agent) = external {}
+`pinball_bumper_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Provides a collection of destructible devices that you can select from to use as objectives in your game.
->     objective_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device has been destroyed by an `agent`.
->         # Sends the `agent` that destroyed this device.
->         DestroyedEvent<public>:listenable(agent) = external {}
+* A triggered bumper that can knock players back, damage them, and award points.
+     
+* Signaled when this device is activated by an `agent`.
+* Sends the `agent` that activated this device.
+`ActivatedEvent<public>:listenable(agent) = external {}`
 
->         # Shows this device in the world.
->         Show<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Hides this device from the world.
->         Hide<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Activates an objective pulse at `Agent`'s location pointing toward this device.
->         ActivateObjectivePulse<public>(Agent:agent):void = external {}
+* Activates this device.
+`Activate<public>():void = external {}`
 
->         # Deactivates the objective pulse at `Agent`'s location.
->         DeactivateObjectivePulse<public>(Agent:agent):void = external {}
+## perception_trigger_device
 
->         # Destroys the objective item. This is done regardless of the visibility or health of the item.
->         Destroy<public>(Agent:agent):void = external {}
+`perception_trigger_device<public> := class<concrete><final>(trigger_base_device):`
 
->     # Used to temporarily modify the speed of `agent`s and vehicles.
->     movement_modulator_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device is activated by an `agent`.
->         # Sends the `agent` that activated this device.
->         ActivationEvent<public>:listenable(agent) = external {}
+* Specialized `trigger_base_device` that will fire output events based on line of sight between `agent`s and the device.
+     
+* Signaled when an `agent` has direct line of sight to this device.
+* Sends the `agent` that has seen this device.
+`AgentLooksAtDeviceEvent<public>:listenable(agent) = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when an `agent` has lost direct line of sight to this device.
+* Sends the `agent` that has lost sight of this device.
+`AgentLooksAwayFromDeviceEvent<public>:listenable(agent) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when this device has direct line of sight to an `agent`.
+* Sends the `agent` seen by this device.
+`DeviceSeesAgentEvent<public>:listenable(agent) = external {}`
 
->         # Activates this device's movement effect on `Agent`.
->         Activate<public>(Agent:agent):void = external {}
+* Signaled when this device loses direct line of sight to an `agent`.
+* Sends the `agent` this device has lost sight of.
+`DeviceLosesSightOfAgentEvent<public>:listenable(agent) = external {}`
 
->     # Used to take players to different islands and to link experiences together.
->     matchmaking_portal_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+## objective_device
 
->         # Disables this device.
->         Disable<public>():void = external {}
+`objective_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Used to create custom points of interest and markers on the minimap and overview map.
->     map_indicator_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device.
->         Enable<public>():void = external {}
+* Provides a collection of destructible devices that you can select from to use as objectives in your game.
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when this device has been destroyed by an `agent`.
+* Sends the `agent` that destroyed this device.
+`DestroyedEvent<public>:listenable(agent) = external {}`
 
->         # Activates an objective pulse at `Agent`'s location pointing toward this device.
->         ActivateObjectivePulse<public>(Agent:agent):void = external {}
+* Shows this device in the world.
+`Show<public>():void = external {}`
 
->         # Deactivates the objective pulse at `Agent`'s location.
->         DeactivateObjectivePulse<public>(Agent:agent):void = external {}
+* Hides this device from the world.
+`Hide<public>():void = external {}`
 
->     # Used to customize the state and accessibility of doors. `lock_device` only works with assets that have a door attached.
->     lock_device<public> := class<concrete><final>(creative_device_base):
->         # Locks the door. `Agent` is the instigator of the action.
->         Lock<public>(Agent:agent):void = external {}
+* Activates an objective pulse at `Agent`'s location pointing toward this device.
+`ActivateObjectivePulse<public>(Agent:agent):void = external {}`
 
->         # Unlocks the door. `Agent` is the instigator of the action.
->         Unlock<public>(Agent:agent):void = external {}
+* Deactivates the objective pulse at `Agent`'s location.
+`DeactivateObjectivePulse<public>(Agent:agent):void = external {}`
 
->         # Toggles between `Lock` and `Unlock`. `Agent` is the instigator of the action.
->         ToggleLocked<public>(Agent:agent):void = external {}
+* Destroys the objective item. This is done regardless of the visibility or health of the item.
+`Destroy<public>(Agent:agent):void = external {}`
 
->         # Opens the door. `Agent` is the instigator of the action.
->         Open<public>(Agent:agent):void = external {}
+##  movement_modulator_device
 
->         # Closes the door. `Agent` is the instigator of the action.
->         Close<public>(Agent:agent):void = external {}
+`movement_modulator_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Toggles between `Open` and `Close`. `Agent` is the instigator of the action.
->         ToggleOpened<public>(Agent:agent):void = external {}
+* Used to temporarily modify the speed of `agent`s and vehicles.
 
->     # Used to configuration and spawn items that players can pick up and use.
->     item_spawner_device<public> := class<concrete><final>(base_item_spawner_device):
->         # Cycles device to next configured item.
->         CycleToNextItem<public>():void = external {}
+* Signaled when this device is activated by an `agent`.
+* Sends the `agent` that activated this device.
+`ActivationEvent<public>:listenable(agent) = external {}`
 
->         # Spawns the current item.
->         SpawnItem<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Sets device *Respawn Item on Timer* option (see `SetTimeBetweenSpawns`)
->         SetEnableRespawnTimer<public>(Respawn:logic):void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Returns device *Respawn Item on Timer* option (see `SetTimeBetweenSpawns`)
->         GetEnableRespawnTimer<public>()<transacts>:logic = external {}
+* Activates this device's movement effect on `Agent`.
+`Activate<public>(Agent:agent):void = external {}`
 
->         # Sets the *Time Between Spawns* (in seconds) after an item is collected before the next is spawned, if this device has *Respawn Item on Timer* enabled (see `SetEnableRespawnTimer`)
->         SetTimeBetweenSpawns<public>(Time:float):void = external {}
+## matchmaking_portal_device
 
->         # Returns the *Time Between Spawns* (in seconds) after an item is collected before the next is spawned, if this device has *Respawn Item on Timer* enabled (see `SetEnableRespawnTimer`)
->         GetTimeBetweenSpawns<public>()<transacts>:float = external {}
+`matchmaking_portal_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Used to grant items to `agent`s. Items can either be dropped at the `agent`'s location or added directly to their inventory.
->     item_granter_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an item is granted to an `agent`.
->         # Sends the `agent` that was granted the item.
->         ItemGrantedEvent<public>:listenable(agent) = external {}
+* Used to take players to different islands and to link experiences together.
+     
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+## map_indicator_device
 
->         # Clears saved data for `Agent`, preventing them from receiving items while offline. This only works when *Grant While Offline* is set to *Yes*.
->         ClearSaveData<public>(Agent:agent):void = external {}
+` map_indicator_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Cycles to the next item. If *Grant on Cycle* is set `Agent` will be granted the item.
->         CycleToNextItem<public>(Agent:agent):void = external {}
 
->         # Cycles to the previous item. If *Grant on Cycle* is set `Agent` will be granted the item.
->         CycleToPreviousItem<public>(Agent:agent):void = external {}
+* Used to create custom points of interest and markers on the minimap and overview map.
 
->         # Cycles to a random item. If *Grant on Cycle* is set `Agent` will be granted the item.
->         CycleToRandomItem<public>(Agent:agent):void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Grants an item to `Agent`.
->         GrantItem<public>(Agent:agent):void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Restocks this device back to its starting inventory count.
->         RestockItems<public>():void = external {}
+* Activates an objective pulse at `Agent`'s location pointing toward this device.
+`ActivateObjectivePulse<public>(Agent:agent):void = external {}`
 
->         # Sets the next item to be granted.
->         #  * `Index` should be between `0` and the available item count - 1.
->         #  * Calling `SetNextItem` with an invalid index will do nothing.
->         SetNextItem<public>(Index:int):void = external {}
+* Deactivates the objective pulse at `Agent`'s location.
+`DeactivateObjectivePulse<public>(Agent:agent):void = external {}`
 
->     # Used to show custom HUD messages to one or more `agent`s.
->     hud_message_device<public> := class<concrete><final>(creative_device_base):
->         # Shows the currently set HUD *Message* on `Agent`s screen. Will replace any previously active message.
->         # Use this when the device is setup to target specific `agent`s.
->         Show<public>(Agent:agent):void = external {}
+## lock_device
 
->         # Shows the currently set *Message* HUD message on screen. Will replace any previously active message.
->         Show<public>():void = external {}
+`lock_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Hides the HUD message.
->         Hide<public>():void = external {}
+* Used to customize the state and accessibility of doors. `lock_device` only works with assets that have a door attached.
+     
+* Locks the door. `Agent` is the instigator of the action.
+`Lock<public>(Agent:agent):void = external {}`
 
->         # Displays a Custom message to a specific *Agent* that you define.Setting *DisplayTime* to `0.0` will display the HUD message persistently.If not defined, or less than `0.0` the message will show for the time set on the device.
->         Show<public>(Agent:agent, Message:message, ?DisplayTime:float = external {}):void = external {}
+* Unlocks the door. `Agent` is the instigator of the action.
+`Unlock<public>(Agent:agent):void = external {}`
 
->         # Displays a Custom message that you define for all PlayersSetting *DisplayTime* to `0.0` will display the HUD message persistently.If not defined, or less than `0.0` the message will show for the time set on the device.
->         Show<public>(Message:message, ?DisplayTime:float = external {}):void = external {}
+* Toggles between `Lock` and `Unlock`. `Agent` is the instigator of the action.
+`ToggleLocked<public>(Agent:agent):void = external {}`
 
->         # Sets the time (in seconds) the HUD message will be displayed. `0.0` will display the HUD message persistently.
->         SetDisplayTime<public>(Time:float):void = external {}
+* Opens the door. `Agent` is the instigator of the action.
+`Open<public>(Agent:agent):void = external {}`
 
->         # Returns the time (in seconds) for which the HUD message will be displayed. `0.0` means the message is displayed persistently.
->         GetDisplayTime<public>()<transacts>:float = external {}
+* Closes the door. `Agent` is the instigator of the action.
+`Close<public>(Agent:agent):void = external {}`
 
->         # Sets the *Message* to be displayed when the HUD message is activated. `Text` is clamped to 150 characters.
->         SetText<public>(Text:message):void = external {}
+* Toggles between `Open` and `Close`. `Agent` is the instigator of the action.
+`ToggleOpened<public>(Agent:agent):void = external {}`
 
->     # Used to create a holographic screen that displays a clock or other curated images.
->     holoscreen_device<public> := class<concrete><final>(creative_device_base):
+## item_spawner_device
 
->     # Used to let `agent`s slide on any surface with accompanying visual and audio effects.
->     grind_powerup_device<public> := class<concrete><final>(powerup_device):
+`item_spawner_device<public> := class<concrete><final>(base_item_spawner_device):`
 
->     # Used to provide fuel sources for vehicles. Can also be used to deal considerable damage to `agent`s and the environment when destroyed.
->     fuel_pump_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the fuel pump is emptied.
->         # Sends the `agent` that emptied the fuel pump.
->         EmptyEvent<public>:listenable(agent) = external {}
+* Used to configuration and spawn items that players can pick up and use.
+     
+* Cycles device to next configured item.
+`CycleToNextItem<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+>* Spawns the current item.
+`SpawnItem<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Sets device *Respawn Item on Timer* option (see `SetTimeBetweenSpawns`)
+`SetEnableRespawnTimer<public>(Respawn:logic):void = external {}`
 
->         # Resets fuel stock to *Fuel Capacity* value.
->         Reset<public>():void = external {}
+* Returns device *Respawn Item on Timer* option (see `SetTimeBetweenSpawns`)
+`GetEnableRespawnTimer<public>()<transacts>:logic = external {}`
 
->         # Grants fuel to `Agent`.
->         Empty<public>(Agent:agent):void = external {}
+* Sets the *Time Between Spawns* (in seconds) after an item is collected before the next is spawned, if this device has *Respawn Item on Timer* enabled (see `SetEnableRespawnTimer`)
+`SetTimeBetweenSpawns<public>(Time:float):void = external {}`
 
->     # Hazard which deals damage in a radius around it when destroyed or triggered.
->     explosive_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device explodes.
->         # Sends the `agent` that caused the explosion.
->         ExplodedEvent<public>:listenable(agent) = external {}
+* Returns the *Time Between Spawns* (in seconds) after an item is collected before the next is spawned, if this device has *Respawn Item on Timer* enabled (see `SetEnableRespawnTimer`)
+`GetTimeBetweenSpawns<public>()<transacts>:float = external {}`
 
->         # Shows this device in the world.
->         Show<public>():void = external {}
+## item_granter_device
 
->         # Hides this device from the world.
->         Hide<public>():void = external {}
+`item_granter_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Resets this device.
->         Reset<public>():void = external {}
 
->         # Triggers this device to explode. Passes `Agent` as the instigator of the explosion.
->         Explode<public>(Agent:agent):void = external {}
+* Used to grant items to `agent`s. Items can either be dropped at the `agent`'s location or added directly to their inventory.
 
->     # Used to customize high level properties of the game mode.
->     experience_settings_device<public> := class<concrete><final>(creative_device_base):
+* Signaled when an item is granted to an `agent`.
+* Sends the `agent` that was granted the item.
+`ItemGrantedEvent<public>:listenable(agent) = external {}`
 
->     # Used to spawn items when an `agent` or specified target is eliminated.
->     elimination_manager_device<public> := class<concrete><final>(base_item_spawner_device):
->         # Signaled when a qualifying elimination occurs.
->         # Sends the eliminated `agent`.
->         EliminatedEvent<public>:listenable(agent) = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Signaled when a qualifying elimination occurs.
->         # Sends the eliminator `agent`. If the eliminator is a non-agent then `false` is returned.
->         EliminationEvent<public>:listenable(?agent) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->     # Used to amplify an `agent`'s damage temporarily. This applies to any weapon the `agent` is using at the time of the powerup.
->     damage_amplifier_powerup_device<public> := class<concrete><final>(powerup_device):
->         # Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device.
->         # Will not apply to any currently applied effects.
->         # For the Damage Amplifier Powerup, this is the damage multiplier.
->         SetMagnitude<public>(Magnitude:float):void = external {}
+* Clears saved data for `Agent`, preventing them from receiving items while offline. This only works when *Grant While Offline* is set to *Yes*.
+`ClearSaveData<public>(Agent:agent):void = external {}`
 
->         # Returns the current *Magnitude* for the powerup.
->         # For the Damage Amplifier Powerup, this is the damage multiplier.
->         GetMagnitude<public>()<transacts>:float = external {}
+* Cycles to the next item. If *Grant on Cycle* is set `Agent` will be granted the item.
+`CycleToNextItem<public>(Agent:agent):void = external {}`
 
->     # Used to create a specialized button which can only be activated when `agent`s are carrying specific items.
->     conditional_button_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device is activated.
->         # Sends the `agent` that activated this device.
->         ActivatedEvent<public>:listenable(agent) = external {}
+* Cycles to the previous item. If *Grant on Cycle* is set `Agent` will be granted the item.
+`CycleToPreviousItem<public>(Agent:agent):void = external {}`
 
->         # Signaled when this device fails to activate because `agent` didn't have the required items.
->         # Sends the `agent` that attempted to activate the device.
->         NotEnoughItemsEvent<public>:listenable(agent) = external {}
+* Cycles to a random item. If *Grant on Cycle* is set `Agent` will be granted the item.
+`CycleToRandomItem<public>(Agent:agent):void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Grants an item to `Agent`.
+`GrantItem<public>(Agent:agent):void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Restocks this device back to its starting inventory count.
+`RestockItems<public>():void = external {}`
 
->         # Resets this device to its original settings.
->         Reset<public>():void = external {}
+* Sets the next item to be granted.
+* `Index` should be between `0` and the available item count - 1.
+* Calling `SetNextItem` with an invalid index will do nothing.
+`SetNextItem<public>(Index:int):void = external {}`
 
->         # Activates this device. `Agent` is used as the instigator of the action.
->         Activate<public>(Agent:agent):void = external {}
+## hud_message_device
 
->         # Toggles the conditional button state. `Agent` is used as the instigator of the action.
->         Toggle<public>(Agent:agent):void = external {}
+`hud_message_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Sets the text that appears when `agent`s approach the device. `Text` is limited to `150` characters and will revert back to default if empty.
->         SetInteractionText<public>(Text:message):void = external {}
+* Used to show custom HUD messages to one or more `agent`s.
 
->         # Sets the time (in seconds) that an interaction with this device should take to complete.
->         SetInteractionTime<public>(Time:float):void = external {}
+* Use this when the device is setup to target specific `agent`s.
+`Show<public>(Agent:agent):void = external {}`
 
->         # Returns the time (in seconds) that an interaction with this device will take to complete.
->         GetInteractionTime<public>()<transacts>:float = external {}
+* Shows the currently set *Message* HUD message on screen. Will replace any previously active message.
+`Show<public>():void = external {}`
 
->         # Sets the quantity of a specific key item type that needs to be collected in order to activate the switch.
->         # `KeyItemIndex` ranges from `0` to number of key item types - 1.
->         SetItemCountRequired<public>(KeyItemIndex:int, Count:int):void = external {}
+* Hides the HUD message.
+`Hide<public>():void = external {}`
 
->         # Returns the total quantity of a specific key item type that needs to be collected in order to activate the switch.
->         GetItemCountRequired<public>(KeyItemIndex:int)<transacts>:int = external {}
+* Displays a Custom message to a specific *Agent* that you define.Setting *DisplayTime* to `0.0` will display the HUD message persistently.If not defined, or less than `0.0` the message will show for the time set on the device.
+`Show<public>(Agent:agent, Message:message, ?DisplayTime:float = external {}):void = external {}`
 
->         # Returns the remaining quantity of a specific key item type that needs to be collected in order to activate the switch.
->         GetRemainingItemCountRequired<public>(KeyItemIndex:int)<transacts>:int = external {}
+* Displays a Custom message that you define for all PlayersSetting *DisplayTime* to `0.0` will display the HUD message persistently.If not defined, or less than `0.0` the message will show for the time set on the device.
+`Show<public>(Message:message, ?DisplayTime:float = external {}):void = external {}`
 
->         # Sets the score to be awarded for a key item. `KeyItemIndex` ranges from `0` to number of key item types - 1.
->         SetItemScore<public>(KeyItemIndex:int, Score:int):void = external {}
+* Sets the time (in seconds) the HUD message will be displayed. `0.0` will display the HUD message persistently.
+`SetDisplayTime<public>(Time:float):void = external {}`
 
->         # Returns the score to be awarded for a key item.
->         GetItemScore<public>(KeyItemIndex:int)<transacts>:int = external {}
+* Returns the time (in seconds) for which the HUD message will be displayed. `0.0` means the message is displayed persistently.
+`GetDisplayTime<public>()<transacts>:float = external {}`
 
->         # Returns how many items an `Agent` has of the item stored at `KeyItemIndex`.
->         GetItemCount<public>(Agent:agent, KeyItemIndex:int):int = external {}
+* Sets the *Message* to be displayed when the HUD message is activated. `Text` is clamped to 150 characters.
+`SetText<public>(Text:message):void = external {}`
 
->         # Returns if the `Agent` has all of the items required to interact with this Device.
->         HasAllItems<public>(Agent:agent)<transacts><decides>:void = external {}
+## holoscreen_device
 
->         # Returns if the `Agent` is currently holding any of the items stored in the Device.
->         IsHoldingItem<public>(Agent:agent)<transacts><decides>:void = external {}
+`holoscreen_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Returns if the `Agent` is currently holding the item stored at `KeyItemIndex`.
->         IsHoldingItem<public>(Agent:agent, KeyItemIndex:int)<transacts><decides>:void = external {}
+* Used to create a holographic screen that displays a clock or other curated images.
 
->     # Used to create a tile that changes colors when `agent`s interact with it.
->     color_changing_tiles_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device changes color.
->         # Sends the `agent` that interacted with this device.
->         ActivatedEvent<public>:listenable(agent) = external {}
+## grind_powerup_device
 
->         # Enables this device.
->         Enable<public>():void = external {}
+`grind_powerup_device<public> := class<concrete><final>(powerup_device):`
 
->         # Disables this device.
->         Disable<public>():void = external {}
 
->         # Shows this device in the world.
->         Show<public>():void = external {}
+* Used to let `agent`s slide on any surface with accompanying visual and audio effects.
+     
+## fuel_pump_device
+`fuel_pump_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Hides this device from the world.
->         Hide<public>():void = external {}
 
->         # Resets this device to its initial settings.
->         Reset<public>():void = external {}
+* Used to provide fuel sources for vehicles. Can also be used to deal considerable damage to `agent`s and the environment when destroyed.
 
->         # Sets the color of the tile to `Agent`'s team color.
->         SetTeam<public>(Agent:agent):void = external {}
+* Signaled when the fuel pump is emptied.
+* Sends the `agent` that emptied the fuel pump.
+`EmptyEvent<public>:listenable(agent) = external {}`
 
->     # Used to place a collectible item into the world.
->     collectible_object_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the collectible item is collected.
->         # Sends the `agent` that collected the item.
->         CollectedEvent<public>:listenable(agent) = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Makes the collectible visible.
->         Show<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Makes the collectible invisible.
->         Hide<public>():void = external {}
+* Resets fuel stock to *Fuel Capacity* value.
+`Reset<public>():void = external {}`
 
->         # Immediately respawns the object for the instigating agent.
->         # This will be affected by the option *Consume If Collected By*.
->         Respawn<public>(Agent:agent):void = external {}
+* Grants fuel to `Agent`.
+`Empty<public>(Agent:agent):void = external {}`
 
->         # Immediately respawns the object for all agents.
->         RespawnForAll<public>():void = external {}
+## explosive_device
 
->     # Used together with `class_selector_device` to create class based gameplay. Defines custom class attributes and inventory loadouts.
->     class_designer_device<public> := class<concrete><final>(creative_device_base):
+`explosive_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Used together with `class_designer_device` to control how/when created classes can be accessed by `agent`s.
->     class_and_team_selector_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` changes class.
->         # Sends the `agent` whose class changed.
->         ClassSwitchedEvent<public>:listenable(agent) = external {}
+* Hazard which deals damage in a radius around it when destroyed or triggered.
 
->         # Signaled when an `agent` changes teams.
->         # Sends the `agent` whose team changed.
->         TeamSwitchedEvent<public>:listenable(agent) = external {}
+* Signaled when this device explodes.
+* Sends the `agent` that caused the explosion.
+`ExplodedEvent<public>:listenable(agent) = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Shows this device in the world.
+`Show<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Hides this device from the world.
+`Hide<public>():void = external {}`
 
->         # Changes the `Agent`'s class.
->         ChangeClass<public>(Agent:agent):void = external {}
+* Resets this device.
+`Reset<public>():void = external {}`
 
->         # Changes the `Agent`'s team.
->         ChangeTeam<public>(Agent:agent):void = external {}
+* Triggers this device to explode. Passes `Agent` as the instigator of the explosion.
+`Explode<public>(Agent:agent):void = external {}`
 
->         # Changes the `Agent`'s team and class.
->         ChangeTeamAndClass<public>(Agent:agent):void = external {}
+## experience_settings_device
 
->         # Changes the selecting team.
->         ChangeSelectorTeam<public>(Agent:agent):void = external {}
+`experience_settings_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Spawns and tracks a single item as a game objective (e.g. flag).
->     capture_item_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when spawned item is captured.
->         # Sends the `agent` that captured the item.
->         ItemCapturedEvent<public>:listenable(agent) = external {}
+* Used to customize high level properties of the game mode.
+    
+## elimination_manager_device
 
->         # Signaled when spawned item is picked up.
->         # Sends the `agent` that picked up the item.
->         ItemPickedUpEvent<public>:listenable(agent) = external {}
+`elimination_manager_device<public> := class<concrete><final>(base_item_spawner_device):`
 
->         # Signaled when spawned item is dropped.
->         # Sends the `agent` that dropped the item.
->         ItemDroppedEvent<public>:listenable(agent) = external {}
+* Used to spawn items when an `agent` or specified target is eliminated.
 
->         # Signaled when spawned item is returned.
->         # Sends the `agent` that returned the item.
->         ItemReturnedEvent<public>:listenable(agent) = external {}
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when a qualifying elimination occurs.
+* Sends the eliminated `agent`.
+`EliminatedEvent<public>:listenable(agent) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when a qualifying elimination occurs.
+* Sends the eliminator `agent`. If the eliminator is a non-agent then `false` is returned.
+`EliminationEvent<public>:listenable(?agent) = external {}`
 
->     # Used to create a zone that can trigger effects once players enter it. Can be set up to be capturable by a team, to provide a score while held, or to require a specific item as a drop-off.
->     capture_area_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when an `agent` enters this device area.
->         # Sends the `agent` that entered this device area.
->         AgentEntersEvent<public>:listenable(agent) = external {}
+## damage_amplifier_powerup_device
 
->         # Signaled when an `agent` exits this device area.
->         # Sends the `agent` that exited this device area.
->         AgentExitsEvent<public>:listenable(agent) = external {}
+`damage_amplifier_powerup_device<public> := class<concrete><final>(powerup_device):`
 
->         # Signaled when the first `agent` enters this device area.
->         # Sends the `agent` that entered this device area.
->         FirstAgentEntersEvent<public>:listenable(agent) = external {}
+* Used to amplify an `agent`'s damage temporarily. This applies to any weapon the `agent` is using at the time of the powerup.
+     
+* Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device.
+* Will not apply to any currently applied effects.
+* For the Damage Amplifier Powerup, this is the damage multiplier.
+`SetMagnitude<public>(Magnitude:float):void = external {}`
 
->         # Signaled when the last `agent` exits this device area.
->         # Sends the `agent` that exited this device area.
->         LastAgentExitsEvent<public>:listenable(agent) = external {}
+* Returns the current *Magnitude* for the powerup.
+* For the Damage Amplifier Powerup, this is the damage multiplier.
+`GetMagnitude<public>()<transacts>:float = external {}`
 
->         # Signaled when this device is contested.
->         # Sends the `agent` that is contesting this device.
->         AreaIsContestedEvent<public>:listenable(agent) = external {}
+## conditional_button_device
 
->         # Signaled when this device is scored.
->         # Sends the `agent` that scored this device.
->         AreaIsScoredEvent<public>:listenable(agent) = external {}
+`conditional_button_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when this device control change starts.
->         # Sends the `agent` that is triggering this device control change.
->         ControlChangeStartsEvent<public>:listenable(agent) = external {}
+* Used to create a specialized button which can only be activated when `agent`s are carrying specific items.
+     
+* Signaled when this device is activated.
+* Sends the `agent` that activated this device.
+`ActivatedEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when this device control changes.
->         # Sends the `agent` that triggered this device control change.
->         ControlChangeEvent<public>:listenable(agent) = external {}
+* Signaled when this device fails to activate because `agent` didn't have the required items.
+* Sends the `agent` that attempted to activate the device.
+`NotEnoughItemsEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when an item is consumed by this device.
->         # Sends the `agent` that provided the item to this device.
->         ItemIsConsumedEvent<public>:listenable(agent) = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Signaled when an item is delivered to this device.
->         # Sends the `agent` that delivered the item to this device.
->         ItemIsDeliveredEvent<public>:listenable(agent) = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Resets this device to its original settings.
+`Reset<public>():void = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Activates this device. `Agent` is used as the instigator of the action.
+`Activate<public>(Agent:agent):void = external {}`
 
->         # Toggles between `Enable` and `Disable`.
->         ToggleEnabled<public>():void = external {}
+* Toggles the conditional button state. `Agent` is used as the instigator of the action.
+`Toggle<public>(Agent:agent):void = external {}`
 
->         # Allows this device to be captured.
->         AllowCapture<public>():void = external {}
+* Sets the text that appears when `agent`s approach the device. `Text` is limited to `150` characters and will revert back to default if empty.
+`SetInteractionText<public>(Text:message):void = external {}`
 
->         # Disallows this device from being captured.
->         DisallowCapture<public>():void = external {}
+* Sets the time (in seconds) that an interaction with this device should take to complete.
+`SetInteractionTime<public>(Time:float):void = external {}`
 
->         # Toggles between `AllowCapture` and `DisallowCapture`.
->         ToggleCaptureAllowed<public>():void = external {}
+* Returns the time (in seconds) that an interaction with this device will take to complete.
+`GetInteractionTime<public>()<transacts>:float = external {}`
 
->         # Resets control of this device for all teams.
->         Reset<public>():void = external {}
+* Sets the quantity of a specific key item type that needs to be collected in order to activate the switch.
+* `KeyItemIndex` ranges from `0` to number of key item types - 1.
+`SetItemCountRequired<public>(KeyItemIndex:int, Count:int):void = external {}`
 
->         # Gives control of this device to the capturing `agent`'s team.
->         GiveControl<public>(Agent:agent):void = external {}
+* Returns the total quantity of a specific key item type that needs to be collected in order to activate the switch.
+`GetItemCountRequired<public>(KeyItemIndex:int)<transacts>:int = external {}`
 
->         # Clears control of this device for all teams.
->         Neutralize<public>():void = external {}
+* Returns the remaining quantity of a specific key item type that needs to be collected in order to activate the switch.
+`GetRemainingItemCountRequired<public>(KeyItemIndex:int)<transacts>:int = external {}`
 
->         # Activates the objective pulse for this device.
->         ActivateObjectivePulse<public>():void = external {}
+* Sets the score to be awarded for a key item. `KeyItemIndex` ranges from `0` to number of key item types - 1.
+`SetItemScore<public>(KeyItemIndex:int, Score:int):void = external {}`
 
->         # Deactivates the objective pulse for this device.
->         DeactivateObjectivePulse<public>():void = external {}
+* Returns the score to be awarded for a key item.
+`GetItemScore<public>(KeyItemIndex:int)<transacts>:int = external {}`
 
->         # Sets the *Capture Height* (in meters) of the capture area.
->         SetHeight<public>(Height:float):void = external {}
+* Returns how many items an `Agent` has of the item stored at `KeyItemIndex`.
+`GetItemCount<public>(Agent:agent, KeyItemIndex:int):int = external {}`
 
->         # Returns the *Capture Height* (in meters) of the capture area.
->         GetHeight<public>()<varies>:float = external {}
+* Returns if the `Agent` has all of the items required to interact with this Device.
+`HasAllItems<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Sets the *Capture Radius* (in meters) of the capture area.
->         SetRadius<public>(Radius:float):void = external {}
+* Returns if the `Agent` is currently holding any of the items stored in the Device.
+`IsHoldingItem<public>(Agent:agent)<transacts><decides>:void = external {}`
 
->         # Returns the *Capture Radius* (in meters) of the capture area.
->         GetRadius<public>()<varies>:float = external {}
+* Returns if the `Agent` is currently holding the item stored at `KeyItemIndex`.
+`IsHoldingItem<public>(Agent:agent, KeyItemIndex:int)<transacts><decides>:void = external {}`
+
+## color_changing_tiles_device
+
+`color_changing_tiles_device<public> := class<concrete><final>(creative_device_base):`
+
+
+* Used to create a tile that changes colors when `agent`s interact with it.
+   
+* Signaled when this device changes color.
+* Sends the `agent` that interacted with this device.
+`ActivatedEvent<public>:listenable(agent) = external {}`
+
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Shows this device in the world.
+`Show<public>():void = external {}`
+
+* Hides this device from the world.
+`Hide<public>():void = external {}`
+
+* Resets this device to its initial settings.
+`Reset<public>():void = external {}`
+
+* Sets the color of the tile to `Agent`'s team color.
+`SetTeam<public>(Agent:agent):void = external {}`
+
+## collectible_object_device
+
+`collectible_object_device<public> := class<concrete><final>(creative_device_base):`
+
+
+
+* Used to place a collectible item into the world.
+     
+* Signaled when the collectible item is collected.
+* Sends the `agent` that collected the item.
+`CollectedEvent<public>:listenable(agent) = external {}`
+
+* Makes the collectible visible.
+`Show<public>():void = external {}`
+
+* Makes the collectible invisible.
+`Hide<public>():void = external {}`
+
+* Immediately respawns the object for the instigating agent.
+* This will be affected by the option *Consume If Collected By*.
+`Respawn<public>(Agent:agent):void = external {}`
+
+* Immediately respawns the object for all agents.
+`RespawnForAll<public>():void = external {}`
+
+## class_designer_device
+
+* Used together with `class_selector_device` to create class based gameplay. Defines custom class attributes and inventory loadouts.
+`class_designer_device<public> := class<concrete><final>(creative_device_base):`
+
+## class_and_team_selector_device
+
+`class_and_team_selector_device<public> := class<concrete><final>(creative_device_base):`
+
+
+* Used together with `class_designer_device` to control how/when created classes can be accessed by `agent`s.
+     
+* Signaled when an `agent` changes class.
+* Sends the `agent` whose class changed.
+`ClassSwitchedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` changes teams.
+* Sends the `agent` whose team changed.
+`TeamSwitchedEvent<public>:listenable(agent) = external {}`
+
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Changes the `Agent`'s class.
+`ChangeClass<public>(Agent:agent):void = external {}`
+
+* Changes the `Agent`'s team.
+`ChangeTeam<public>(Agent:agent):void = external {}`
+
+* Changes the `Agent`'s team and class.
+`ChangeTeamAndClass<public>(Agent:agent):void = external {}`
+
+* Changes the selecting team.
+`ChangeSelectorTeam<public>(Agent:agent):void = external {}`
+
+## capture_item_spawner_device
+
+`capture_item_spawner_device<public> := class<concrete><final>(creative_device_base):`
+
+* Spawns and tracks a single item as a game objective (e.g. flag).
+
+* Signaled when spawned item is captured.
+* Sends the `agent` that captured the item.
+`ItemCapturedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when spawned item is picked up.
+* Sends the `agent` that picked up the item.
+`ItemPickedUpEvent<public>:listenable(agent) = external {}`
+
+* Signaled when spawned item is dropped.
+* Sends the `agent` that dropped the item.
+`ItemDroppedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when spawned item is returned.
+* Sends the `agent` that returned the item.
+`ItemReturnedEvent<public>:listenable(agent) = external {}`
+
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+## capture_area_device
+
+`capture_area_device<public> := class<concrete><final>(creative_device_base):`
+
+
+* Used to create a zone that can trigger effects once players enter it. Can be set up to be capturable by a team, to provide a score while held, or to require a specific item as a drop-off.
+
+* Signaled when an `agent` enters this device area.
+* Sends the `agent` that entered this device area.
+`AgentEntersEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` exits this device area.
+* Sends the `agent` that exited this device area.
+`AgentExitsEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the first `agent` enters this device area.
+* Sends the `agent` that entered this device area.
+`FirstAgentEntersEvent<public>:listenable(agent) = external {}`
+
+* Signaled when the last `agent` exits this device area.
+* Sends the `agent` that exited this device area.
+`LastAgentExitsEvent<public>:listenable(agent) = external {}`
+
+* Signaled when this device is contested.
+* Sends the `agent` that is contesting this device.
+`AreaIsContestedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when this device is scored.
+* Sends the `agent` that scored this device.
+`AreaIsScoredEvent<public>:listenable(agent) = external {}`
+
+* Signaled when this device control change starts.
+* Sends the `agent` that is triggering this device control change.
+`ControlChangeStartsEvent<public>:listenable(agent) = external {}`
+
+* Signaled when this device control changes.
+* Sends the `agent` that triggered this device control change.
+`ControlChangeEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an item is consumed by this device.
+* Sends the `agent` that provided the item to this device.
+`ItemIsConsumedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an item is delivered to this device.
+* Sends the `agent` that delivered the item to this device.
+`ItemIsDeliveredEvent<public>:listenable(agent) = external {}`
+
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+
+* Toggles between `Enable` and `Disable`.
+`ToggleEnabled<public>():void = external {}`
+
+* Allows this device to be captured.
+`AllowCapture<public>():void = external {}`
+
+* Disallows this device from being captured.
+`DisallowCapture<public>():void = external {}`
+
+* Toggles between `AllowCapture` and `DisallowCapture`.
+`ToggleCaptureAllowed<public>():void = external {}`
+
+* Resets control of this device for all teams.
+`Reset<public>():void = external {}`
+
+* Gives control of this device to the capturing `agent`'s team.
+`GiveControl<public>(Agent:agent):void = external {}`
+
+* Clears control of this device for all teams.
+`Neutralize<public>():void = external {}`
+
+* Activates the objective pulse for this device.
+`ActivateObjectivePulse<public>():void = external {}`
+
+* Deactivates the objective pulse for this device.
+`DeactivateObjectivePulse<public>():void = external {}`
+
+* Sets the *Capture Height* (in meters) of the capture area.
+`SetHeight<public>(Height:float):void = external {}`
+
+* Returns the *Capture Height* (in meters) of the capture area.
+`GetHeight<public>()<varies>:float = external {}`
+
+* Sets the *Capture Radius* (in meters) of the capture area.
+`SetRadius<public>(Radius:float):void = external {}`
+
+* Returns the *Capture Radius* (in meters) of the capture area.
+`GetRadius<public>()<varies>:float = external {}`
 
 >     # Used to create a button which can trigger other devices when an agent interacts with it.
 >     button_device<public> := class<concrete><final>(creative_device_base):
