@@ -2993,62 +2993,64 @@
 
 * Succeeds if this device is tracking timer state for each individual `agent` independently. Fails if state is being tracked globally for all `agent`'s.
 `IsStatePerAgent<public>()<transacts><decides>:void = external {}`
+## timed_objective_device
+`timed_objective_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Configures game modes where players can start or stop timers to advance gameplay objectives, such as Attack/Defend Bomb objectives.
->     timed_objective_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when the objective begins.
->         # Sends the `agent` that started the timer.
->         BeganEvent<public>:listenable(agent) = external {}
+* Configures game modes where players can start or stop timers to advance gameplay objectives, such as Attack/Defend Bomb objectives.
+   
+* Signaled when the objective begins.
+* Sends the `agent` that started the timer.
+`BeganEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the objective ends.
->         # Sends the `agent` that stopped the timer.
->         EndedEvent<public>:listenable(agent) = external {}
+* Signaled when the objective ends.
+* Sends the `agent` that stopped the timer.
+`EndedEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the objective is paused.
->         # Sends the `agent` that paused the timer.
->         PausedEvent<public>:listenable(agent) = external {}
+* Signaled when the objective is paused.
+* Sends the `agent` that paused the timer.
+`PausedEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the objective is resumed.
->         # Sends the `agent` that resumed the timer.
->         ResumedEvent<public>:listenable(agent) = external {}
+* Signaled when the objective is resumed.
+* Sends the `agent` that resumed the timer.
+`ResumedEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the objective is restarted.
->         # Sends the `agent` that restarted the timer.
->         RestartedEvent<public>:listenable(agent) = external {}
+* Signaled when the objective is restarted.
+* Sends the `agent` that restarted the timer.
+`RestartedEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when the objective is completed.
->         # Sends the `agent` that started the timer or completed the timer by calling `Complete`.
->         CompletedEvent<public>:listenable(agent) = external {}
+* Signaled when the objective is completed.
+* Sends the `agent` that started the timer or completed the timer by calling `Complete`.
+`CompletedEvent<public>:listenable(agent) = external {}`
 
->         # Enables the objective for `Agent`.
->         Enable<public>(Agent:agent):void = external {}
+* Enables the objective for `Agent`.
+`Enable<public>(Agent:agent):void = external {}`
 
->         # Disables the objective for `Agent`.
->         Disable<public>(Agent:agent):void = external {}
+* Disables the objective for `Agent`.
+`Disable<public>(Agent:agent):void = external {}`
 
->         # Makes this device visible.
->         Show<public>():void = external {}
+* Makes this device visible.
+`Show<public>():void = external {}`
 
->         # Makes this device invisible.
->         Hide<public>():void = external {}
+* Makes this device invisible.
+`Hide<public>():void = external {}`
 
->         # Starts the objective with `Agent` acting as the user the interacted this device.
->         Begin<public>(Agent:agent):void = external {}
+* Starts the objective with `Agent` acting as the user the interacted this device.
+`Begin<public>(Agent:agent):void = external {}`
 
->         # Ends the objective with `Agent` acting as the user the interacted this device.
->         End<public>(Agent:agent):void = external {}
+* Ends the objective with `Agent` acting as the user the interacted this device.
+`End<public>(Agent:agent):void = external {}`
 
->         # Pauses the objective with `Agent` acting as the user the interacted this device.
->         Pause<public>(Agent:agent):void = external {}
+* Pauses the objective with `Agent` acting as the user the interacted this device.
+`Pause<public>(Agent:agent):void = external {}`
 
->         # Resumes the objective with `Agent` acting as the user the interacted this device.
->         Resume<public>(Agent:agent):void = external {}
+* Resumes the objective with `Agent` acting as the user the interacted this device.
+`Resume<public>(Agent:agent):void = external {}`
 
->         # Restarts the objective with `Agent` acting as the user the interacted this device.
->         Restart<public>(Agent:agent):void = external {}
+* Restarts the objective with `Agent` acting as the user the interacted this device.
+`Restart<public>(Agent:agent):void = external {}`
 
->         # Completes the objective with `Agent` acting as the user the interacted this device.
->         Complete<public>(Agent:agent):void = external {}
+* Completes the objective with `Agent` acting as the user the interacted this device.
+`Complete<public>(Agent:agent):void = external {}`
 
 >     # Customizable rift that allows `agent`s to move instantly between locations. You can use this to move players around your island, or create multi-island experiences with teleporters that take players from one island to another.
 >     teleporter_device<public> := class<concrete><final>(creative_device_base):
