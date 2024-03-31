@@ -5150,184 +5150,261 @@
 
 `IsOnTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void`
 
->         # Returns an array of all `agent`s on `InTeam`.
->         # Fails if `InTeam` is not part of the `fort_team_collection`.
->         GetAgents<public>(InTeam:team)<transacts><decides>:[]agent
+* Returns an array of all `agent`s on `InTeam`.
+* Fails if `InTeam` is not part of the `fort_team_collection`.
 
->         # Get the `team` that `InAgent` is on.
->         # Fails if `InAgent` is not on a team in this `fort_team_collection`.
->         GetTeam<public>(InAgent:agent)<transacts><decides>:team
+`GetAgents<public>(InTeam:team)<transacts><decides>:[]agent`
 
->         # Returns the `team_attitude` between `Team1` and `Team2`.
->         # Fails if:
->         #  * `Team1` is not in this `fort_team_collection`.
->         #  * `Team2` is not in this `fort_team_collection`.
->         GetTeamAttitude<public>(Team1:team, Team2:team)<transacts><decides>:team_attitude
+* Get the `team` that `InAgent` is on.
+* Fails if `InAgent` is not on a team in this `fort_team_collection`.
 
->         # Returns the `team_attitude` between `Agent1` and `Agent2`.
->         # Fails if:
->         #  * `Agent1` is not on a team in this `fort_team_collection`.
->         #  * `Agent2` is not on a team in this `fort_team_collection`.
->         GetTeamAttitude<public>(Agent1:agent, Agent2:agent)<transacts><decides>:team_attitude
+`GetTeam<public>(InAgent:agent)<transacts><decides>:team`
 
-> # Module import path: /Fortnite.com/Playspaces
-> Playspaces<public> := module:
->     # A nested container that scopes objects, style, gameplay rules, visuals, etc. All objects and players in an experience will belong to a fort_playspace. There is typically one `fort_playspace` for an entire experience, though this may change in the future as the platform evolves.
->     # 
->     # To access the `fort_playspace` for a `creative_device` use `creative_device.GetPlayspace`.
->     fort_playspace<native><public> := interface<epic_internal>:
->         # Get an `[]player`s in the current `fort_playspace`.
->         GetPlayers<public>()<transacts>:[]player
+* Returns the `team_attitude` between `Team1` and `Team2`.
+* Fails if:
+* `Team1` is not in this `fort_team_collection`.
+* `Team2` is not in this `fort_team_collection`.
 
->         # Get the `fort_team_collection` for the current `fort_playspace`.
->         GetTeamCollection<public>()<transacts>:fort_team_collection
+`GetTeamAttitude<public>(Team1:team, Team2:team)<transacts><decides>:team_attitude`
 
->         # Signaled when a `player` joins the `fort_playspace`. Returns a subscribable with a payload of the`fort_character` that entered the `fort_playspace`.
->         PlayerAddedEvent<public>():listenable(player)
+* Returns the `team_attitude` between `Agent1` and `Agent2`.
+* Fails if:
+* `Agent1` is not on a team in this `fort_team_collection`.
+* `Agent2` is not on a team in this `fort_team_collection`.
 
->         # Signaled when a `player` leaves the `fort_playspace`. Returns a subscribable with a payload of the`fort_character` that left the `fort_playspace`.
->         PlayerRemovedEvent<public>():listenable(player)
+`GetTeamAttitude<public>(Agent1:agent, Agent2:agent)<transacts><decides>:team_attitude`
 
-> # Module import path: /Fortnite.com/Game
-> Game<public> := module:
->     # Result data for `fort_character` elimination events.
->     elimination_result<native><public> := struct<epic_internal>:
->         # The `fort_character` eliminated from the match by `EliminatingCharacter`.
->         EliminatedCharacter<native><public>:fort_character
+# Playspaces
 
->         # `fort_character` that eliminated `EliminatedCharacter` from the match. `EliminatingCharacter` will be false when `EliminatedCharacter` was eliminated through non-character actions, such as environmental damage.
->         EliminatingCharacter<native><public>:?fort_character
+* Module import path: /Fortnite.com/Playspaces
 
->     # Implemented by objects to allow reading position information.
->     positional<native><public> := interface<epic_internal>:
->         # Returns the transform of the object.
->         GetTransform<public>()<transacts>:transform
+`Playspaces<public> := module:`
 
->     # Implemented by Fortnite objects that have health state and can be eliminated.
->     healthful<native><public> := interface<epic_internal>:
->         # Returns the health state of the object. This value will between 0.0 and `GetMaxHealth`
->         GetHealth<public>()<transacts>:float
 
->         # Sets the health state of the object to `Health`.
->         #  * Health state will be clamped between 1.0 and `GetMaxHealth`.
->         #  * Health state cannot be directly set to 0.0. To eliminate `healthful` objects use the `damageable.Damage` functions instead.
->         SetHealth<public>(Health:float)<transacts>:void
+* A nested container that scopes objects, style, gameplay rules, visuals, etc. 
+* All objects and players in an experience will belong to a `fort_playspace`. There is typically one `fort_playspace` for an entire experience, though this may change in the future as the platform evolves.
+ 
+* To access the `fort_playspace` for a `creative_device` use `creative_device.GetPlayspace`.
 
->         # Returns the maximum health of the object. This value will be between 1.0 and Inf.
->         GetMaxHealth<public>()<transacts>:float
 
->         # Sets the maximum health state of the object.
->         #  * MaxHealth will be clamped between 1.0 and Inf.
->         #  * Current health state will be scaled up or down based on the scale difference between the old and new MaxHealth state.
->         SetMaxHealth<public>(MaxHealth:float)<transacts>:void
+`fort_playspace<native><public> := interface<epic_internal>:`
 
->     # Implemented by Fortnite objects that have shields. A shield is a method of protection that can take incoming damage while leaving the health state unchanged.
->     shieldable<native><public> := interface<epic_internal>:
->         # Returns the shield state of the object. This value will between 0.0 and `MaxShield`
->         GetShield<public>()<transacts>:float
 
->         # Sets the shield state of the object.
->         #  * Shield state will be clamped between 0.0 and `MaxShield`.
->         SetShield<public>(Shield:float)<transacts>:void
+* Get an `[]player`s in the current `fort_playspace`.
 
->         # Returns the maximum shield state of the object. This value will be between 0.0 and Inf.
->         GetMaxShield<public>()<transacts>:float
+`GetPlayers<public>()<transacts>:[]player`
 
->         # Sets the maximum shield state of the object.
->         #  * MaxShield will be clamped between 0.0 and Inf.
->         #  * Current shield state will be scaled up or down based on the scale difference between the old and new MaxShield state.
->         SetMaxShield<public>(MaxShield:float)<transacts>:void
+* Get the `fort_team_collection` for the current `fort_playspace`.
 
->         # Signaled when the shield is damaged.
->         DamagedShieldEvent<public>():listenable(damage_result)
+`GetTeamCollection<public>()<transacts>:fort_team_collection`
 
->         # Signaled when the shield is healed.
->         HealedShieldEvent<public>():listenable(healing_result)
+* Signaled when a `player` joins the `fort_playspace`. Returns a subscribable with a payload of the`fort_character` that entered the `fort_playspace`.
 
->     # Implemented by Fortnite objects that can be damaged.
->     damageable<native><public> := interface<epic_internal>:
->         # Damage the `damageable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no damage.
->         # Use `Damage(:damage_args):void` when damage is being applied from a known instigator and source.
->         Damage<public>(Amount:float):void
+`PlayerAddedEvent<public>():listenable(player)`
 
->         # Damage the `damageable` object by `Args.Amount`. Setting `Amount` to less than 0 will cause no damage.
->         Damage<public>(Args:damage_args):void
+* Signaled when a `player` leaves the `fort_playspace`. Returns a subscribable with a payload of the`fort_character` that left the `fort_playspace`.
 
->         # Signaled when damage is applied to the `damageable` object.
->         DamagedEvent<public>():listenable(damage_result)
+`PlayerRemovedEvent<public>():listenable(player)`
 
->     # Implemented by Fortnite objects that can be healed.
->     healable<native><public> := interface<epic_internal>:
->         # Heal the `healable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no healing.
->         # Use `Heal(:healing_args):void` when healing is being applied from a known instigator and source.
->         Heal<public>(Amount:float):void
+# Game
 
->         # Cause `Args.Amount` damage to the `damageable` object. Setting `Amount` to less than 0 will cause no damage.
->         Heal<public>(Args:healing_args):void
+* Module import path: /Fortnite.com/Game
 
->         # Signaled when healing is applied to the `healable` object.
->         HealedEvent<public>():listenable(healing_result)
+`Game<public> := module:`
 
->     # Parameters for common damage functions on Fortnite objects.
->     damage_args<native><public> := struct:
->         # Player, agent, etc. that instigated the damage to the object.
->         Instigator<native><public>:?game_action_instigator = external {}
 
->         # Player, weapon, vehicle, etc. that damaged the object.
->         Source<native><public>:?game_action_causer = external {}
+* Result data for `fort_character` elimination events.
 
->         # Amount of damage to apply to the object.
->         Amount<native><public>:float
+`elimination_result<native><public> := struct<epic_internal>:`
 
->     # Results for damage events on Fortnite objects.
->     damage_result<native><public> := struct<epic_internal>:
->         # Object that was damaged.
->         Target<native><public>:damageable
+* The `fort_character` eliminated from the match by `EliminatingCharacter`.
 
->         # Amount of damage applied to `Target`.
->         Amount<native><public>:float
+`EliminatedCharacter<native><public>:fort_character`
 
->         # Player, agent, etc. that instigated the damage to `Target`. Can be false when damage is instigated by code, the environment, etc.
->         Instigator<native><public>:?game_action_instigator = external {}
+*`fort_character` that eliminated `EliminatedCharacter` from the match. `EliminatingCharacter` will be false when `EliminatedCharacter` was eliminated through non-character actions, such as environmental damage.
 
->         # Player, weapon, vehicle, etc. that damaged `Target`. Can be false when damage is caused by code, the environment, etc.
->         Source<native><public>:?game_action_causer = external {}
+`EliminatingCharacter<native><public>:?fort_character`
 
->     # Parameters for common healing functions on Fortnite objects.
->     healing_args<native><public> := struct:
->         # Player, agents, etc. that instigated the healing of the object.
->         Instigator<native><public>:?game_action_instigator = external {}
 
->         # Player, weapon, vehicle, etc. that healed the object.
->         Source<native><public>:?game_action_causer = external {}
+* Implemented by objects to allow reading position information.
 
->         # Amount of healing to apply to the object.
->         Amount<native><public>:float
+`positional<native><public> := interface<epic_internal>:`
 
->     # Results for healing events on Fortnite objects.
->     healing_result<native><public> := struct<epic_internal>:
->         # Object that was healed.
->         Target<native><public>:healable
+* Returns the transform of the object.
 
->         # Amount of healing applied to `Target`.
->         Amount<native><public>:float
+`GetTransform<public>()<transacts>:transform`
 
->         # Player, agent, etc. that instigated healing of the `Target`. Can be false when damage is instigated by code, the environment, etc.
->         Instigator<native><public>:?game_action_instigator = external {}
+* Implemented by Fortnite objects that have health state and can be eliminated.
 
->         # Player, weapon, vehicle, etc. that healed `Target`. Can be false when damage is caused by code, the environment, etc.
->         Source<native><public>:?game_action_causer = external {}
+`healthful<native><public> := interface<epic_internal>:`
 
->     # Implemented by Fortnite objects that initiate game actions, such as damage and heal. For example, player or agents.
->     # Event listeners often use `game_action_instigators` to calculate player damage scores.
->     game_action_instigator<native><public> := interface<epic_internal>:
+* Returns the health state of the object. This value will between 0.0 and `GetMaxHealth`
 
->     # Implemented by Fortnite objects that can be passed through game action events, such as damage and heal.
->     # For example: player, vehicle, or weapon.
->     # 
->     # Event Listeners often use `game_action_causer` to pass along additional information about what weapon caused the damage.
->     # Systems will then use that information for completing quests or processing game specific event logic.
->     game_action_causer<native><public> := interface:
+`GetHealth<public>()<transacts>:float`
+
+* Sets the health state of the object to `Health`.
+* Health state will be clamped between 1.0 and `GetMaxHealth`.
+* Health state cannot be directly set to 0.0. To eliminate `healthful` objects use the `damageable.Damage` functions instead.
+
+`SetHealth<public>(Health:float)<transacts>:void`
+
+* Returns the maximum health of the object. This value will be between 1.0 and Inf.
+`GetMaxHealth<public>()<transacts>:float`
+
+* Sets the maximum health state of the object.
+* MaxHealth will be clamped between 1.0 and Inf.
+* Current health state will be scaled up or down based on the scale difference between the old and new MaxHealth state.
+`SetMaxHealth<public>(MaxHealth:float)<transacts>:void`
+
+* Implemented by Fortnite objects that have shields. A shield is a method of protection that can take incoming damage while leaving the health state unchanged.
+
+`shieldable<native><public> := interface<epic_internal>:`
+
+* Returns the shield state of the object. This value will between 0.0 and `MaxShield`
+`GetShield<public>()<transacts>:float`
+
+* Sets the shield state of the object.
+* Shield state will be clamped between 0.0 and `MaxShield`.
+`SetShield<public>(Shield:float)<transacts>:void`
+
+* Returns the maximum shield state of the object. This value will be between 0.0 and Inf.
+
+`GetMaxShield<public>()<transacts>:float`
+
+* Sets the maximum shield state of the object.
+* MaxShield will be clamped between 0.0 and Inf.
+* Current shield state will be scaled up or down based on the scale difference between the old and new MaxShield state.
+
+`SetMaxShield<public>(MaxShield:float)<transacts>:void`
+
+* Signaled when the shield is damaged.
+
+`DamagedShieldEvent<public>():listenable(damage_result)`
+
+* Signaled when the shield is healed.
+
+`HealedShieldEvent<public>():listenable(healing_result)`
+
+* Implemented by Fortnite objects that can be damaged.
+
+`damageable<native><public> := interface<epic_internal>:`
+
+* Damage the `damageable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no damage.
+* Use `Damage(:damage_args):void` when damage is being applied from a known instigator and source.
+`Damage<public>(Amount:float):void`
+
+* Damage the `damageable` object by `Args.Amount`. Setting `Amount` to less than 0 will cause no damage.
+
+`Damage<public>(Args:damage_args):void`
+
+* Signaled when damage is applied to the `damageable` object.
+
+`DamagedEvent<public>():listenable(damage_result)`
+
+* Implemented by Fortnite objects that can be healed.
+
+`healable<native><public> := interface<epic_internal>:`
+
+* Heal the `healable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no healing.
+* Use `Heal(:healing_args):void` when healing is being applied from a known instigator and source.
+
+`Heal<public>(Amount:float):void`
+
+* Cause `Args.Amount` damage to the `damageable` object. Setting `Amount` to less than 0 will cause no damage.
+
+`Heal<public>(Args:healing_args):void`
+
+* Signaled when healing is applied to the `healable` object.
+
+`HealedEvent<public>():listenable(healing_result)`
+
+* Parameters for common damage functions on Fortnite objects.
+
+`damage_args<native><public> := struct:`
+
+* Player, agent, etc. that instigated the damage to the object.
+
+`Instigator<native><public>:?game_action_instigator = external {}`
+
+* Player, weapon, vehicle, etc. that damaged the object.
+
+`Source<native><public>:?game_action_causer = external {}`
+
+* Amount of damage to apply to the object.
+
+`Amount<native><public>:float`
+
+* Results for damage events on Fortnite objects.
+
+`damage_result<native><public> := struct<epic_internal>:`
+
+* Object that was damaged.
+
+`Target<native><public>:damageable`
+
+* Amount of damage applied to `Target`.
+
+`Amount<native><public>:float`
+
+* Player, agent, etc. that instigated the damage to `Target`. Can be false when damage is instigated by code, the environment, etc.
+
+`Instigator<native><public>:?game_action_instigator = external {}`
+
+* Player, weapon, vehicle, etc. that damaged `Target`. Can be false when damage is caused by code, the environment, etc.
+
+`Source<native><public>:?game_action_causer = external {}`
+
+* Parameters for common healing functions on Fortnite objects.
+
+`healing_args<native><public> := struct:`
+
+* Player, agents, etc. that instigated the healing of the object.
+
+`Instigator<native><public>:?game_action_instigator = external {}`
+
+* Player, weapon, vehicle, etc. that healed the object.
+
+`Source<native><public>:?game_action_causer = external {}`
+
+* Amount of healing to apply to the object.
+
+`Amount<native><public>:float`
+
+* Results for healing events on Fortnite objects.
+
+`healing_result<native><public> := struct<epic_internal>:`
+
+* Object that was healed.
+
+`Target<native><public>:healable`
+
+* Amount of healing applied to `Target`.
+
+`Amount<native><public>:float`
+
+* Player, agent, etc. that instigated healing of the `Target`. Can be false when damage is instigated by code, the environment, etc.
+
+`Instigator<native><public>:?game_action_instigator = external {}`
+
+* Player, weapon, vehicle, etc. that healed `Target`. Can be false when damage is caused by code, the environment, etc.
+
+`Source<native><public>:?game_action_causer = external {}`
+
+* Implemented by Fortnite objects that initiate game actions, such as damage and heal. For example, player or agents.
+
+* Event listeners often use `game_action_instigators` to calculate player damage scores.
+
+`game_action_instigator<native><public> := interface<epic_internal>:`
+
+* Implemented by Fortnite objects that can be passed through game action events, such as damage and heal.
+
+* For example: player, vehicle, or weapon.
+
+* Event Listeners often use `game_action_causer` to pass along additional information about what weapon caused the damage.
+
+* Systems will then use that information for completing quests or processing game specific event logic.
+
+`game_action_causer<native><public> := interface:`
 
 > # Module import path: /Fortnite.com/FortPlayerUtilities
 > FortPlayerUtilities<public> := module:
