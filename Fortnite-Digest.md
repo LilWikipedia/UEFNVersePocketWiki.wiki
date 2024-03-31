@@ -4950,37 +4950,58 @@
 * Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns.
 `RespawnVehicle<public>():void = external {}`
 
+## taxi
+
 * Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
 `vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## surfboard
+
 
 * Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
 `vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## shopping_cart
+
 * Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
 `vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## quadcrasher
 
 * Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
 `vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## sedan
+
 * Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
 `vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## big_rig
 
 * Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
 `vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## driftboard
+
 * Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
 `vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+# cannon
 
 * Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
 `vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## boat
+
 * Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
 `vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## biplane
 
 * Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
 `vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-## vehicle_spawner_baller_device
+## baller
 `vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 * Specialized `vehicle_spawner_device` that allows a Baller vehicle to be configured and spawned.
@@ -4991,55 +5012,81 @@
 * Refills the vehicle's energy.
 `RefillEnergy<public>():void = external {}`
 
+
+## atk
+
 * Specialized `vehicle_spawner_device` that allows an ATK (all terrain kart) to be configured and spawned.
 `vehicle_spawner_atk_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## octane
 
 * Spawns a lightweight vehicle made for defying gravity with its rocket boosting, jumping, and aerial maneuverability capabilities.
 `vehicle_spawner_octane_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## helicopter
+
 * Specialized `vehicle_spawner_device` that allows a helicopter to be configured and spawned.
 `vehicle_spawner_helicopter_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## heavy turret
 
 * Specialized `vehicle_spawner_device` that allows an anti-vehicle turret to be configured and spawned.
 `vehicle_spawner_heavy_turret_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## siege_cannon
+
 * Specialized `vehicle_spawner_device` that allows a siege cannon to be configured and spawned.
 `vehicle_spawner_siege_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## ufo
 
 * Specialized `vehicle_spawner_device` that allows a UFO to be configured and spawned.
 `vehicle_spawner_ufo_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## tank
+
 * Specialized `vehicle_spawner_device` that allows a tank to be configured and spawned.
 `vehicle_spawner_tank_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## battle_bus
 
 * Specialized `vehicle_spawner_device` that allows an armored battle bus to be configured and spawned.
 `vehicle_spawner_armored_battle_bus_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## dirtbike
+
 * Specialized `vehicle_spawner_device` that allows a dirtbike to be configured and spawned.
 `vehicle_spawner_dirtbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## nitro_drifter
 
 * Specialized `vehicle_spawner_device` that allows a Nitro Drifter sedan to be configured and spawned.
 `vehicle_spawner_nitro_drifter_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
+## sportbike
+
 * Specialized `vehicle_spawner_device` that allows a sportbike to be configured and spawned.
 `vehicle_spawner_sportbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## GetAway_car
 
 * Specialized `vehicle_spawner_device` that allows a GetAway Car to be configured and spawned.
 `vehicle_spawner_getaway_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 
 
->     # Returns the `fort_vehicle` for `InCharacter`.
->     # Fails if `InCharacter` is not associated with a `fort_vehicle`.
->     (InCharacter:fort_character).GetVehicle<native><public>()<transacts><decides>:fort_vehicle
+* Returns the `fort_vehicle` for `InCharacter`.
+* Fails if `InCharacter` is not associated with a `fort_vehicle`.
+`(InCharacter:fort_character).GetVehicle<native><public>()<transacts><decides>:fort_vehicle`
 
->     # Main API implemented by Fortnite vehicles.
->     fort_vehicle<native><public> := interface<unique><epic_internal>(positional, healthful, damageable, game_action_causer):
->         # Succeeds if this `fort_vehicle` is standing on ground.
->         IsOnGround<public>()<transacts><decides>:void
+* Main API implemented by Fortnite vehicles.
+`fort_vehicle<native><public> := interface<unique><epic_internal>(positional, healthful, damageable, game_action_causer):`
 
->         # Succeeds if this `fort_vehicle` is standing in air.
->         IsInAir<public>()<transacts><decides>:void
+* Succeeds if this `fort_vehicle` is standing on ground.
+`IsOnGround<public>()<transacts><decides>:void`
+
+* Succeeds if this `fort_vehicle` is standing in air.
+`IsInAir<public>()<transacts><decides>:void`
 
 >         # Succeeds if this `fort_vehicle` is standing in water.
 >         IsInWater<public>()<transacts><decides>:void
