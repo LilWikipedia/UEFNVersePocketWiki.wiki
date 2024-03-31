@@ -4791,185 +4791,201 @@
 * Returns the spawn limit of the device.
 `GetSpawnLimit<public>()<transacts>:int = external {}`
 
+## wilds_plant_device
 
->     # Used to create plants with explosive pods that players can detonate and launch.
->     wilds_plant_device<public> := class<concrete><final>(creative_device_base):
->         # Triggers whenever the plant grows.
->         GrowEvent<public>:listenable(tuple()) = external {}
+`wilds_plant_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Triggers whenever the plant or launched projectile explodes.
->         #  * Sends the `agent` that initially launched the projectile or triggered an immediate explosion.
->         #  * Sends `false` if no `agent` is found.
->         ExplodeEvent<public>:listenable(?agent) = external {}
+* Used to create plants with explosive pods that players can detonate and launch.
+    
+* Triggers whenever the plant grows.
+`GrowEvent<public>:listenable(tuple()) = external {}`
 
->         # Triggers whenever the plant launches a projectile.
->         #  * Sends the `agent` that triggered this event.
->         #  * Sends `false` if no `agent` is found.
->         LaunchEvent<public>:listenable(?agent) = external {}
+* Triggers whenever the plant or launched projectile explodes.
+* Sends the `agent` that initially launched the projectile or triggered an immediate explosion.
+* Sends `false` if no `agent` is found.
+`ExplodeEvent<public>:listenable(?agent) = external {}`
 
->         # Enables the device to allow interaction and let it grow.
->         Enable<public>():void = external {}
+* Triggers whenever the plant launches a projectile.
+* Sends the `agent` that triggered this event.
+* Sends `false` if no `agent` is found.
+`LaunchEvent<public>:listenable(?agent) = external {}`
 
->         # Disables the device to prevent interaction and growth.
->         Disable<public>():void = external {}
+* Enables the device to allow interaction and let it grow.
+`Enable<public>():void = external {}`
 
->         # Grows the plant if the device is enabled. If *Infinite Regrowths* is `false`, this is limited by *Maximum Regrowths*.
->         Grow<public>():void = external {}
+* Disables the device to prevent interaction and growth.
+`Disable<public>():void = external {}`
 
->         # Detonates the plant if the device is enabled.
->         Explode<public>():void = external {}
+* Grows the plant if the device is enabled. If *Infinite Regrowths* is `false`, this is limited by *Maximum Regrowths*.
+`Grow<public>():void = external {}`
 
->         # Sets whether the plant can always regrow after launching a projectile or being destroyed.
->         SetInfiniteRegrowths<public>(InfiniteRegrowths:logic):void = external {}
+* Detonates the plant if the device is enabled.
+`Explode<public>():void = external {}`
 
->         # Sets how many times the plant can regrow after launching a projectile or being destroyed.
->         #  * This applies across the device’s entire lifetime and is unaffected by *Enable* and *Disable*.
->         #  * This value is clamped.
->         SetMaximumRegrowths<public>(MaximumRegrowths:int):void = external {}
+* Sets whether the plant can always regrow after launching a projectile or being destroyed.
+`SetInfiniteRegrowths<public>(InfiniteRegrowths:logic):void = external {}`
 
->     using {/Verse.org/Colors}
->     # Used to create a customizable vine version of the Grind Rails.
->     vine_rail_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device, letting players grind on the vines.
->         Enable<public>():void = external {}
+* Sets how many times the plant can regrow after launching a projectile or being destroyed.
+* This applies across the device’s entire lifetime and is unaffected by *Enable* and *Disable*.
+* This value is clamped.
+`SetMaximumRegrowths<public>(MaximumRegrowths:int):void = external {}`
 
->         # Disables this device, preventing players from grinding on the vines.
->         Disable<public>():void = external {}
+##  vine_rail_device
 
->         # Hides the track. Players can still grind on the track if it is enabled.
->         Hide<public>():void = external {}
+`vine_rail_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Make this track visible.
->         Show<public>():void = external {}
+`using {/Verse.org/Colors}`
 
->         # Signaled when an `agent` starts grinding on this `vine_rail_device`.
->         StartedGrindingEvent<public>:listenable(agent) = external {}
+* Used to create a customizable vine version of the Grind Rails.
+    
+* Enables this device, letting players grind on the vines.
+`Enable<public>():void = external {}`
 
->         # Signaled when an `agent` starts grinding on this `vine_rail_device`.
->         EndedGrindingEvent<public>:listenable(agent) = external {}
+* Disables this device, preventing players from grinding on the vines.
+`Disable<public>():void = external {}`
 
->     # Used to create customizable Grind Rails.
->     grind_rail_device<public> := class<concrete><final>(creative_device_base):
->         # Enables this device, letting players grind on the rail.
->         Enable<public>():void = external {}
+* Hides the track. Players can still grind on the track if it is enabled.
+`Hide<public>():void = external {}`
 
->         # Disables this device, preventing players from grinding on the rail.
->         Disable<public>():void = external {}
+* Make this track visible.
+`Show<public>():void = external {}`
 
->         # Sets the color of the Grind Rail.
->         SetRailColor<public>(Color:color):void = external {}
+* Signaled when an `agent` starts grinding on this `vine_rail_device`.
+`StartedGrindingEvent<public>:listenable(agent) = external {}`
 
->         # Hides the track. Players can still grind on the track if it is enabled.
->         Hide<public>():void = external {}
+* Signaled when an `agent` starts grinding on this `vine_rail_device`.
+`EndedGrindingEvent<public>:listenable(agent) = external {}`
 
->         # Make this track visible.
->         Show<public>():void = external {}
+## grind_rail_device
 
->         # Signaled when an `agent` starts grinding on this `grind_rail_device`.
->         StartedGrindingEvent<public>:listenable(agent) = external {}
+`grind_rail_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when an `agent` starts grinding on this `grind_rail_device`.
->         EndedGrindingEvent<public>:listenable(agent) = external {}
+* Used to create customizable Grind Rails.
+    
+* Enables this device, letting players grind on the rail.
+`Enable<public>():void = external {}`
 
->     # Used to spawn various wildlife that players can herd, hunt, or tame.
->     wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when this device spawns wildlife.
->         # Sends the `agent` wildlife that was spawned.
->         SpawnedEvent<public>:listenable(agent) = external {}
+* Disables this device, preventing players from grinding on the rail.
+`Disable<public>():void = external {}`
 
->         # Signaled when wildlife is eliminated.
->         # `Source` is the `agent` that eliminated the wildlife. If the wildlife was eliminated by a non-agent then `Source` is 'false'.
->         # `Target` is the wildlife that was eliminated.
->         EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Sets the color of the Grind Rail.
+`SetRailColor<public>(Color:color):void = external {}`
 
->         # Signaled when a wildlife eliminates an agent.
->         # `Source` is the wildlife that eliminated the agent.
->         # `Target` is the agent that was eliminated.
->         EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Hides the track. Players can still grind on the track if it is enabled.
+`Hide<public>():void = external {}`
 
->         # Signaled when wildlife is tamed.
->         # `Source` is the `agent` that tamed the wildlife.
->         # `Target` is the wildlife that was tamed.
->         TamedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Make this track visible.
+`Show<public>():void = external {}`
 
->         # Signaled when wildlife is untamed.
->         # `Source` is the `agent` that tamed the wildlife.
->         # `Target` is the wildlife that was untamed.
->         UntamedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Signaled when an `agent` starts grinding on this `grind_rail_device`.
+`StartedGrindingEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when wildlife is force-spawned and causes the oldest wildlife to be eliminated.
->         # Sends the `agent` wildlife that was spawned.
->         ForceSpawnedEvent<public>:listenable(agent) = external {}
+* Signaled when an `agent` starts grinding on this `grind_rail_device`.
+`EndedGrindingEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when wildlife is damaged.
->         # `Source` is the `agent` that damaged the wildlife. If the wildlife was damaged by a non-agent then `false` is returned.
->         # `Target` is the wildlife that was damaged.
->         DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}
+## wildlife_spawner_device
 
->         # Signaled when wildlife eats a pickup such as a Shroom or Meat.
->         #  Sends the wildlife that ate something.
->         SomethingIsEatenEvent<public>:listenable(agent) = external {}
+`wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Signaled when an `agent` rides wildlife.
->         # `Source` is the `agent` that started riding the wildlife.
->         # `Target` is the wildlife that was ridden.
->         RiddenEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Used to spawn various wildlife that players can herd, hunt, or tame.
+     
+* Signaled when this device spawns wildlife.
+* Sends the `agent` wildlife that was spawned.
+`SpawnedEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when an `agent` dismounts wildlife.
->         # `Source` is the `agent` that dismounted the wildlife.
->         # `Target` is the wildlife that was dismounted.
->         DismountedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Signaled when wildlife is eliminated.
+* `Source` is the `agent` that eliminated the wildlife. If the wildlife was eliminated by a non-agent then `Source` is 'false'.
+* `Target` is the wildlife that was eliminated.
+`EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Signaled when a wildlife eliminates an agent.
+* `Source` is the wildlife that eliminated the agent.
+* `Target` is the agent that was eliminated.
+>`EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Signaled when wildlife is tamed.
+* `Source` is the `agent` that tamed the wildlife.
+* `Target` is the wildlife that was tamed.
+`TamedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Resets the count on the *Total Spawn Count* option.
->         Reset<public>():void = external {}
+* Signaled when wildlife is untamed.
+* `Source` is the `agent` that tamed the wildlife.
+* `Target` is the wildlife that was untamed.
+`UntamedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Spawns wildlife from this device.
->         Spawn<public>():void = external {}
+* Signaled when wildlife is force-spawned and causes the oldest wildlife to be eliminated.
+* Sends the `agent` wildlife that was spawned.
+`ForceSpawnedEvent<public>:listenable(agent) = external {}`
 
->         # Despawns wildlife. `Agent` is marked as the one who eliminated the wildlife.
->         Despawn<public>(Agent:agent):void = external {}
+* Signaled when wildlife is damaged.
+* `Source` is the `agent` that damaged the wildlife. If the wildlife was damaged by a non-agent then `false` is returned.
+* `Target` is the wildlife that was damaged.
+`DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Destroys this device, marking `Agent` as the destroyer of the device.
->         DestroySpawner<public>(Agent:agent):void = external {}
+* Signaled when wildlife eats a pickup such as a Shroom or Meat.
+* Sends the wildlife that ate something.
+`SomethingIsEatenEvent<public>:listenable(agent) = external {}`
 
->         # Tames wildlife, making them AI partners of `Agent`.
->         Tame<public>(Agent:agent):void = external {}
+* Signaled when an `agent` rides wildlife.
+* `Source` is the `agent` that started riding the wildlife.
+* `Target` is the wildlife that was ridden.
+`RiddenEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Untames any tamed wildlife that belong to `Agent`.
->         Untame<public>(Agent:agent):void = external {}
+* Signaled when an `agent` dismounts wildlife.
+* `Source` is the `agent` that dismounted the wildlife.
+* `Target` is the wildlife that was dismounted.
+`DismountedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Untames all wildlife.
->         UntameAll<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Teleports `Agent` to the nearest wildlife, then `Agent` mounts that wildlife.
->         Ride<public>(Agent:agent):void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->         # Dismounts `Agent` from wildlife.
->         Dismount<public>(Agent:agent):void = external {}
+* Resets the count on the *Total Spawn Count* option.
+`Reset<public>():void = external {}`
 
->         # Dismounts all `agent`s from wildlife.
->         DismountAll<public>():void = external {}
+* Spawns wildlife from this device.
+`Spawn<public>():void = external {}`
 
->         # Restores energy to wildlife belonging to `Agent` by *Energy Restore Amount*.
->         RestoreEnergy<public>(Agent:agent):void = external {}
+* Despawns wildlife. `Agent` is marked as the one who eliminated the wildlife.
+`Despawn<public>(Agent:agent):void = external {}`
 
->         # Restores energy to wildlife by *Energy Restore Amount*.
->         RestoreEnergyForAll<public>():void = external {}
+* Destroys this device, marking `Agent` as the destroyer of the device.
+`DestroySpawner<public>(Agent:agent):void = external {}`
 
->         # Consumes energy from wildlife belonging to `Agent` by *Energy Consume Amount*.
->         ConsumeEnergy<public>(Agent:agent):void = external {}
+* Tames wildlife, making them AI partners of `Agent`.
+`Tame<public>(Agent:agent):void = external {}`
 
->         # Consumes energy from wildlife by *Energy Consume Amount*.
->         ConsumeEnergyForAll<public>():void = external {}
+* Untames any tamed wildlife that belong to `Agent`.
+`Untame<public>(Agent:agent):void = external {}`
 
->         # Returns the spawn limit of the device.
->         GetSpawnLimit<public>()<transacts>:int = external {}
+* Untames all wildlife.
+`UntameAll<public>():void = external {}`
+
+* Teleports `Agent` to the nearest wildlife, then `Agent` mounts that wildlife.
+`Ride<public>(Agent:agent):void = external {}`
+
+* Dismounts `Agent` from wildlife.
+`Dismount<public>(Agent:agent):void = external {}`
+
+* Dismounts all `agent`s from wildlife.
+`DismountAll<public>():void = external {}`
+
+* Restores energy to wildlife belonging to `Agent` by *Energy Restore Amount*.
+`RestoreEnergy<public>(Agent:agent):void = external {}`
+
+* Restores energy to wildlife by *Energy Restore Amount*.
+`RestoreEnergyForAll<public>():void = external {}`
+
+* Consumes energy from wildlife belonging to `Agent` by *Energy Consume Amount*.
+`ConsumeEnergy<public>(Agent:agent):void = external {}`
+
+* Consumes energy from wildlife by *Energy Consume Amount*.
+`ConsumeEnergyForAll<public>():void = external {}`
+
+* Returns the spawn limit of the device.
+`GetSpawnLimit<public>()<transacts>:int = external {}`
 
 >     # Used to spawn NPCs made with Character Definition asset.
 >     npc_spawner_device<public> := class<concrete><final>(creative_device_base):
