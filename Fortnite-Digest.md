@@ -4422,134 +4422,6 @@
 * Returns the `agent` currently occupying the chair.
 `GetSeatedAgent<public>():?agent = external {}`
 
-##  vehicle_spawner_device
-
-`using {/Fortnite.com/Vehicles}`
-
-` vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device_base):`
-
-* Base class for various specialized vehicle spawners which allow specific vehicle types to be spawned and configured with specialized options.
-
-` vehicle_spawner_sports_car_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Whiplash sports car to be configured and spawned.
-
-* Signaled when an `agent` enters the vehicle.
-* Sends the `agent` that entered the vehicle.
-`AgentEntersVehicleEvent<public>:listenable(agent) = external {}`
-
-* Signaled when an `agent` exits the vehicle.
-* Sends the `agent` that exited the vehicle.
-`AgentExitsVehicleEvent<public>:listenable(agent) = external {}`
-
-* Signaled when a vehicle is spawned or respawned by this device.
-* Sends the fort_vehicle who was spawned.
-`SpawnedEvent<public>:listenable(fort_vehicle) = external {}`
-
-* Signaled when a vehicle is spawned or respawned by this device.
-* Deprecated, use SpawnedEvent instead.
-`VehicleSpawnedEvent<public>:listenable(tuple()) = external {}`
-
-* Signaled when a vehicle is destroyed.
-* Deprecated, use DestroyedEvent instead.
-`VehicleDestroyedEvent<public>:listenable(tuple()) = external {}`
-
-* Signaled when a vehicle is destroyed.
-`DestroyedEvent<public>:listenable(tuple()) = external {}`
-
-* Enables this device.
-`Enable<public>():void = external {}`
-
-* Disables this device.
-`Disable<public>():void = external {}`
-
-* Sets `agent` as the vehicle's driver.
-`AssignDriver<public>(Agent:agent):void = external {}`
-
-* Destroys the vehicle if it exists.
-`DestroyVehicle<public>():void = external {}`
-
-* Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns.
-`RespawnVehicle<public>():void = external {}`
-
-* Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
-`vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
-`vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
-`vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
-`vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
-`vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
-`vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
-`vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
-`vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
-`vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
-`vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-## vehicle_spawner_baller_device
-`vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Baller vehicle to be configured and spawned.
-     
-* Signaled when the vehicle runs out of energy.
-`OutOfEnergyEvent<public>:listenable(tuple()) = external {}`
-
-* Refills the vehicle's energy.
-`RefillEnergy<public>():void = external {}`
-
-* Specialized `vehicle_spawner_device` that allows an ATK (all terrain kart) to be configured and spawned.
-`vehicle_spawner_atk_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Spawns a lightweight vehicle made for defying gravity with its rocket boosting, jumping, and aerial maneuverability capabilities.
-`vehicle_spawner_octane_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a helicopter to be configured and spawned.
-`vehicle_spawner_helicopter_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows an anti-vehicle turret to be configured and spawned.
-`vehicle_spawner_heavy_turret_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a siege cannon to be configured and spawned.
-`vehicle_spawner_siege_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a UFO to be configured and spawned.
-`vehicle_spawner_ufo_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a tank to be configured and spawned.
-`vehicle_spawner_tank_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows an armored battle bus to be configured and spawned.
-`vehicle_spawner_armored_battle_bus_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a dirtbike to be configured and spawned.
-`vehicle_spawner_dirtbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a Nitro Drifter sedan to be configured and spawned.
-`vehicle_spawner_nitro_drifter_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a sportbike to be configured and spawned.
-`vehicle_spawner_sportbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-* Specialized `vehicle_spawner_device` that allows a GetAway Car to be configured and spawned.
-`vehicle_spawner_getaway_device<public> := class<concrete><final>(vehicle_spawner_device):`
-
-
 
 ##  popup_dialog_device
 
@@ -5002,25 +4874,161 @@
 * `Target` is the character that was eliminated.
 `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->         # Enables this device. Characters will start to spawn.
->         Enable<public>():void = external {}
+* Enables this device. Characters will start to spawn.
+`Enable<public>():void = external {}`
 
->         # Disables this device. Characters will despawn if *Despawn AIs When Disabled* is set.
->         Disable<public>():void = external {}
+* Disables this device. Characters will despawn if *Despawn AIs When Disabled* is set.
+`Disable<public>():void = external {}`
 
->         # Resets the spawn count allowing spawning of a new batch of characters.
->         Reset<public>():void = external {}
+* Resets the spawn count allowing spawning of a new batch of characters.
+`Reset<public>():void = external {}
 
->         # Tries to spawn a character.
->         Spawn<public>():void = external {}
+* Tries to spawn a character.
+`Spawn<public>():void = external {}
 
->         # Despawns all characters. If set, `Instigator` will be considered as the eliminator of those characters.
->         DespawnAll<public>(Instigator:?agent):void = external {}
+* Despawns all characters. If set, `Instigator` will be considered as the eliminator of those characters.
+`DespawnAll<public>(Instigator:?agent):void = external {}`
 
-> using {/Fortnite.com/Teams}
-> using {/Fortnite.com/Characters}
-> # Module import path: /Fortnite.com/Vehicles
-> Vehicles<public> := module:
+
+# vehicles
+
+##  vehicle_spawner_device
+
+
+
+`using {/Fortnite.com/Vehicles}`
+
+`using {/Fortnite.com/Characters}`
+
+`using {/Fortnite.com/Teams}`
+
+`Vehicles<public> := module:`
+
+` vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device_base):`
+
+* Base class for various specialized vehicle spawners which allow specific vehicle types to be spawned and configured with specialized options.
+
+` vehicle_spawner_sports_car_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Whiplash sports car to be configured and spawned.
+
+* Signaled when an `agent` enters the vehicle.
+* Sends the `agent` that entered the vehicle.
+`AgentEntersVehicleEvent<public>:listenable(agent) = external {}`
+
+* Signaled when an `agent` exits the vehicle.
+* Sends the `agent` that exited the vehicle.
+`AgentExitsVehicleEvent<public>:listenable(agent) = external {}`
+
+* Signaled when a vehicle is spawned or respawned by this device.
+* Sends the fort_vehicle who was spawned.
+`SpawnedEvent<public>:listenable(fort_vehicle) = external {}`
+
+* Signaled when a vehicle is spawned or respawned by this device.
+* Deprecated, use SpawnedEvent instead.
+`VehicleSpawnedEvent<public>:listenable(tuple()) = external {}`
+
+* Signaled when a vehicle is destroyed.
+* Deprecated, use DestroyedEvent instead.
+`VehicleDestroyedEvent<public>:listenable(tuple()) = external {}`
+
+* Signaled when a vehicle is destroyed.
+`DestroyedEvent<public>:listenable(tuple()) = external {}`
+
+* Enables this device.
+`Enable<public>():void = external {}`
+
+* Disables this device.
+`Disable<public>():void = external {}`
+
+* Sets `agent` as the vehicle's driver.
+`AssignDriver<public>(Agent:agent):void = external {}`
+
+* Destroys the vehicle if it exists.
+`DestroyVehicle<public>():void = external {}`
+
+* Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns.
+`RespawnVehicle<public>():void = external {}`
+
+* Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
+`vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
+`vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
+`vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
+`vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
+`vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
+`vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
+`vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
+`vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
+`vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
+`vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+## vehicle_spawner_baller_device
+`vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Baller vehicle to be configured and spawned.
+     
+* Signaled when the vehicle runs out of energy.
+`OutOfEnergyEvent<public>:listenable(tuple()) = external {}`
+
+* Refills the vehicle's energy.
+`RefillEnergy<public>():void = external {}`
+
+* Specialized `vehicle_spawner_device` that allows an ATK (all terrain kart) to be configured and spawned.
+`vehicle_spawner_atk_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Spawns a lightweight vehicle made for defying gravity with its rocket boosting, jumping, and aerial maneuverability capabilities.
+`vehicle_spawner_octane_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a helicopter to be configured and spawned.
+`vehicle_spawner_helicopter_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows an anti-vehicle turret to be configured and spawned.
+`vehicle_spawner_heavy_turret_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a siege cannon to be configured and spawned.
+`vehicle_spawner_siege_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a UFO to be configured and spawned.
+`vehicle_spawner_ufo_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a tank to be configured and spawned.
+`vehicle_spawner_tank_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows an armored battle bus to be configured and spawned.
+`vehicle_spawner_armored_battle_bus_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a dirtbike to be configured and spawned.
+`vehicle_spawner_dirtbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a Nitro Drifter sedan to be configured and spawned.
+`vehicle_spawner_nitro_drifter_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a sportbike to be configured and spawned.
+`vehicle_spawner_sportbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+* Specialized `vehicle_spawner_device` that allows a GetAway Car to be configured and spawned.
+`vehicle_spawner_getaway_device<public> := class<concrete><final>(vehicle_spawner_device):`
+
+
+
 >     # Returns the `fort_vehicle` for `InCharacter`.
 >     # Fails if `InCharacter` is not associated with a `fort_vehicle`.
 >     (InCharacter:fort_character).GetVehicle<native><public>()<transacts><decides>:fort_vehicle
