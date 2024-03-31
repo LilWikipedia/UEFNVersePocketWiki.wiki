@@ -4986,7 +4986,7 @@
 * Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
 `vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-# cannon
+## cannon
 
 * Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
 `vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
@@ -5051,75 +5051,104 @@
 ## battle_bus
 
 * Specialized `vehicle_spawner_device` that allows an armored battle bus to be configured and spawned.
+
+
 `vehicle_spawner_armored_battle_bus_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 ## dirtbike
 
 * Specialized `vehicle_spawner_device` that allows a dirtbike to be configured and spawned.
+
+
 `vehicle_spawner_dirtbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 ## nitro_drifter
 
 * Specialized `vehicle_spawner_device` that allows a Nitro Drifter sedan to be configured and spawned.
+
+
 `vehicle_spawner_nitro_drifter_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 ## sportbike
 
 * Specialized `vehicle_spawner_device` that allows a sportbike to be configured and spawned.
+
+
 `vehicle_spawner_sportbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 ## GetAway_car
 
 * Specialized `vehicle_spawner_device` that allows a GetAway Car to be configured and spawned.
+
+
 `vehicle_spawner_getaway_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
 
 
 * Returns the `fort_vehicle` for `InCharacter`.
 * Fails if `InCharacter` is not associated with a `fort_vehicle`.
+
 `(InCharacter:fort_character).GetVehicle<native><public>()<transacts><decides>:fort_vehicle`
 
 * Main API implemented by Fortnite vehicles.
+
+
 `fort_vehicle<native><public> := interface<unique><epic_internal>(positional, healthful, damageable, game_action_causer):`
+
+## IsOnGround
 
 * Succeeds if this `fort_vehicle` is standing on ground.
 `IsOnGround<public>()<transacts><decides>:void`
 
+## IsInAir
+
 * Succeeds if this `fort_vehicle` is standing in air.
 `IsInAir<public>()<transacts><decides>:void`
 
->         # Succeeds if this `fort_vehicle` is standing in water.
->         IsInWater<public>()<transacts><decides>:void
+## IsInWater
 
->         # Returns an array with all the passengers of the vehicle.
->         GetPassengers<public>():[]fort_character
+* Succeeds if this `fort_vehicle` is standing in water.
+`IsInWater<public>()<transacts><decides>:void`
 
-> # Module import path: /Fortnite.com/Teams
-> Teams<public> := module:
->     # A generic set of team attitudes. Use this enum to model relationship behavior between your experience's agents/teams.
->     team_attitude<native><public> := enum:
->         # Agents/teams are friends. In Fortnite games two `agent`s on the same `team` are `friendly`.
->         Friendly
->         # Agents/teams are neutral. In Fortnite games items and AI not belonging to a `friendly` or `hostile` team are `neutral`.
->         Neutral
->         # Agents/teams are hostile. In fortnite games two `agent`s on opposing `team`s are `hostile`.
->         Hostile
+## GepPassengers
 
->     # Collection used to manage `team`s and `agent`s on those teams.
->     # Use `fort_playspace.GetTeamCollection()` to get the `team_collection` for the active experience.
->     fort_team_collection<native><public> := interface<epic_internal>:
->         # Returns an array of all the `team`s known to this `fort_team_collection`
->         GetTeams<public>()<transacts>:[]team
+* Returns an array with all the passengers of the vehicle.
+`GetPassengers<public>():[]fort_character`
 
->         # Adds `InAgent` to `InTeam`.
->         # Fails if `InTeam` is not part of the `fort_team_collection`.
->         AddToTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void
 
->         # Succeeds if `InAgent` is on `InTeam`.
->         # Fails if:
->         #  * `InAgent` is not on `InTeam`.
->         #  * `InTeam` is not part of the `fort_team_collection`.
->         IsOnTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void
+# Teams
+
+* Module import path: /Fortnite.com/Teams
+
+`Teams<public> := module:`
+
+* A generic set of team attitudes. Use this enum to model relationship behavior between your experience's agents/teams.
+
+`team_attitude<native><public> := enum:`
+       
+* Agents/teams are friends. In Fortnite games two `agent`s on the same `team` are `friendly`.
+
+* Use `fort_playspace.GetTeamCollection()` to get the `team_collection` for the active experience.
+
+
+`fort_team_collection<native><public> := interface<epic_internal>:`
+
+* Collection used to manage `team`s and `agent`s on those teams.
+
+* Returns an array of all the `team`s known to this `fort_team_collection`
+`GetTeams<public>()<transacts>:[]team`
+
+* Adds `InAgent` to `InTeam`.
+* Fails if `InTeam` is not part of the `fort_team_collection`.
+
+`AddToTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void`
+
+* Succeeds if `InAgent` is on `InTeam`.
+* Fails if:
+* `InAgent` is not on `InTeam`.
+* `InTeam` is not part of the `fort_team_collection`.
+
+`IsOnTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void`
 
 >         # Returns an array of all `agent`s on `InTeam`.
 >         # Fails if `InTeam` is not part of the `fort_team_collection`.
