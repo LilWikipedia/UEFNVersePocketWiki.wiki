@@ -4472,297 +4472,325 @@
 * Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns.
 `RespawnVehicle<public>():void = external {}`
 
-     # Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
-     vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a taxi to be configured and spawned.
+`vehicle_spawner_taxi_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
-     vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a surfboard to be configured and spawned.
+`vehicle_spawner_surfboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
-     vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a shopping cart to be configured and spawned.
+`vehicle_spawner_shopping_cart_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
-     vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a Quadcrasher to be configured and spawned.
+`vehicle_spawner_quadcrasher_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
-     vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a Prevalent sedan to be configured and spawned.
+`vehicle_spawner_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
-     vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a Mudflap semi truck to be configured and spawned.
+`vehicle_spawner_big_rig_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
-     vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a Driftboard to be configured and spawned.
+`vehicle_spawner_driftboard_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
-     vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a cannon to be configured and spawned.
+`vehicle_spawner_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
-     vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a boat to be configured and spawned.
+`vehicle_spawner_boat_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
-     # Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
-     vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows a Stormwing biplane to be configured and spawned.
+`vehicle_spawner_biplane_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->     # Specialized `vehicle_spawner_device` that allows a pickup truck to be configured and spawned.
->     vehicle_spawner_pickup_truck_device<public> := class<concrete><final>(vehicle_spawner_device):
+## vehicle_spawner_baller_device
+`vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->     # Specialized `vehicle_spawner_device` that allows a Baller vehicle to be configured and spawned.
->     vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_device):
->         # Signaled when the vehicle runs out of energy.
->         OutOfEnergyEvent<public>:listenable(tuple()) = external {}
+* Specialized `vehicle_spawner_device` that allows a Baller vehicle to be configured and spawned.
+     
+* Signaled when the vehicle runs out of energy.
+`OutOfEnergyEvent<public>:listenable(tuple()) = external {}`
 
->         # Refills the vehicle's energy.
->         RefillEnergy<public>():void = external {}
+* Refills the vehicle's energy.
+`RefillEnergy<public>():void = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows an ATK (all terrain kart) to be configured and spawned.
->     vehicle_spawner_atk_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Specialized `vehicle_spawner_device` that allows an ATK (all terrain kart) to be configured and spawned.
+`vehicle_spawner_atk_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->     # Used to create HUD text boxes that give players information, and allows responses to be customized to player choices.
->     popup_dialog_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when *Button <Index>* on this device is pushed by an `agent`.
->         # Sends the `agent` that pushed the button.
->         # Sends the `int` index of the button that was clicked.
->         RespondingButtonEvent<public>:listenable(tuple(agent, int)) = external {}
+* Spawns a lightweight vehicle made for defying gravity with its rocket boosting, jumping, and aerial maneuverability capabilities.
+`vehicle_spawner_octane_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Signaled when this device is shown to an `agent`.
->         # Sends the `agent` looking at the popup.
->         ShownEvent<public>:listenable(agent) = external {}
+* Specialized `vehicle_spawner_device` that allows a helicopter to be configured and spawned.
+`vehicle_spawner_helicopter_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Signaled when this device is dismissed by an `agent`.
->         # Sends the `agent` who dismissed the popup.
->         DismissedEvent<public>:listenable(agent) = external {}
+* Specialized `vehicle_spawner_device` that allows an anti-vehicle turret to be configured and spawned.
+`vehicle_spawner_heavy_turret_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Signaled when this device times out while an `agent` is looking at it.
->         # Sends the `agent` who was looking at the popup.
->         TimeOutEvent<public>:listenable(agent) = external {}
+* Specialized `vehicle_spawner_device` that allows a siege cannon to be configured and spawned.
+`vehicle_spawner_siege_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Enables this device.
->         Enable<public>():void = external {}
+* Specialized `vehicle_spawner_device` that allows a UFO to be configured and spawned.
+`vehicle_spawner_ufo_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Disables this device.
->         Disable<public>():void = external {}
+* Specialized `vehicle_spawner_device` that allows a tank to be configured and spawned.
+`vehicle_spawner_tank_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Shows the popup to `Agent`.
->         Show<public>(Agent:agent):void = external {}
+* Specialized `vehicle_spawner_device` that allows an armored battle bus to be configured and spawned.
+`vehicle_spawner_armored_battle_bus_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Shows the popup to all `agent`s in the experience.
->         Show<public>():void = external {}
+* Specialized `vehicle_spawner_device` that allows a dirtbike to be configured and spawned.
+`vehicle_spawner_dirtbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Hides the popup from `Agent`.
->         Hide<public>(Agent:agent):void = external {}
+* Specialized `vehicle_spawner_device` that allows a Nitro Drifter sedan to be configured and spawned.
+`vehicle_spawner_nitro_drifter_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Hides the popup from all `agent`s in the experience.
->         Hide<public>():void = external {}
+* Specialized `vehicle_spawner_device` that allows a sportbike to be configured and spawned.
+`vehicle_spawner_sportbike_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Sets the number of buttons this popup has.
->         # Button Count is not updated on active Popups.
->         SetButtonCount<public>(Count:int):void = external {}
+* Specialized `vehicle_spawner_device` that allows a GetAway Car to be configured and spawned.
+`vehicle_spawner_getaway_device<public> := class<concrete><final>(vehicle_spawner_device):`
 
->         # Returns the *Button Text* for this popup at a specified index.
->         GetButtonText<public>(Index:int)<transacts>:string = external {}
 
->         # Sets the *Button Text* for a button at a specific index on this popup.
->         #  * `Text` should be no more than `24` characters.
->         #  * If `Text` is empty the button will show *OK* instead.
->         #  * Button 1 uses `Index` 0.
->         SetButtonText<public>(Text:message, Index:int):void = external {}
 
->         # Sets the *Description* text for this popup. `Text` should be no more than `350` characters.
->         SetDescriptionText<public>(Text:message):void = external {}
+##  popup_dialog_device
 
->         # Returns the *Description* text for this popup.
->         GetDescriptionText<public>()<transacts>:string = external {}
+`popup_dialog_device<public> := class<concrete><final>(creative_device_base):`
 
->         # Sets the *Title* text for this popup. `Text` should be no more than `32` characters.
->         SetTitleText<public>(Text:message):void = external {}
 
->         # Returns the *Title* text for this popup.
->         GetTitleText<public>()<transacts>:string = external {}
+* Used to create HUD text boxes that give players information, and allows responses to be customized to player choices.
 
->     # Physics tree that can be chopped down, and damage players, vehicles, creatures, and structures.
->     physics_tree_device<public> := class<concrete><final>(physics_object_base_device):
->         # Signaled when a tree is spawned.
->         TreeSpawnedEvent<public>:listenable(tuple()) = external {}
+* Signaled when *Button <Index>* on this device is pushed by an `agent`.
+* Sends the `agent` that pushed the button.
+* Sends the `int` index of the button that was clicked.
+`RespondingButtonEvent<public>:listenable(tuple(agent, int)) = external {}`
 
->         # Signaled when the log created by a tree is destroyed.
->         LogDestroyedEvent<public>:listenable(tuple()) = external {}
-
->         # Signaled when the stump created by a tree is destroyed.
->         StumpDestroyedEvent<public>:listenable(tuple()) = external {}
+* Signaled when this device is shown to an `agent`.
+* Sends the `agent` looking at the popup.
+`ShownEvent<public>:listenable(agent) = external {}`
 
->         # Signaled when a tree has taken enough damage to be knocked down.
->         TreeKnockedDownEvent<public>:listenable(tuple()) = external {}
+* Signaled when this device is dismissed by an `agent`.
+* Sends the `agent` who dismissed the popup.
+`DismissedEvent<public>:listenable(agent) = external {}`
 
->         # Releases the log from the tree, if there is one.
->         ReleaseLog<public>():void = external {}
+* Signaled when this device times out while an `agent` is looking at it.
+* Sends the `agent` who was looking at the popup.
+`TimeOutEvent<public>:listenable(agent) = external {}`
 
->         # Destroys the current log.
->         DestroyLog<public>():void = external {}
+* Enables this device.
+`Enable<public>():void = external {}`
 
->         # Destroys the current stump.
->         DestroyStump<public>():void = external {}
+* Disables this device.
+`Disable<public>():void = external {}`
 
->     # Base class for various physics-based gameplay elements (e.g. boulders/trees).
->     physics_object_base_device<public> := class<abstract><epic_internal>(prop_spawner_base_device):
+* Shows the popup to `Agent`.
+`Show<public>(Agent:agent):void = external {}`
 
->     # Physics boulder that can be dislodged and damage `agent`s, vehicles, creatures, and structures.
->     physics_boulder_device<public> := class<concrete><final>(physics_object_base_device):
->         # Signaled when the balanced boulder is spawned on the base.
->         BalancedBoulderSpawnedEvent<public>:listenable(tuple()) = external {}
+* Shows the popup to all `agent`s in the experience.
+`Show<public>():void = external {}`
 
->         # Signaled when the balanced boulder is destroyed.
->         BalancedBoulderDestroyedEvent<public>:listenable(tuple()) = external {}
+* Hides the popup from `Agent`.
+`Hide<public>(Agent:agent):void = external {}`
 
->         # Signaled when the base of the boulder is destroyed.
->         BaseDestroyedEvent<public>:listenable(tuple()) = external {}
+* Hides the popup from all `agent`s in the experience.
+`Hide<public>():void = external {}`
 
->         # Signaled when the rolling boulder is destroyed.
->         RollingBoulderDestroyedEvent<public>:listenable(tuple()) = external {}
+* Sets the number of buttons this popup has.
+* Button Count is not updated on active Popups.
+`SetButtonCount<public>(Count:int):void = external {}`
 
->         # Destroys the boulder's base.
->         DestroyBase<public>():void = external {}
+* Returns the *Button Text* for this popup at a specified index.
+`GetButtonText<public>(Index:int)<transacts>:string = external {}`
 
->         # Releases the boulder sitting on the base, if there is one.
->         ReleaseRollingBoulder<public>():void = external {}
+* Sets the *Button Text* for a button at a specific index on this popup.
+* `Text` should be no more than `24` characters.
+* If `Text` is empty the button will show *OK* instead.
+* Button 1 uses `Index` 0.
+`SetButtonText<public>(Text:message, Index:int):void = external {}`
 
->         # Destroys the current rolling boulder.
->         DestroyRollingBoulder<public>():void = external {}
+* Sets the *Description* text for this popup. `Text` should be no more than `350` characters.
+`SetDescriptionText<public>(Text:message):void = external {}`
 
->     # Used to regenerate an `agent`'s health and/or shields.
->     health_powerup_device<public> := class<concrete><final>(powerup_device):
->         # Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device.
->         # Will not apply to any currently applied effects.
->         # For the Health Powerup, this is the amount of health or shield that the powerup will add or remove,
->         SetMagnitude<public>(Magnitude:float):void = external {}
+* Returns the *Description* text for this popup.
+`GetDescriptionText<public>()<transacts>:string = external {}`
 
->         # Returns the current *Magnitude* for the powerup.
->         # For the Health Powerup, this is the amount of health or shield that the powerup will add or remove,
->         GetMagnitude<public>()<transacts>:float = external {}
+* Sets the *Title* text for this popup. `Text` should be no more than `32` characters.
+`SetTitleText<public>(Text:message):void = external {}`
 
->     # Used to spawn guards that can patrol and attack other `agent`s.
->     guard_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when a guard is spawned.
->         # Sends the `agent` guard who was spawned.
->         SpawnedEvent<public>:listenable(agent) = external {}
+* Returns the *Title* text for this popup.
+`GetTitleText<public>()<transacts>:string = external {}`
 
->         # Signaled when a guard has identified an opponent.
->         # `Source` is the guard who is aware.
->         # `Target` is the agent who alerted the guard.
->         AlertedEvent<public>:listenable(device_ai_interaction_result) = external {}
+## physics_tree_device
 
->         # Signaled when a guard has lost track of a target.
->         # `Source` is the guard that lost track of a target.
->         # `Target` is the `agent` no longer targeted by the guard.
->         TargetLostEvent<public>:listenable(device_ai_interaction_result) = external {}
+`physics_tree_device<public> := class<concrete><final>(physics_object_base_device):`
 
->         # Signaled when a guard becomes suspicious.
->         # Sends the `agent` guard who is suspicious.
->         SuspiciousEvent<public>:listenable(agent) = external {}
+* Physics tree that can be chopped down, and damage players, vehicles, creatures, and structures.
 
->         # Signaled when a guard becomes unaware.
->         # Sends the `agent` guard who is unaware.
->         UnawareEvent<public>:listenable(agent) = external {}
+* Signaled when a tree is spawned.
+`TreeSpawnedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when guard is damaged.
->         # `Source` is the `agent` that damaged the guard. If the guard was damaged by a non-agent then `false` is returned.
->         # `Target` is the guard that was damaged.
->         DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Signaled when the log created by a tree is destroyed.
+`LogDestroyedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when a guard is eliminated.
->         # `Source` is the `agent` that eliminated the guard. If the guard was eliminated by a non-agent then `Source` is 'false'.
->         # `Target` is the guard that was eliminated.
->         EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Signaled when the stump created by a tree is destroyed.
+`StumpDestroyedEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when a guard eliminates an agent.
->         # `Source` is the guard that eliminated the agent.
->         # `Target` is the agent that was eliminated.
->         EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Signaled when a tree has taken enough damage to be knocked down.
+`TreeKnockedDownEvent<public>:listenable(tuple()) = external {}`
 
->         # Signaled when a guard is hired by a player.
->         # `Source` is the `agent` who hired the guard.
->         # `Target` is the guard that was hired.
->         HiredEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Releases the log from the tree, if there is one.
+`ReleaseLog<public>():void = external {}`
 
->         # Signaled when a guard is dismissed by a player.
->         # `Source` is the `agent` who dismissed the guard.
->         # `Target` is the guard that was dismissed.
->         DismissedEvent<public>:listenable(device_ai_interaction_result) = external {}
+* Destroys the current log.
+`DestroyLog<public>():void = external {}`
 
->         # Enables this device. Guards will start to spawn.
->         Enable<public>():void = external {}
+* Destroys the current stump.
+`DestroyStump<public>():void = external {}`
 
->         # Disables this device. Guards will despawn if *Despawn Guards When Disabled* is set.
->         Disable<public>():void = external {}
+## physics_object_base_device
 
->         # Resets the spawn count allowing spawning of a new batch of guards.
->         Reset<public>():void = external {}
+`physics_object_base_device<public> := class<abstract><epic_internal>(prop_spawner_base_device):`
 
->         # Tries to spawn a guard.
->         Spawn<public>():void = external {}
+* Base class for various physics-based gameplay elements (e.g. boulders/trees).
 
->         # Tries to spawn a guard. If *Auto Hire When Spawned* is set to *Triggering Player* the guard will be hired by `Instigator`.
->         Spawn<public>(Instigator:agent):void = external {}
 
->         # Despawns guards.
->         Despawn<public>():void = external {}
+## physics_boulder_device
 
->         # Despawns guards. `Instigator` will be considered as the eliminator of those guards.
->         Despawn<public>(Instigator:agent):void = external {}
+`physics_boulder_device<public> := class<concrete><final>(physics_object_base_device):`
 
->         # Hires guards to `Instigator`'s team.
->         Hire<public>(Instigator:agent):void = external {}
+* Physics boulder that can be dislodged and damage `agent`s, vehicles, creatures, and structures.
+    
+* Signaled when the balanced boulder is spawned on the base.
+`BalancedBoulderSpawnedEvent<public>:listenable(tuple()) = external {}`
 
->         # Dismisses all hired guards.
->         DismissAllHiredGuards<public>():void = external {}
+* Signaled when the balanced boulder is destroyed.
+`BalancedBoulderDestroyedEvent<public>:listenable(tuple()) = external {}`
 
->         # Dismisses all hired guards that were recruited by `Instigator`.
->         DismissAgentHiredGuards<public>(Instigator:agent):void = external {}
+* Signaled when the base of the boulder is destroyed.
+`BaseDestroyedEvent<public>:listenable(tuple()) = external {}`
 
->         # Forces guards to attack `Target`, bypassing perception checks.
->         # 'ForgetTime' ranges from 0.0 to 600.0 (in seconds, default is 600.0), it is the time after which the target will be ignored if not found.
->         # 'ForgetDistance' ranges from 0.0 to 100000.0 (in centimeters, default is 100000.0), it is the distance at which the target will be ignored if not found.
->         ForceAttackTarget<public>(Target:agent, ?ForgetTime:float = external {}, ?ForgetDistance:float = external {}):void = external {}
+* Signaled when the rolling boulder is destroyed.
+`RollingBoulderDestroyedEvent<public>:listenable(tuple()) = external {}`
 
->         # Allows guards to be hired.
->         SetGuardsHireable<public>():void = external {}
+* Destroys the boulder's base.
+`DestroyBase<public>():void = external {}`
 
->         # Prevents guards from being hired.
->         SetGuardsNotHireable<public>():void = external {}
+* Releases the boulder sitting on the base, if there is one.
+`ReleaseRollingBoulder<public>():void = external {}`
 
->         # Returns the spawn limit of the device.
->         GetSpawnLimit<public>()<transacts>:int = external {}
+* Destroys the current rolling boulder.
+`DestroyRollingBoulder<public>():void = external {}`
 
->     # Spawns a lightweight vehicle made for defying gravity with its rocket boosting, jumping, and aerial maneuverability capabilities.
->     vehicle_spawner_octane_device<public> := class<concrete><final>(vehicle_spawner_device):
+## health_powerup_device
 
->     # Specialized `vehicle_spawner_device` that allows a helicopter to be configured and spawned.
->     vehicle_spawner_helicopter_device<public> := class<concrete><final>(vehicle_spawner_device):
+`health_powerup_device<public> := class<concrete><final>(powerup_device):`
 
->     # Specialized `vehicle_spawner_device` that allows an anti-vehicle turret to be configured and spawned.
->     vehicle_spawner_heavy_turret_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Used to regenerate an `agent`'s health and/or shields.
 
->     # Specialized `vehicle_spawner_device` that allows a siege cannon to be configured and spawned.
->     vehicle_spawner_siege_cannon_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device.
+* Will not apply to any currently applied effects.
+* For the Health Powerup, this is the amount of health or shield that the powerup will add or remove,
+`SetMagnitude<public>(Magnitude:float):void = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a UFO to be configured and spawned.
->     vehicle_spawner_ufo_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Returns the current *Magnitude* for the powerup.
+* For the Health Powerup, this is the amount of health or shield that the powerup will add or remove,
+`GetMagnitude<public>()<transacts>:float = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a tank to be configured and spawned.
->     vehicle_spawner_tank_device<public> := class<concrete><final>(vehicle_spawner_device):
+## guard_spawner_device
 
->     # Specialized `vehicle_spawner_device` that allows an armored battle bus to be configured and spawned.
->     vehicle_spawner_armored_battle_bus_device<public> := class<concrete><final>(vehicle_spawner_device):
+`guard_spawner_device<public> := class<concrete><final>(creative_device_base):`
 
->     # Specialized `vehicle_spawner_device` that allows a dirtbike to be configured and spawned.
->     vehicle_spawner_dirtbike_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Used to spawn guards that can patrol and attack other `agent`s.
+    
+* Signaled when a guard is spawned.
+* Sends the `agent` guard who was spawned.
+`SpawnedEvent<public>:listenable(agent) = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a Nitro Drifter sedan to be configured and spawned.
->     vehicle_spawner_nitro_drifter_sedan_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Signaled when a guard has identified an opponent.
+* `Source` is the guard who is aware.
+* `Target` is the agent who alerted the guard.
+`AlertedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a sportbike to be configured and spawned.
->     vehicle_spawner_sportbike_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Signaled when a guard has lost track of a target.
+* `Source` is the guard that lost track of a target.
+* `Target` is the `agent` no longer targeted by the guard.
+`TargetLostEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
->     # Specialized `vehicle_spawner_device` that allows a GetAway Car to be configured and spawned.
->     vehicle_spawner_getaway_device<public> := class<concrete><final>(vehicle_spawner_device):
+* Signaled when a guard becomes suspicious.
+* Sends the `agent` guard who is suspicious.
+`SuspiciousEvent<public>:listenable(agent) = external {}`
+
+* Signaled when a guard becomes unaware.
+* Sends the `agent` guard who is unaware.
+`UnawareEvent<public>:listenable(agent) = external {}`
+
+* Signaled when guard is damaged.
+* `Source` is the `agent` that damaged the guard. If the guard was damaged by a non-agent then `false` is returned.
+* `Target` is the guard that was damaged.
+`DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}`
+
+* Signaled when a guard is eliminated.
+* `Source` is the `agent` that eliminated the guard. If the guard was eliminated by a non-agent then `Source` is 'false'.
+* `Target` is the guard that was eliminated.
+`EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}`
+
+* Signaled when a guard eliminates an agent.
+* `Source` is the guard that eliminated the agent.
+* `Target` is the agent that was eliminated.
+`EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}`
+
+* Signaled when a guard is hired by a player.
+* `Source` is the `agent` who hired the guard.
+* `Target` is the guard that was hired.
+`HiredEvent<public>:listenable(device_ai_interaction_result) = external {}`
+
+* Signaled when a guard is dismissed by a player.
+* `Source` is the `agent` who dismissed the guard.
+* `Target` is the guard that was dismissed.
+`DismissedEvent<public>:listenable(device_ai_interaction_result) = external {}`
+
+* Enables this device. Guards will start to spawn.
+`Enable<public>():void = external {}`
+
+* Disables this device. Guards will despawn if *Despawn Guards When Disabled* is set.
+`Disable<public>():void = external {}`
+
+* Resets the spawn count allowing spawning of a new batch of guards.
+`Reset<public>():void = external {}`
+
+* Tries to spawn a guard.
+`Spawn<public>():void = external {}`
+
+* Tries to spawn a guard. If *Auto Hire When Spawned* is set to *Triggering Player* the guard will be hired by `Instigator`.
+`Spawn<public>(Instigator:agent):void = external {}`
+
+* Despawns guards.
+`Despawn<public>():void = external {}`
+
+* Despawns guards. `Instigator` will be considered as the eliminator of those guards.
+`Despawn<public>(Instigator:agent):void = external {}`
+
+* Hires guards to `Instigator`'s team.
+`Hire<public>(Instigator:agent):void = external {}`
+
+* Dismisses all hired guards.
+`DismissAllHiredGuards<public>():void = external {}`
+
+* Dismisses all hired guards that were recruited by `Instigator`.
+`DismissAgentHiredGuards<public>(Instigator:agent):void = external {}`
+
+* Forces guards to attack `Target`, bypassing perception checks.
+* 'ForgetTime' ranges from 0.0 to 600.0 (in seconds, default is 600.0), it is the time after which the target will be ignored if not found.
+* 'ForgetDistance' ranges from 0.0 to 100000.0 (in centimeters, default is 100000.0), it is the distance at which the target will be ignored if not found.
+`ForceAttackTarget<public>(Target:agent, ?ForgetTime:float = external {}, ?ForgetDistance:float = external {}):void = external {}`
+
+* Allows guards to be hired.
+`SetGuardsHireable<public>():void = external {}`
+
+* Prevents guards from being hired.
+`SetGuardsNotHireable<public>():void = external {}`
+
+* Returns the spawn limit of the device.
+`GetSpawnLimit<public>()<transacts>:int = external {}`
+
 
 >     # Used to create plants with explosive pods that players can detonate and launch.
 >     wilds_plant_device<public> := class<concrete><final>(creative_device_base):
