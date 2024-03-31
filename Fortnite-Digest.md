@@ -4987,16 +4987,20 @@
 * Returns the spawn limit of the device.
 `GetSpawnLimit<public>()<transacts>:int = external {}`
 
->     # Used to spawn NPCs made with Character Definition asset.
->     npc_spawner_device<public> := class<concrete><final>(creative_device_base):
->         # Signaled when a character is spawned.
->         # Sends the `agent` character who was spawned.
->         SpawnedEvent<public>:listenable(agent) = external {}
+## npc_spawner_device
 
->         # Signaled when a character is eliminated.
->         # `Source` is the `agent` that eliminated the character. If the character was eliminated by a non-agent then `Source` is 'false'.
->         # `Target` is the character that was eliminated.
->         EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}
+`npc_spawner_device<public> := class<concrete><final>(creative_device_base):`
+
+* Used to spawn NPCs made with Character Definition asset.
+    
+* Signaled when a character is spawned.
+* Sends the `agent` character who was spawned.
+`SpawnedEvent<public>:listenable(agent) = external {}`
+
+* Signaled when a character is eliminated.
+* `Source` is the `agent` that eliminated the character. If the character was eliminated by a non-agent then `Source` is 'false'.
+* `Target` is the character that was eliminated.
+`EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}`
 
 >         # Enables this device. Characters will start to spawn.
 >         Enable<public>():void = external {}
