@@ -5130,18 +5130,25 @@
 
 * Use `fort_playspace.GetTeamCollection()` to get the `team_collection` for the active experience.
 
+## fort_team_collection
 
 `fort_team_collection<native><public> := interface<epic_internal>:`
 
 * Collection used to manage `team`s and `agent`s on those teams.
 
+## GetTeams
+
 * Returns an array of all the `team`s known to this `fort_team_collection`
 `GetTeams<public>()<transacts>:[]team`
+
+## AddToTeam
 
 * Adds `InAgent` to `InTeam`.
 * Fails if `InTeam` is not part of the `fort_team_collection`.
 
 `AddToTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void`
+
+## IsOnTeam
 
 * Succeeds if `InAgent` is on `InTeam`.
 * Fails if:
@@ -5150,15 +5157,21 @@
 
 `IsOnTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void`
 
+## GetAgents
+
 * Returns an array of all `agent`s on `InTeam`.
 * Fails if `InTeam` is not part of the `fort_team_collection`.
 
 `GetAgents<public>(InTeam:team)<transacts><decides>:[]agent`
 
+## GetTeam
+
 * Get the `team` that `InAgent` is on.
 * Fails if `InAgent` is not on a team in this `fort_team_collection`.
 
 `GetTeam<public>(InAgent:agent)<transacts><decides>:team`
+
+## GetTeamAttitude
 
 * Returns the `team_attitude` between `Team1` and `Team2`.
 * Fails if:
@@ -5189,18 +5202,26 @@
 
 `fort_playspace<native><public> := interface<epic_internal>:`
 
+## GetPlayers
 
 * Get an `[]player`s in the current `fort_playspace`.
 
 `GetPlayers<public>()<transacts>:[]player`
 
+## GetTeamCollection
+
 * Get the `fort_team_collection` for the current `fort_playspace`.
 
+
 `GetTeamCollection<public>()<transacts>:fort_team_collection`
+
+## PlayerAddedEvent
 
 * Signaled when a `player` joins the `fort_playspace`. Returns a subscribable with a payload of the`fort_character` that entered the `fort_playspace`.
 
 `PlayerAddedEvent<public>():listenable(player)`
+
+## PlayerRemovedEvent
 
 * Signaled when a `player` leaves the `fort_playspace`. Returns a subscribable with a payload of the`fort_character` that left the `fort_playspace`.
 
@@ -5212,35 +5233,50 @@
 
 `Game<public> := module:`
 
+## elimination_result
 
 * Result data for `fort_character` elimination events.
 
 `elimination_result<native><public> := struct<epic_internal>:`
 
+## EliminatedCharacter
+
 * The `fort_character` eliminated from the match by `EliminatingCharacter`.
 
 `EliminatedCharacter<native><public>:fort_character`
 
-*`fort_character` that eliminated `EliminatedCharacter` from the match. `EliminatingCharacter` will be false when `EliminatedCharacter` was eliminated through non-character actions, such as environmental damage.
+## EliminatingCharacter
+
+
+* `fort_character` that eliminated `EliminatedCharacter` from the match. `EliminatingCharacter` will be false when `EliminatedCharacter` was eliminated through non-character actions, such as environmental damage.
 
 `EliminatingCharacter<native><public>:?fort_character`
 
+## positional
 
 * Implemented by objects to allow reading position information.
 
 `positional<native><public> := interface<epic_internal>:`
 
+## GetTransform
+
 * Returns the transform of the object.
 
 `GetTransform<public>()<transacts>:transform`
+
+## healthful
 
 * Implemented by Fortnite objects that have health state and can be eliminated.
 
 `healthful<native><public> := interface<epic_internal>:`
 
+## GetHealth
+
 * Returns the health state of the object. This value will between 0.0 and `GetMaxHealth`
 
 `GetHealth<public>()<transacts>:float`
+
+## SetHealth
 
 * Sets the health state of the object to `Health`.
 * Health state will be clamped between 1.0 and `GetMaxHealth`.
@@ -5258,18 +5294,28 @@
 
 * Implemented by Fortnite objects that have shields. A shield is a method of protection that can take incoming damage while leaving the health state unchanged.
 
+## shieldable
+
 `shieldable<native><public> := interface<epic_internal>:`
+
+## GetShield
 
 * Returns the shield state of the object. This value will between 0.0 and `MaxShield`
 `GetShield<public>()<transacts>:float`
+
+## SetShield
 
 * Sets the shield state of the object.
 * Shield state will be clamped between 0.0 and `MaxShield`.
 `SetShield<public>(Shield:float)<transacts>:void`
 
+## GetMaxShield
+
 * Returns the maximum shield state of the object. This value will be between 0.0 and Inf.
 
 `GetMaxShield<public>()<transacts>:float`
+
+## SetMaxShield
 
 * Sets the maximum shield state of the object.
 * MaxShield will be clamped between 0.0 and Inf.
@@ -5277,13 +5323,19 @@
 
 `SetMaxShield<public>(MaxShield:float)<transacts>:void`
 
+## DamagedShieldEvent
+
 * Signaled when the shield is damaged.
 
 `DamagedShieldEvent<public>():listenable(damage_result)`
 
+## HealedShieldEvent
+
 * Signaled when the shield is healed.
 
 `HealedShieldEvent<public>():listenable(healing_result)`
+
+## damageable
 
 * Implemented by Fortnite objects that can be damaged.
 
@@ -5296,6 +5348,8 @@
 * Damage the `damageable` object by `Args.Amount`. Setting `Amount` to less than 0 will cause no damage.
 
 `Damage<public>(Args:damage_args):void`
+
+## DamagedEvent
 
 * Signaled when damage is applied to the `damageable` object.
 
@@ -5317,6 +5371,8 @@
 * Signaled when healing is applied to the `healable` object.
 
 `HealedEvent<public>():listenable(healing_result)`
+
+## damage_args
 
 * Parameters for common damage functions on Fortnite objects.
 
@@ -5406,129 +5462,205 @@
 
 `game_action_causer<native><public> := interface:`
 
-> # Module import path: /Fortnite.com/FortPlayerUtilities
-> FortPlayerUtilities<public> := module:
->     # Sends `InPlayer` back to the main game lobby.
->     (InPlayer:player).SendToLobby<native><public>()<transacts>:void
+# FortPlayerUtilities
 
->     # Succeeds if `InPlayer` is spectating the experience. Fails otherwise.
->     (InPlayer:player).IsSpectator<native><public>()<transacts><decides>:void
+`FortPlayerUtilities<public> := module:`
 
->     # Returns an `[]player`s currently spectating `InPlayer`.
->     (InPlayer:player).GetPlayersSpectating<native><public>()<transacts>:[]player
+* Module import path: /Fortnite.com/FortPlayerUtilities
 
->     # Respawns the character for `InAgent` at the provided `RespawnPosition` and applies the yaw of `RespawnRotation`.
->     (InAgent:agent).Respawn<native><public>(RespawnPosition:vector3, RespawnRotation:rotation)<transacts>:void
+* Sends `InPlayer` back to the main game lobby.
+`(InPlayer:player).SendToLobby<native><public>()<transacts>:void`
 
-> # Module import path: /Fortnite.com/Characters
-> Characters<public> := module:
->     # Main API implemented by Fortnite characters.
->     fort_character<native><public> := interface<unique><epic_internal>(positional, healable, healthful, damageable, shieldable, game_action_instigator, game_action_causer):
->         # Returns the agent associated with this `fort_character`. Use this when interacting with APIs that require an `agent` reference.
->         GetAgent<public>()<transacts><decides>:agent
+* Succeeds if `InPlayer` is spectating the experience. Fails otherwise.
+`(InPlayer:player).IsSpectator<native><public>()<transacts><decides>:void`
 
->         # Signaled when this `fort_character` is eliminated from the match.
->         EliminatedEvent<public>():listenable(elimination_result)
+* Returns an `[]player`s currently spectating `InPlayer`.
+`(InPlayer:player).GetPlayersSpectating<native><public>()<transacts>:[]player`
 
->         # Returns the rotation where this `fort_character` is looking or aiming at.
->         GetViewRotation<public>()<transacts>:rotation
+* Respawns the character for `InAgent` at the provided `RespawnPosition` and applies the yaw of `RespawnRotation`.
+`(InAgent:agent).Respawn<native><public>(RespawnPosition:vector3, RespawnRotation:rotation)<transacts>:void`
 
->         # Returns the location where this `fort_character` is looking or aiming from.
->         GetViewLocation<public>()<transacts>:vector3
+# Characters
 
->         # Signaled when this `fort_character` jumps. Returns a listenable with a payload of this `fort_character`.
->         JumpedEvent<public>():listenable(fort_character)
+`Characters<public> := module:`
 
->         # Signaled when this `fort_character` changes crouch state.
->         # Sends `tuple` payload:
->         #  - 0: the `fort_character` that changed crouch states.
->         #  - 1: `true` if the character is crouching. `false` if the character is not crouching.
->         CrouchedEvent<public>():listenable(tuple(fort_character, logic))
 
->         # Signaled when this `fort_character` changes sprint state.
->         # Sends `tuple` payload:
->         #  - 0: the `fort_character` that changed sprint state.
->         #  - 1: `true` if the character is sprinting. `false` if the character stopped sprinting.
->         SprintedEvent<public>():listenable(tuple(fort_character, logic))
 
->         # Succeeds if this `fort_character` is in the world and has not been eliminated. Most fort_character actions will silently fail if this fails. Please test IsActive if you want to handle these failure cases rather than allow them to silently fail.
->         IsActive<public>()<transacts><decides>:void
+* Module import path: /Fortnite.com/Characters
 
->         # Succeeds if this `fort_character` is in the 'Down But Not Out' state. In this state the character is down but can still be revived by teammates for a period of time.
->         IsDownButNotOut<public>()<transacts><decides>:void
+* Main API implemented by Fortnite characters.
 
->         # Succeeds if this `fort_character` is crouching.
->         IsCrouching<public>()<transacts><decides>:void
+`fort_character<native><public> := interface<unique><epic_internal>(positional, healable, healthful, damageable, shieldable, game_action_instigator, game_action_causer):`
 
->         # Succeeds if this `fort_character` is standing on the ground.
->         IsOnGround<public>()<transacts><decides>:void
+## GetAgent
 
->         # Succeeds if this `fort_character` is standing in the air.
->         IsInAir<public>()<transacts><decides>:void
+* Returns the agent associated with this `fort_character`. Use this when interacting with APIs that require an `agent` reference.
+`GetAgent<public>()<transacts><decides>:agent`
 
->         # Succeeds if this `fort_character` is inside water volume.
->         IsInWater<public>()<transacts><decides>:void
+## EliminatedEvent
 
->         # Succeeds if this `fort_character` is in falling locomotion state.
->         IsFalling<public>()<transacts><decides>:void
+*  Signaled when this `fort_character` is eliminated from the match.
+`EliminatedEvent<public>():listenable(elimination_result)`
 
->         # Succeeds if this `fort_character` is in gliding locomotion state.
->         IsGliding<public>()<transacts><decides>:void
+## GetViewRotation
 
->         # Succeeds if this `fort_character` is in flying locomotion state.
->         IsFlying<public>()<transacts><decides>:void
+* Returns the rotation where this `fort_character` is looking or aiming at.
+`GetViewRotation<public>()<transacts>:rotation`
 
->         # Puts this `fort_character` into stasis, preventing certain types of movement specified by `Args`.
->         PutInStasis<public>(Args:stasis_args)<transacts>:void
+## GetViewLocation
 
->         # Release this `fort_character` from stasis.
->         ReleaseFromStasis<public>()<transacts>:void
+* Returns the location where this `fort_character` is looking or aiming from.
+`GetViewLocation<public>()<transacts>:vector3`
 
->         # Sets this `fort_character` visibility to visible.
->         Show<public>():void
+## JumpedEvent
 
->         # Sets this `fort_character` visibility to invisible.
->         Hide<public>():void
+* Signaled when this `fort_character` jumps. Returns a listenable with a payload of this `fort_character`.
+`JumpedEvent<public>():listenable(fort_character)`
 
->         # Control if this `fort_character` can be damaged.
->         SetVulnerability<public>(Vulnerable:logic)<transacts>:void
+## CrouchedEvent
 
->         # Succeeds if this `fort_character` can be damaged. Fails if this `fort_character` cannot be damaged.
->         IsVulnerable<public>()<transacts><decides>:void
+* Signaled when this `fort_character` changes crouch state.
+* Sends `tuple` payload:
+*  - 0: the `fort_character` that changed crouch states.
+*  - 1: `true` if the character is crouching. `false` if the character is not crouching.
 
->         # Teleports this `fort_character` to the provided `Position` and applies the yaw of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
->         TeleportTo<public>(Position:vector3, Rotation:rotation)<transacts><decides>:void
+`CrouchedEvent<public>():listenable(tuple(fort_character, logic))`
 
->     # Returns the `fort_character` for `InAgent`. Fails if `InAgent` is not a `fort_character`.
->     (InAgent:agent).GetFortCharacter<native><public>()<transacts><decides>:fort_character
+## SprintedEvent
 
->     # Returns a `game_action_instigator` interface for `InAgent`.
->     (InAgent:agent).GetInstigator<native><public>()<transacts>:game_action_instigator
+* Signaled when this `fort_character` changes sprint state.
+* Sends `tuple` payload:
+* - 0: the `fort_character` that changed sprint state.
+* - 1: `true` if the character is sprinting. `false` if the character stopped sprinting.
+`<public>():listenable(tuple(fort_character, logic))`
 
->     # Returns the `agent` for `InInstigator`. Fails if `InInstigator` is not an `agent`.
->     (InInstigator:game_action_instigator).GetInstigatorAgent<native><public>()<transacts><decides>:agent
+## IsActive
 
->     # Parameters for `fort_character.PutInStasis` function.
->     stasis_args<native><public> := struct:
->         # Controls if `fort_character` can still turn while in stasis.
->         AllowTurning<native><public>:logic = external {}
+* Succeeds if this `fort_character` is in the world and has not been eliminated. Most fort_character actions will silently fail if this fails. Please test IsActive if you want to handle these failure cases rather than allow them to silently fail.
 
->         # Controls if `fort_character` can still fall while in stasis.
->         AllowFalling<native><public>:logic = external {}
+`IsActive<public>()<transacts><decides>:void`
 
->         # Controls if `fort_character` can still perform emotes while in stasis.
->         AllowEmotes<native><public>:logic = external {}
+## IsDBNO
 
-> # Module import path: /Fortnite.com/Building
-> Building<public> := module:
+* Succeeds if this `fort_character` is in the 'Down But Not Out' state. In this state the character is down but can still be revived by teammates for a period of time.
+`IsDownButNotOut<public>()<transacts><decides>:void`
 
-> # Module import path: /Fortnite.com/Assets
-> Assets<public> := module:
+## IsCrouching
 
-> # Module import path: /Fortnite.com/Animation
-> Animation<public> := module:
->     # Module import path: /Fortnite.com/Animation/PlayAnimation
->     PlayAnimation<public> := module:
+* Succeeds if this `fort_character` is crouching.
+`IsCrouching<public>()<transacts><decides>:void`
+
+## IsOnGround
+
+
+* Succeeds if this `fort_character` is standing on the ground.
+`IsOnGround<public>()<transacts><decides>:void`
+
+## IsInAir
+
+* Succeeds if this `fort_character` is standing in the air.
+`IsInAir<public>()<transacts><decides>:void`
+
+## IsInWater
+
+* Succeeds if this `fort_character` is inside water volume.
+`IsInWater<public>()<transacts><decides>:void`
+
+## IsFalling
+
+* Succeeds if this `fort_character` is in falling locomotion state.
+`IsFalling<public>()<transacts><decides>:void`
+
+## IsGliding
+
+* Succeeds if this `fort_character` is in gliding locomotion state.
+`IsGliding<public>()<transacts><decides>:void`
+
+## IsFlying
+
+* Succeeds if this `fort_character` is in flying locomotion state.
+`IsFlying<public>()<transacts><decides>:void`
+
+## Stasis
+
+* Parameters for `fort_character.PutInStasis` function:
+         
+         stasis_args<native><public> := struct:
+         # Controls if `fort_character` can still turn while in stasis.
+         AllowTurning<native><public>:logic = external {}
+
+         # Controls if `fort_character` can still fall while in stasis.
+         AllowFalling<native><public>:logic = external {}
+
+         # Controls if `fort_character` can still perform emotes while in stasis.
+         AllowEmotes<native><public>:logic = external {}
+
+
+* Puts this `fort_character` into stasis, preventing certain types of movement specified by `Args`.
+`PutInStasis<public>(Args:stasis_args)<transacts>:void`
+
+* Release this `fort_character` from stasis.
+`ReleaseFromStasis<public>()<transacts>:void`
+
+## Show
+
+* Sets this `fort_character` visibility to visible.
+`Show<public>():void`
+
+## Hide
+
+* Sets this `fort_character` visibility to invisible.
+`Hide<public>():void`
+
+## SetVulnerability
+
+* Control if this `fort_character` can be damaged.
+`SetVulnerability<public>(Vulnerable:logic)<transacts>:void`
+
+## IsVulnerable
+
+* Succeeds if this `fort_character` can be damaged. Fails if this `fort_character` cannot be damaged.
+`IsVulnerable<public>()<transacts><decides>:void`
+
+## TeleportTo
+
+* Teleports this `fort_character` to the provided `Position` and applies the yaw of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
+
+`TeleportTo<public>(Position:vector3, Rotation:rotation)<transacts><decides>:void`
+
+* Returns the `fort_character` for `InAgent`. Fails if `InAgent` is not a `fort_character`.
+`(InAgent:agent).GetFortCharacter<native><public>()<transacts><decides>:fort_character`
+
+* Returns a `game_action_instigator` interface for `InAgent`.
+`(InAgent:agent).GetInstigator<native><public>()<transacts>:game_action_instigator`
+
+* Returns the `agent` for `InInstigator`. Fails if `InInstigator` is not an `agent`.
+`(InInstigator:game_action_instigator).GetInstigatorAgent<native><public>()<transacts><decides>:agent`
+
+# Building
+
+* Module import path: /Fortnite.com/Building
+
+`Building<public> := module:`
+
+# Assets
+
+* Module import path: /Fortnite.com/Assets
+ 
+'Assets<public> := module:'
+
+
+# Animation
+
+* Module import path: /Fortnite.com/Animation
+* Module import path: /Fortnite.com/Animation/PlayAnimation
+
+`Animation<public> := module:`
+
+`PlayAnimation<public> := module:`
+
+
+
 >         # Result of a PlayAndAwait request.
 >         play_animation_result<native><public> := enum:
 >             # The animation completed successfully.
