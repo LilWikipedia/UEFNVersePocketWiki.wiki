@@ -86,7 +86,7 @@
     
 `team<native><public> := class<unique><epic_internal>:`
 
-# Module import path: /Verse.org/Assets
+* Module import path: /Verse.org/Assets
 Assets<public> := module:
 
 # array
@@ -165,108 +165,172 @@ Assets<public> := module:
     
 `(Input:[]t where t:subtype(comparable)).Find<public>(ElementToFind:t)<computes><decides>:int = external {}`
 
-    # Implemented by classes that allow users to cancel an operation. For example, calling
-    # `subscribable.Subscribe` with a callback returns a `cancelable` object. Calling `Cancel`
-    # on the return object unsubscribes the callback.
-    cancelable<native><public> := interface:
-        # Prevents any current or future work from completing.
-        Cancel<public>()<transacts>:void
+# cancelable
 
-    # Implemented by classes whose instances have limited lifetimes.
-    disposable<native><public> := interface:
-        # Cleans up this object.
-        Dispose<public>():void
+* Implemented by classes that allow users to cancel an operation. For example, calling `subscribable.Subscribe` with a callback returns a `cancelable` object. Calling `Cancel` on the return object unsubscribes the callback.
+    
 
-    # Halts the Verse runtime with error `Message`.
-    Err<native><public>(Message:[]char)<computes>:false
+`cancelable<native><public> := interface:`
 
-    # A *recurring*, successively signaled parametric `event` with a `payload` allowing a
-    # simple mechanism to coordinate between concurrent tasks:
-    #  * `Await` suspends tasks to wait on this `event`,
-    #  * another task `Signal`s this `event` and resumes the suspended tasks in FIFO order.
-    event<native><public>(t:type)<computes> := class(signalable(t), awaitable(t)):
-        # Suspends the current task until another task calls `Signal`.
-        # If called during another invocation of `Signal`, the the task will still suspend
-        # and resume during the next call to `Signal`.
-        Await<native><override>()<suspends>:t
+* Prevents any current or future work from completing.
+        
+`Cancel<public>()<transacts>:void`
 
-        # Concurrently resumes the tasks that were suspended by `Await` calls before this
-        # call to `Signal`.
-        # 
-        # Tasks are resumed in the order they were suspended. Each task will perform as
-        # much work as it can until it encounters a blocking call, whereupon it will
-        # transfer control to the next suspended task.
-        Signal<native><override>(Val:t):void
+# disposable 
 
-    # A *recurring*, successively signaled event allowing a simple mechanism to coordinate
-    # between concurrent tasks.
-    event<public>()<computes> := event(tuple())
+* Implemented by classes whose instances have limited lifetimes.
+    
+`disposable<native><public> := interface:`
 
-    # Returns the smallest `int` that is greater than or equal to `Val`.
-    # Fails if `not IsFinite(Val)`.
-    Ceil<native><public>(Val:float)<varies><decides>:int
+* Cleans up this object.
+        
+`Dispose<public>():void`
 
-    # Returns the largest `int` that is less than or equal to `Val`.
-    # Fails if `not IsFinite(Val)`.
-    Floor<native><public>(Val:float)<varies><decides>:int
+# err
 
-    # Returns `Val` rounded to the nearest `int`. When the fractional part of `Val` is `0.5`,
-    # rounds to the nearest *even* `int` (per the IEEE-754 default rounding mode).
-    # Fails if `not IsFinite(Val)`.
-    Round<native><public>(Val:float)<varies><decides>:int
+* Halts the Verse runtime with error `Message`.
+    
+`Err<native><public>(Message:[]char)<computes>:false`
 
-    # Returns the `int` that equals `Val` without the fractional part
-    # Fails if `not IsFinite(val)`.
-    Int<native><public>(Val:float)<varies><decides>:int
+# event
 
-    # Makes a `string` representation of `Val`.
-    ToString<native><public>(Val:float)<varies>:[]char
+* A *recurring*, successively signaled parametric `event` with a `payload` allowing a simple mechanism to coordinate between concurrent tasks:
 
-    # Makes a printable `string` representation of `Val`.
-    ToString<native><public>(Val:int)<computes>:[]char
+* `Await` suspends tasks to wait on this `event`,
 
-    # Implemented by classes whose instances can become invalid at runtime.
-    invalidatable<native><public> := interface(disposable):
-        # Succeeds if this object is still valid.
-        IsValid<public>()<transacts><decides>:void
+* another task `Signal`s this `event` and resumes the suspended tasks in FIFO order.
+    
+`event<native><public>(t:type)<computes> := class(signalable(t), awaitable(t)):`
 
-    # A parametric interface combining `awaitable` and `subscribable`.
-    listenable<public>(payload:type)<computes> := interface(awaitable(payload), subscribable(payload)):
+* Suspends the current task until another task calls `Signal`. If called during another invocation of `Signal`, the the task will still suspend and resume during the next call to `Signal`.
+        
+`Await<native><override>()<suspends>:t`
 
-    # A parameterless interface combining `awaitable` and `subscribable`.
-    listenable<public>()<computes> := listenable(tuple())
+* Concurrently resumes the tasks that were suspended by `Await` calls before this call to `Signal`.
 
-    # Used for message localization.
-    locale<native><public> := struct<computes><epic_internal>:
+## signal         
 
-    # A localizable text message.
-    message<native><public> := class<computes><epic_internal>:
+* Tasks are resumed in the order they were suspended. Each task will perform as much work as it can until it encounters a blocking call, whereupon it will transfer control to the next suspended task.
+        
+`Signal<native><override>(Val:t):void`
 
-    # Makes a `string` by localizing `Message` based on the current `locale`.
-    Localize<native_callable><public>(Message:message)<varies>:[]char = external {}
+* A *recurring*, successively signaled event allowing a simple mechanism to coordinate between concurrent tasks.
+    
+`event<public>()<computes> := event(tuple())`
 
-    localizable_value<epic_internal> := interface:
+# Ceil
 
-    localizable_string<epic_internal> := class<computes><internal>(localizable_value):
+* Returns the smallest `int` that is greater than or equal to `Val`.
 
-    MakeLocalizableValue<epic_internal>(V:[]char)<computes>:localizable_string = external {}
+* Fails if `not IsFinite(Val)`.
+    
+`Ceil<native><public>(Val:float)<varies><decides>:int`
 
-    localizable_int<epic_internal> := class<computes><internal>(localizable_value):
+# Floor
 
-    MakeLocalizableValue<epic_internal>(V:int)<computes>:localizable_int = external {}
+* Returns the largest `int` that is less than or equal to `Val`.
 
-    localizable_float<epic_internal> := class<computes><internal>(localizable_value):
+* Fails if `not IsFinite(Val)`.
+    
+`Floor<native><public>(Val:float)<varies><decides>:int`
 
-    MakeLocalizableValue<epic_internal>(V:float)<computes>:localizable_float = external {}
+# Round
 
-    MakeMessageInternal<native><epic_internal>(K:[]char, D:[]char, S:[[]char]localizable_value)<converges>:message
+* Returns `Val` rounded to the nearest `int`. When the fractional part of `Val` is `0.5`,
 
-    # Pi, the ratio of the circumference of a circle to its diameter.
-    PiFloat<public>:float = external {}
+* rounds to the nearest *even* `int` (per the IEEE-754 default rounding mode).
 
-    # Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings.
-    # Returns the median of `Val`, `A`, and `B`, such that comparisons with `NaN` operate as if `NaN > +Inf`.
-    Clamp<public>(Val:float, A:float, B:float)<computes>:float = external {}
+* Fails if `not IsFinite(Val)`.
+    
+`Round<native><public>(Val:float)<varies><decides>:int`
+
+# Int
+
+* Returns the `int` that equals `Val` without the fractional part
+
+* Fails if `not IsFinite(val)`.
+    
+`Int<native><public>(Val:float)<varies><decides>:int`
+
+# ToString
+
+* Makes a `string` representation of `Val`.
+    
+`ToString<native><public>(Val:float)<varies>:[]char`
+
+* Makes a printable `string` representation of `Val`.
+    
+`ToString<native><public>(Val:int)<computes>:[]char`
+
+# IsValid
+
+* Implemented by classes whose instances can become invalid at runtime.
+    
+`invalidatable<native><public> := interface(disposable):`
+
+* Succeeds if this object is still valid.
+        
+`IsValid<public>()<transacts><decides>:void`
+
+# listenable
+
+* A parametric interface combining `awaitable` and `subscribable`.
+    
+`listenable<public>(payload:type)<computes> := interface(awaitable(payload), subscribable(payload)):`
+
+* A parameterless interface combining `awaitable` and `subscribable`.
+    
+`listenable<public>()<computes> := listenable(tuple())`
+
+# message localization
+
+* Used for message localization.
+    
+`locale<native><public> := struct<computes><epic_internal>:`
+
+* A localizable text message.
+    
+`message<native><public> := class<computes><epic_internal>:`
+
+* Makes a `string` by localizing `Message` based on the current `locale`.
+    
+`Localize<native_callable><public>(Message:message)<varies>:[]char = external {}`
+
+`localizable_value<epic_internal> := interface:`
+
+    
+`localizable_string<epic_internal> := class<computes><internal>(localizable_value):`
+
+    
+`MakeLocalizableValue<epic_internal>(V:[]char)<computes>:localizable_string = external {}`
+
+    
+`localizable_int<epic_internal> := class<computes><internal>(localizable_value):`
+
+    
+`MakeLocalizableValue<epic_internal>(V:int)<computes>:localizable_int = external {}`
+
+    
+`localizable_float<epic_internal> := class<computes><internal>(localizable_value):`
+
+    
+`MakeLocalizableValue<epic_internal>(V:float)<computes>:localizable_float = external {}`
+
+    
+`MakeMessageInternal<native><epic_internal>(K:[]char, D:[]char, S:[[]char]localizable_value)<converges>:message`
+
+# pi
+
+* Pi, the ratio of the circumference of a circle to its diameter.
+    
+`PiFloat<public>:float = external {}`
+
+## clamp
+
+* Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings.
+* Returns the median of `Val`, `A`, and `B`, such that comparisons with `NaN` operate as if `NaN > +Inf`.
+    
+`Clamp<public>(Val:float, A:float, B:float)<computes>:float = external {}`
 
     # Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings.
     # Returns the median of `Val`, `A`, and `B`.
