@@ -5661,100 +5661,126 @@
 
 
 
->         # Result of a PlayAndAwait request.
->         play_animation_result<native><public> := enum:
->             # The animation completed successfully.
->             Completed
->             # The animation was interrupted whilst playing.
->             Interrupted
->             # The animation encountered an error during initialization or whilst playing.
->             Error
+`play_animation_result<native><public> := enum:`
+            
 
->         # An interface for playing an animation on an object.
->         play_animation_controller<native><public> := interface<epic_internal>:
->             # Play an animation sequence.
->             PlayAndAwait<public>(AnimationSequence:animation_sequence, ?PlayRate:float = external {}, ?StartPositionSeconds:float = external {}, ?BlendInTime:float = external {}, ?BlendOutTime:float = external {})<suspends>:play_animation_result
+* The animation completed successfully.
+`Completed`
 
->             # Start an animation sequence and obtain an instance to query and manipulate.
->             Play<public>(AnimationSequence:animation_sequence, ?PlayRate:float = external {}, ?StartPositionSeconds:float = external {}, ?BlendInTime:float = external {}, ?BlendOutTime:float = external {}):play_animation_instance
+* The animation was interrupted whilst playing.
+`Interrupted`
 
->         # An animation instance created from play_animation_controller.Play that can be queried and manipulated.
->         play_animation_instance<native><public> := class<epic_internal>:
->             # Returns the state of the animation playback.
->             GetState<native><public>()<transacts>:play_animation_state
+* The animation encountered an error during initialization or whilst playing.
+`Error`
 
->             # Stops the animation.
->             Stop<native><public>():void
+* An interface for playing an animation on an object.
+`play_animation_controller<native><public> := interface<epic_internal>:`
 
->             # Event triggered when the animation is completed.
->             CompletedEvent<native><public>:listenable(tuple()) = external {}
+* Play an animation sequence.
+`PlayAndAwait<public>(AnimationSequence:animation_sequence, ?PlayRate:float = external {}, ?StartPositionSeconds:float = external {}, ?BlendInTime:float = external {}, ?BlendOutTime:float = external {})<suspends>:play_animation_result`
 
->             # Event triggered when the animation is interrupted.
->             InterruptedEvent<native><public>:listenable(tuple()) = external {}
+* Start an animation sequence and obtain an instance to query and manipulate.
+`Play<public>(AnimationSequence:animation_sequence, ?PlayRate:float = external {}, ?StartPositionSeconds:float = external {}, ?BlendInTime:float = external {}, ?BlendOutTime:float = external {}):play_animation_instance`
 
->             # Event triggered when the animation has finished to blend out.
->             BlendedInEvent<native><public>:listenable(tuple()) = external {}
+* An animation instance created from play_animation_controller.Play that can be queried and manipulated.
+`play_animation_instance<native><public> := class<epic_internal>:`
 
->             # Event triggered when the animation is beginning to blend out.
->             BlendingOutEvent<native><public>:listenable(tuple()) = external {}
+* Returns the state of the animation playback.
+`GetState<native><public>()<transacts>:play_animation_state`
 
->             # Helper function that waits for the animation to complete or be interrupted.
->             Await<public>()<suspends>:play_animation_result = external {}
+* Stops the animation.
+`Stop<native><public>():void`
 
->             # Helper function that succeeds if the state is Playing, BlendingIn, or BlendingOut.
-             IsPlaying<public>()<transacts><decides>:void = external {}
-         # The potential states of a play animation instance.
-         play_animation_state<native><public> := enum:
-             # The animation is blending in.
-             BlendingIn
-             # The animation has blended in, is playing, and has not begun blending out.
-             Playing
-             # The animation is playing and is blending out.
-             BlendingOut
-             # The animation completed successfully.
-             Completed
-             # The animation was stopped internally.
-             Stopped
-             # The animation was interrupted externally.
-             Interrupted
-             # An error occurred at creation or during playback.
-             Error
+* Event triggered when the animation is completed.
+`CompletedEvent<native><public>:listenable(tuple()) = external {}`
 
-         # Get the play_animation_controller for the specified character.
-         (InCharacter:fort_character).GetPlayAnimationController<native><public>()<transacts><decides>:play_animation_controller
+* Event triggered when the animation is interrupted.
+`InterruptedEvent<native><public>:listenable(tuple()) = external {}`
 
- # Module import path: /Fortnite.com/AI
- AI<public> := module:
-     focus_interface<native><public> := interface<epic_internal>:
-         # Look At specified location. Will never complete unless interrupted.
-         MaintainFocus<public>(Location:vector3)<suspends>:void
+* Event triggered when the animation has finished to blend out.
+`BlendedInEvent<native><public>:listenable(tuple()) = external {}`
 
-         # Look At specified Agent. Will never complete unless interrupted.
-         MaintainFocus<public>(Agent:agent)<suspends>:void
+* Event triggered when the animation is beginning to blend out.
+`BlendingOutEvent<native><public>:listenable(tuple()) = external {}`
 
-     # Get the focus_interface interface for the specified character.
-     (InCharacter:fort_character).GetFocusInterface<native><public>()<transacts><decides>:focus_interface
-     fort_leashable<native><public> := interface<epic_internal>:
-         # Set custom leash position.
-         #  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
-         #  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
-         SetLeashPosition<public>(Location:vector3, InnerRadius:float, OuterRadius:float):void
+* Helper function that waits for the animation to complete or be interrupted.
+`Await<public>()<suspends>:play_animation_result = external {}`
 
-         # Set the agent to be the new center of the leash.
-         #  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
-         #  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
-         SetLeashAgent<public>(Agent:agent, InnerRadius:float, OuterRadius:float):void
+* Helper function that succeeds if the state is Playing, BlendingIn, or BlendingOut.
+`IsPlaying<public>()<transacts><decides>:void = external {}`
 
-         # Removes the current leash.
-         ClearLeash<public>():void
+* The potential states of a play animation instance.
+`play_animation_state<native><public> := enum:`
 
-     # Get the current fort_leashable interface for the specified character.
-     (InCharacter:fort_character).GetFortLeashable<native><public>()<transacts><decides>:fort_leashable
+* The animation is blending in.
+             
+`BlendingIn`
 
-     navigation_target<native><public> := class<epic_internal>:
+* The animation has blended in, is playing, and has not begun blending out.
+             
+`Playing`
 
-     # Generate a navigation_target from any position
-     MakeNavigationTarget<constructor><native><public>(Position:vector3):navigation_target
+* The animation is playing and is blending out.
+
+`BlendingOut`
+             
+* The animation completed successfully.
+             
+`Completed`
+
+* The animation was stopped internally.
+             
+`Stopped`
+
+* The animation was interrupted externally.
+             
+`Interrupted`
+
+* An error occurred at creation or during playback.
+             
+`Error`
+
+* Get the play_animation_controller for the specified character.
+`(InCharacter:fort_character).GetPlayAnimationController<native><public>()<transacts><decides>:play_animation_controller`
+
+
+# AI
+
+* Module import path: /Fortnite.com/AI
+
+`AI<public> := module:`
+
+`focus_interface<native><public> := interface<epic_internal>:`
+* Look At specified location. Will never complete unless interrupted.
+`MaintainFocus<public>(Location:vector3)<suspends>:void`
+
+* Look At specified Agent. Will never complete unless interrupted.
+`MaintainFocus<public>(Agent:agent)<suspends>:void`
+
+* Get the focus_interface interface for the specified character.
+`(InCharacter:fort_character).GetFocusInterface<native><public>()<transacts><decides>:focus_interface
+     fort_leashable<native><public> := interface<epic_internal>:`
+
+* Set custom leash position.
+* 'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
+* 'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
+`SetLeashPosition<public>(Location:vector3, InnerRadius:float, OuterRadius:float):void`
+
+* Set the agent to be the new center of the leash.
+*  'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters).
+*  'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
+`SetLeashAgent<public>(Agent:agent, InnerRadius:float, OuterRadius:float):void`
+
+* Removes the current leash.
+`ClearLeash<public>():void`
+
+* Get the current fort_leashable interface for the specified character.
+`(InCharacter:fort_character).GetFortLeashable<native><public>()<transacts><decides>:fort_leashable`
+
+`navigation_target<native><public> := class<epic_internal>:`
+
+* Generate a navigation_target from any position
+`MakeNavigationTarget<constructor><native><public>(Position:vector3):navigation_target`
 
      # Generate a navigation_target from an agent
      MakeNavigationTarget<constructor><native><public>(Target:agent):navigation_target
