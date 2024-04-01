@@ -1,116 +1,169 @@
+# Simulation
 
+`Simulation<public> := module:`
 
-Simulation<public> := module:
-    # Module import path: /Verse.org/Simulation/Tags
-    Tags<public> := module:
-        # A single gameplay tag, which represents a hierarchical name of the form x.y that is registered in the GameplayTagsManager You can filter the gameplay tags displayed in the editor.
-        tag<native><public> := class<abstract>:
+# Tags
 
-        # A queryable collection of gameplay tags.
-        tag_view<native><public> := interface<epic_internal>:
-            # Determine if TagToCheck is present in this container, also checking against parent tags {"A.1"}.Has("A") will return True, {"A"}.Has("A.1") will return False If TagToCheck is not Valid it will always return False.
-            Has<public>(TagToCheck:tag)<transacts><decides>:void
+* Module import path: /Verse.org/Simulation/Tags
+    
+## tag
 
-            # Checks if this container contains ANY of the tags in the specified container, also checks against parent tags {"A.1"}.HasAny({"A","B"}) will return True, {"A"}.HasAny({"A.1","B"}) will return False If InTags is empty/invalid it will always return False.
-            HasAny<public>(InTags:[]tag)<transacts><decides>:void
+* A single gameplay tag, which represents a hierarchical name of the form x.y that is registered in the GameplayTagsManager You can filter the gameplay tags displayed in the editor.
 
-            # Checks if this container contains ALL of the tags in the specified container, also checks against parent tags {"A.1","B.1"}.HasAll({"A","B"}) will return True, {"A","B"}.HasAll({"A.1","B.1"}) will return False If InTags is empty/invalid it will always return True, because there were no failed checks.
-            HasAll<public>(InTags:[]tag)<transacts><decides>:void
+`tag<native><public> := class<abstract>:`
 
-        tag_search_sort_type<native><public> := enum:
-            Unsorted
-            Sorted
+## tag_view
 
-        # Advanced tag search criteria
-        tag_search_criteria<native><public> := class:
-            # Tags required to be on the object.
-            RequiredTags<native><public>:[]tag = external {}
+* A queryable collection of gameplay tags.
 
-            # Tags that are used if no required tags are specified. These are treated as if any of them will do.
-            PreferredTags<native><public>:[]tag = external {}
+`tag_view<native><public> := interface<epic_internal>:`
+            
+### Has
 
-            # Tags that may NOT be on the object. All items with these tags are excluded from the search.
-            ExclusionTags<native><public>:[]tag = external {}
+* Determine if TagToCheck is present in this container, also checking against parent tags {"A.1"}.Has("A") will return True, {"A"}.Has("A.1") will return False If TagToCheck is not Valid it will always return False.
+            
+`Has<public>(TagToCheck:tag)<transacts><decides>:void`
 
-            # Flag to request sorting the results by tag.
-            SortType<native><public>:tag_search_sort_type = external {}
+* Checks if this container contains ANY of the tags in the specified container, also checks against parent tags {"A.1"}.HasAny({"A","B"}) will return True, {"A"}.HasAny({"A.1","B"}) will return False If InTags is empty/invalid it will always return False.
+            
+`HasAny<public>(InTags:[]tag)<transacts><decides>:void`
 
-    @attribscope_class
-    @attribscope_struct
-    @attribscope_data
-    @customattribhandler
-    editable<public> := class(attribute):
+* Checks if this container contains ALL of the tags in the specified container, also checks against parent tags {"A.1","B.1"}.HasAll({"A","B"}) will return True, {"A","B"}.HasAll({"A.1","B.1"}) will return False If InTags is empty/invalid it will always return True, because there were no failed checks.
+            
+`HasAll<public>(InTags:[]tag)<transacts><decides>:void`
 
-    agent<native><public> := class<unique><epic_internal>:
+## tag_search        
 
-    player<native><public> := class<unique><epic_internal>(agent):
+`tag_search_sort_type<native><public> := enum:`
+            
+* `Unsorted`
+            
+* `Sorted`
 
-    # Waits specified number of seconds and then resumes. If `Seconds` = 0.0 then it waits until next tick/frame/update. If `Seconds` = Inf then it waits forever and only calls back if canceled - such as via `race`. If `Seconds` < 0.0 then it completes immediately and does not yield to other aysnc expressions.
-    # Waiting until the next update (0.0) is especially useful in a loop of a coroutine that needs to do some work every update and this yields to other coroutines so that it doesn't hog a processor's resources.
-    # Waiting forever (Inf) will have any expression that follows never be evaluated. Occasionally it is desireable to have a task never complete such as the last expression in a `race` subtask where the task must never win the race though it still may be canceled earlier.
-    # Immediately completing (less than 0) is useful when you want programmatic control over whether an expression yields or not.
-    Sleep<native><public>(Seconds:float)<suspends>:void
+* Advanced tag search criteria
+`tag_search_criteria<native><public> := class:`
+            
+* Tags required to be on the object.
+`RequiredTags<native><public>:[]tag = external {}`
 
-    # Get the seconds that have elapsed since the world began simulating
-    GetSimulationElapsedTime<native><public>()<transacts>:float
+* Tags that are used if no required tags are specified. These are treated as if any of them will do.
+`PreferredTags<native><public>:[]tag = external {}`
 
-    team<native><public> := class<unique><epic_internal>:
+* Tags that may NOT be on the object. All items with these tags are excluded from the search.
+`ExclusionTags<native><public>:[]tag = external {}`
+
+* Flag to request sorting the results by tag.
+            
+`SortType<native><public>:tag_search_sort_type = external {}`
+
+* `@attribscope_class`
+
+* `@attribscope_struct`
+
+* `@attribscope_data`
+
+* `@customattribhandler`
+    
+* `editable<public> := class(attribute):`
+
+* `agent<native><public> := class<unique><epic_internal>:`
+
+* `player<native><public> := class<unique><epic_internal>(agent):`
+
+## sleep
+
+* Waits specified number of seconds and then resumes. If `Seconds` = 0.0 then it waits until next tick/frame/update. If `Seconds` = Inf then it waits forever and only calls back if canceled - such as via `race`. If `Seconds` < 0.0 then it completes immediately and does not yield to other aysnc expressions.
+* Waiting until the next update (0.0) is especially useful in a loop of a coroutine that needs to do some work every update and this yields to other coroutines so that it doesn't hog a processor's resources.
+* Waiting forever (Inf) will have any expression that follows never be evaluated. Occasionally it is desireable to have a task never complete such as the last expression in a `race` subtask where the task must never win the race though it still may be canceled earlier.
+* Immediately completing (less than 0) is useful when you want programmatic control over whether an expression yields or not.
+    
+`Sleep<native><public>(Seconds:float)<suspends>:void`
+
+* Get the seconds that have elapsed since the world began simulating
+    
+`GetSimulationElapsedTime<native><public>()<transacts>:float`
+
+    
+`team<native><public> := class<unique><epic_internal>:`
 
 # Module import path: /Verse.org/Assets
 Assets<public> := module:
 
-using {/Verse.org/Colors}
-using {/Verse.org/Concurrency}
-# Module import path: /Verse.org/Verse
-Verse<public> := module:
-    # Makes a flattened `array` by concatenating the elements of `Arrays`.
-    Concatenate<public>(Arrays:[][]t where t:type)<computes>:[]t = external {}
+# array
 
-    # Makes an `array` containing `Input`'s elements from `StartIndex` to `StopIndex-1`.
-    # Fails unless `0 <= StartIndex <= StopIndex <= Input.Length`.
-    (Input:[]t where t:type).Slice<public>(StartIndex:int, StopIndex:int)<computes><decides>:[]t = external {}
+* Module import path: /Verse.org/Verse
 
-    # Makes an `array` containing `Input`'s elements from `StartIndex` to `Input.Length-1`.
-    # Succeeds if `0 <= StartIndex <= Input.Length`.
-    (Input:[]t where t:type).Slice<public>(StartIndex:int)<computes><decides>:[]t = external {}
+`Verse<public> := module:`
 
-    # Makes an `array` by inserting `ElementsToInsert` into `Input` such that the first element of `ElementsToInsert` is at `InsertionIndex`.
-    (Input:[]t where t:type).Insert<public>(InsertionIndex:int, ElementsToInsert:[]t)<computes><decides>:[]t = external {}
+* Makes a flattened `array` by concatenating the elements of `Arrays`.
+    
+`Concatenate<public>(Arrays:[][]t where t:type)<computes>:[]t = external {}`
 
-    # Makes an `array` by removing the element at `IndexToRemove` from `Input`.
-    # Succeeds if `0 <= IndexToRemove <= Input.Length-1`.
-    (Input:[]t where t:type).RemoveElement<public>(IndexToRemove:int)<computes><decides>:[]t = external {}
+* Makes an `array` containing `Input`'s elements from `StartIndex` to `StopIndex-1`.
 
-    # Makes an `array` by removing the element at the lowest index that equals `ElementToRemove` from `Input`.
-    # Fails if `Input` did not contain any instances of `ElementToRemove`.
-    (Input:[]t where t:subtype(comparable)).RemoveFirstElement<public>(ElementToRemove:t)<computes><decides>:[]t = external {}
+* Fails unless `0 <= StartIndex <= StopIndex <= Input.Length`.
 
-    # Makes an `array` by removing all elements that equal `ElementToRemove` from `Input`.
-    (Input:[]t where t:subtype(comparable)).RemoveAllElements<public>(ElementToRemove:t)<computes>:[]t = external {}
+`(Input:[]t where t:type).Slice<public>(StartIndex:int, StopIndex:int)<computes><decides>:[]t = external {}`
 
-    # Makes an `array` by replacing the element at `IndexToReplace` with `ElementToReplaceWith` in `Input`.
-    # Succeeds if `0 <= IndexToReplace <= Input.Length-1`.
-    (Input:[]t where t:type).ReplaceElement<public>(IndexToReplace:int, ElementToReplaceWith:t)<computes><decides>:[]t = external {}
+* Makes an `array` containing `Input`'s elements from `StartIndex` to `Input.Length-1`.
 
-    # Makes an `array` by replacing the element at the lowest index that equals `ElementToReplace` with `ElementToReplaceWith` in `Input`.
-    # Fails if `Input` did not contain any instances of `ElementToReplace`.
-    (Input:[]t where t:subtype(comparable)).ReplaceFirstElement<public>(ElementToReplace:t, ElementToReplaceWith:t)<computes><decides>:[]t = external {}
+* Succeeds if `0 <= StartIndex <= Input.Length`.
+    
+`(Input:[]t where t:type).Slice<public>(StartIndex:int)<computes><decides>:[]t = external {}`
 
-    # Makes an `array` by replacing all elements that equal `ElementToReplace` with `ElementToReplaceWith` in `Input`.
-    (Input:[]t where t:subtype(comparable)).ReplaceAllElements<public>(ElementToReplace:t, ElementToReplaceWith:t)<computes>:[]t = external {}
+* Makes an `array` by inserting `ElementsToInsert` into `Input` such that the first element of `ElementsToInsert` is at `InsertionIndex`.
+    
+`(Input:[]t where t:type).Insert<public>(InsertionIndex:int, ElementsToInsert:[]t)<computes><decides>:[]t = external {}`
 
-    # Makes an `array` by replacing all ranges of elements that equal `ElementsToReplace` with `Replacement` in `Input`.
-    # When there are multiple overlapping instances of `ElementsToReplace` in `Input`, only the position with the lowest
-    # index is replaced.
-    (Input:[]t where t:subtype(comparable)).ReplaceAll<public>(ElementsToReplace:[]t, Replacement:[]t)<transacts>:[]t = external {}
+* Makes an `array` by removing the element at `IndexToRemove` from `Input`.
 
-    # Makes an `array` by removing `Input`'s elements from `StartIndex` to `StopIndex-1`.
-    # Succeeds if `0 <= StartIndex <= StopIndex <= Input.Length`.
-    (Input:[]t where t:type).Remove<public>(StartIndex:int, StopIndex:int)<computes><decides>:[]t = external {}
+* Succeeds if `0 <= IndexToRemove <= Input.Length-1`.
+    
+`(Input:[]t where t:type).RemoveElement<public>(IndexToRemove:int)<computes><decides>:[]t = external {}`
 
-    # Returns the first index whose element in `Input` equals `ElementToFind`.
-    # Fails if ElementToFind does not exist in the array.
-    (Input:[]t where t:subtype(comparable)).Find<public>(ElementToFind:t)<computes><decides>:int = external {}
+* Makes an `array` by removing the element at the lowest index that equals `ElementToRemove` from `Input`.
+
+* Fails if `Input` did not contain any instances of `ElementToRemove`.
+    
+`(Input:[]t where t:subtype(comparable)).RemoveFirstElement<public>(ElementToRemove:t)<computes><decides>:[]t = external {}`
+
+* Makes an `array` by removing all elements that equal `ElementToRemove` from `Input`.
+    
+`(Input:[]t where t:subtype(comparable)).RemoveAllElements<public>(ElementToRemove:t)<computes>:[]t = external {}`
+
+* Makes an `array` by replacing the element at `IndexToReplace` with `ElementToReplaceWith` in `Input`.
+
+* Succeeds if `0 <= IndexToReplace <= Input.Length-1`.
+    
+`(Input:[]t where t:type).ReplaceElement<public>(IndexToReplace:int, ElementToReplaceWith:t)<computes><decides>:[]t = external {}`
+
+* Makes an `array` by replacing the element at the lowest index that equals `ElementToReplace` with `ElementToReplaceWith` in `Input`.
+
+* Fails if `Input` did not contain any instances of `ElementToReplace`.
+    
+`(Input:[]t where t:subtype(comparable)).ReplaceFirstElement<public>(ElementToReplace:t, ElementToReplaceWith:t)<computes><decides>:[]t = external {}`
+
+* Makes an `array` by replacing all elements that equal `ElementToReplace` with `ElementToReplaceWith` in `Input`.
+    
+`(Input:[]t where t:subtype(comparable)).ReplaceAllElements<public>(ElementToReplace:t, ElementToReplaceWith:t)<computes>:[]t = external {}`
+
+* Makes an `array` by replacing all ranges of elements that equal `ElementsToReplace` with `Replacement` in `Input`.
+
+* When there are multiple overlapping instances of `ElementsToReplace` in `Input`, only the position with the lowest index is replaced.
+    
+`(Input:[]t where t:subtype(comparable)).ReplaceAll<public>(ElementsToReplace:[]t, Replacement:[]t)<transacts>:[]t = external {}`
+
+* Makes an `array` by removing `Input`'s elements from `StartIndex` to `StopIndex-1`.
+
+* Succeeds if `0 <= StartIndex <= StopIndex <= Input.Length`.
+    
+`(Input:[]t where t:type).Remove<public>(StartIndex:int, StopIndex:int)<computes><decides>:[]t = external {}`
+
+* Returns the first index whose element in `Input` equals `ElementToFind`.
+
+* Fails if ElementToFind does not exist in the array.
+    
+`(Input:[]t where t:subtype(comparable)).Find<public>(ElementToFind:t)<computes><decides>:int = external {}`
 
     # Implemented by classes that allow users to cancel an operation. For example, calling
     # `subscribable.Subscribe` with a callback returns a `cancelable` object. Calling `Cancel`
