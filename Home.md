@@ -60,13 +60,13 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ###    [ai](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ai)
 
-## [11. Unreal Engine Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest)
+## [11. Unreal Engine Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest)
 
-###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#ui)
+###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest#ui)
 
-###    [diagnostics](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#diagnostics)
+###    [diagnostics](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest#diagnostics)
 
-###    [SpatialMath](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#spatialmath)
+###    [SpatialMath](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest#spatialmath)
 
 ## [12. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Verse-Digest)
 
