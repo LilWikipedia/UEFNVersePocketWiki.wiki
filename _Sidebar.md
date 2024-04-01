@@ -1,6 +1,9 @@
 [Home](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki)
 
+
 [Importing Expressions or Modules](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Importing-Expressions-or-Modules)
+
+## Syntax
 
 1. [Common Naming Patterns](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/1.-Common-Naming-Patterns)
 2. [Names](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/2.-Names)
@@ -12,9 +15,13 @@
 8. [Concurrency](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/8.-Concurrency)
 9. [Attributes](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/9.-Attributes)
 
+## API
+
 10. [Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest)
 11. [Unreal Engine Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest)
 12. [Verse Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest)
+
+## More Resources
 
 13. [Verse Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
 14. [Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
