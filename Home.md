@@ -38,6 +38,28 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ui)
 
+###    [creative_devices](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#creative_devices)
+
+###    [vehicles](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#vehicles)
+
+###    [teams](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#teams)
+
+###    [playspaces](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#playspaces)
+
+###    [game](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#game)
+
+###    [fortplayerutilities](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#fortplayerutilities)
+
+###    [characters](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#characters)
+
+###    [building](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#building)
+
+###    [assets](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#assets)
+
+###    [animation](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#animation)
+
+###    [ai](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ai)
+
 ## [2. Unreal Engine Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest)
 
 ## [3. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Verse-Digest)
