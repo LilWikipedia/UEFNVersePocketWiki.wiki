@@ -62,6 +62,12 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ## [2. Unreal Engine Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest)
 
+###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#ui)
+
+###    [diagnostics](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#diagnostics)
+
+###    [SpatialMath](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#spatialmath)
+
 ## [3. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Verse-Digest)
 
 ***
