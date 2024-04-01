@@ -34,31 +34,31 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 ***
 # API
 
-## [10. Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest)
+## [10. Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest)
 
-###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ui)
+###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#ui)
 
-###    [creative_devices](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#creative_devices)
+###    [creative_devices](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#creative_devices)
 
-###    [vehicles](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#vehicles)
+###    [vehicles](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#vehicles)
 
-###    [teams](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#teams)
+###    [teams](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#teams)
 
-###    [playspaces](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#playspaces)
+###    [playspaces](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#playspaces)
 
-###    [game](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#game)
+###    [game](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#game)
 
-###    [fortplayerutilities](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#fortplayerutilities)
+###    [fortplayerutilities](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#fortplayerutilities)
 
-###    [characters](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#characters)
+###    [characters](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#characters)
 
-###    [building](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#building)
+###    [building](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#building)
 
-###    [assets](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#assets)
+###    [assets](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#assets)
 
-###    [animation](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#animation)
+###    [animation](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#animation)
 
-###    [ai](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ai)
+###    [ai](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/10.-Fortnite-Digest#ai)
 
 ## [11. Unreal Engine Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest)
 
@@ -68,7 +68,7 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ###    [SpatialMath](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/11.-Unreal-Engine-Digest#spatialmath)
 
-## [12. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Verse-Digest)
+## [12. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest)
 
 ***
 
