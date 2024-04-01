@@ -902,219 +902,241 @@
 
 * A combination of scale, rotation, and translation, applied in that order.
 `transform<native><public> := struct<concrete><computes>:`
-            @editable
-            # The scale of this `transform`.
-            Scale<native><public>:vector3 = external {}
 
-            @editable
-            # The rotation of this `transform`.
-            Rotation<native><public>:rotation = external {}
+* @editable
 
-            @editable
-            # The location of this `transform`.
-            Translation<native><public>:vector3 = external {}
+* The scale of this `transform`.
+            
+`Scale<native><public>:vector3 = external {}`
 
-        # Makes a `vector3` by applying `InTransform` to `InVector`.
-        TransformVector<native><public>(InTransform:transform, InVector:vector3)<varies>:vector3
+* @editable
 
-        # Makes a `vector3` by applying `InTransform` to `InVector` without applying `InTransform.Scale`.
-        TransformVectorNoScale<native><public>(InTransform:transform, InVector:vector3)<varies>:vector3
+* The rotation of this `transform`.
+            
+`Rotation<native><public>:rotation = external {}`
 
-        # 2-dimensional vector with `float` components.
-        vector2<native><public> := struct<concrete><computes><persistable>:
-            @editable
-            X<native><public>:float = external {}
+* @editable
 
-            @editable
-            Y<native><public>:float = external {}
+* The location of this `transform`.
+            
+`Translation<native><public>:vector3 = external {}`
 
-        # Makes a `vector2` by inverting the `SurfaceNormal` component of `Direction`.
-        # Fails if `not SurfaceNormal.MakeUnitVector[]`.
-        ReflectVector<native><public>(Direction:vector2, SurfaceNormal:vector2)<varies><decides>:vector2
+## vector
 
-        # Returns the dot product of `V1` and `V2`.
-        DotProduct<native><public>(V1:vector2, V2:vector2)<varies>:float
+* Makes a `vector3` by applying `InTransform` to `InVector`.
+`TransformVector<native><public>(InTransform:transform, InVector:vector3)<varies>:vector3`
 
-        # Returns the Euclidean distance between `V1` and `V2`.
-        Distance<native><public>(V1:vector2, V2:vector2)<varies>:float
+* Makes a `vector3` by applying `InTransform` to `InVector` without applying `InTransform.Scale`.
+`TransformVectorNoScale<native><public>(InTransform:transform, InVector:vector3)<varies>:vector3`
 
-        # Returns the squared Euclidean distance between `V1` and `V2`.
-        DistanceSquared<native><public>(V1:vector2, V2:vector2)<varies>:float
+* 2-dimensional vector with `float` components.
+`vector2<native><public> := struct<concrete><computes><persistable>:`
+            
+* @editable
+            
+`X<native><public>:float = external {}`
 
-        # Makes a unit length `vector3` pointing in the same direction of `V`.
-        # Fails if `V.IsAlmostZero[] or not V.IsFinite[]`.
-        (V:vector2).MakeUnitVector<native><public>()<varies><decides>:vector2
+* @editable
+            
+`Y<native><public>:float = external {}`
 
-        # Returns the length of `V`.
-        (V:vector2).Length<public>()<varies>:float = external {}
+* Makes a `vector2` by inverting the `SurfaceNormal` component of `Direction`.
+* Fails if `not SurfaceNormal.MakeUnitVector[]`.
+        
+`ReflectVector<native><public>(Direction:vector2, SurfaceNormal:vector2)<varies><decides>:vector2`
 
-        # Returns the squared length of `V`.
-        (V:vector2).LengthSquared<public>()<varies>:float = external {}
+* Returns the dot product of `V1` and `V2`.
+`DotProduct<native><public>(V1:vector2, V2:vector2)<varies>:float`
 
-        # Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite.
-        # Returns `From*(1 - Parameter) + To*Parameter`.
-        Lerp<public>(From:vector2, To:vector2, Parameter:float)<varies>:vector2 = external {}
+* Returns the Euclidean distance between `V1` and `V2`.
+`Distance<native><public>(V1:vector2, V2:vector2)<varies>:float`
 
-        # Makes a `string` representation of `V`.
-        ToString<native><public>(V:vector2)<varies>:string
+* Returns the squared Euclidean distance between `V1` and `V2`.
+`DistanceSquared<native><public>(V1:vector2, V2:vector2)<varies>:float`
 
-        # Makes a `vector2` by inverting the signs of `Operand`.
-        prefix'-'<public>(Operand:vector2)<computes>:vector2 = external {}
+* Makes a unit length `vector3` pointing in the same direction of `V`.
+* Fails if `V.IsAlmostZero[] or not V.IsFinite[]`.
+`(V:vector2).MakeUnitVector<native><public>()<varies><decides>:vector2`
 
-        # Makes a `vector2` by component-wise addition of `Left` and `Right`.
-        operator'+'<public>(Left:vector2, Right:vector2)<computes>:vector2 = external {}
+* Returns the length of `V`.
+`(V:vector2).Length<public>()<varies>:float = external {}`
 
-        # Makes a `vector2` by component-wise subtraction of `Right` from `Left`.
-        operator'-'<public>(Left:vector2, Right:vector2)<computes>:vector2 = external {}
+* Returns the squared length of `V`.
+`(V:vector2).LengthSquared<public>()<varies>:float = external {}`
 
-        # Makes a `vector2` by component-wise multiplication of `Left` and `Right`.
-        operator'*'<public>(Left:vector2, Right:float)<computes>:vector2 = external {}
+* Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite.
+* Returns `From*(1 - Parameter) + To*Parameter`.
+`Lerp<public>(From:vector2, To:vector2, Parameter:float)<varies>:vector2 = external {}`
 
-        # Makes a `vector2` by multiplying the components of `Right` by `Left`.
-        operator'*'<public>(Left:float, Right:vector2)<computes>:vector2 = external {}
+* Makes a `string` representation of `V`.
+`ToString<native><public>(V:vector2)<varies>:string`
 
-        # Makes a `vector2` by dividing the components of `Left` by `Right`.
-        operator'/'<public>(Left:vector2, Right:float)<computes>:vector2 = external {}
+* Makes a `vector2` by inverting the signs of `Operand`.
+`prefix'-'<public>(Operand:vector2)<computes>:vector2 = external {}`
 
-        # Makes a `vector2` by component-wise division of `Left` by `Right`.
-        operator'/'<public>(Left:vector2, Right:vector2)<computes>:vector2 = external {}
+* Makes a `vector2` by component-wise addition of `Left` and `Right`.
+`operator'+'<public>(Left:vector2, Right:vector2)<computes>:vector2 = external {}`
 
-        # Makes a `vector2` by converting the components of `V` to `float`s.
-        ToVector2<public>(V:vector2i)<transacts>:vector2 = external {}
+* Makes a `vector2` by component-wise subtraction of `Right` from `Left`.
+`operator'-'<public>(Left:vector2, Right:vector2)<computes>:vector2 = external {}`
 
-        # Returns `V` if all components are finite.
-        # Fails if any of the components are not finite.
-        (V:vector2).IsFinite<public>()<computes><decides>:vector2 = external {}
+* Makes a `vector2` by component-wise multiplication of `Left` and `Right`.
+`operator'*'<public>(Left:vector2, Right:float)<computes>:vector2 = external {}`
 
-        # Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
-        (V:vector2).IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides>:void = external {}
+* Makes a `vector2` by multiplying the components of `Right` by `Left`.
+`operator'*'<public>(Left:float, Right:vector2)<computes>:vector2 = external {}`
 
-        # Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
-        IsAlmostEqual<public>(V1:vector2, V2:vector2, AbsoluteTolerance:float)<computes><decides>:void = external {}
+* Makes a `vector2` by dividing the components of `Left` by `Right`.
+`operator'/'<public>(Left:vector2, Right:float)<computes>:vector2 = external {}`
 
-        # 2-dimensional vector with `int` components.
-        vector2i<native><public> := struct<concrete><computes><persistable>:
-            @editable
-            X<native><public>:int = external {}
+* Makes a `vector2` by component-wise division of `Left` by `Right`.
+`operator'/'<public>(Left:vector2, Right:vector2)<computes>:vector2 = external {}`
 
-            @editable
-            Y<native><public>:int = external {}
+* Makes a `vector2` by converting the components of `V` to `float`s.
+`ToVector2<public>(V:vector2i)<transacts>:vector2 = external {}`
 
-        # Returns the dot product of `V1` and `V2`.
-        DotProduct<public>(V1:vector2i, V2:vector2i)<computes>:int = external {}
+* Returns `V` if all components are finite.
+* Fails if any of the components are not finite.
+`(V:vector2).IsFinite<public>()<computes><decides>:vector2 = external {}`
 
-        # Makes a `vector2i` that is component-wise equal to `V1` and `V2`.
-        # Fails if any component of `V1` does not equal the corresponding component of `V2`.
-        Equals<public>(V1:vector2i, V2:vector2i)<computes><decides>:vector2i = external {}
+* Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
+`(V:vector2).IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides>:void = external {}`
 
-        # Makes a `string` representation of `V`.
-        ToString<native><public>(V:vector2i)<computes>:string
+* Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
+`IsAlmostEqual<public>(V1:vector2, V2:vector2, AbsoluteTolerance:float)<computes><decides>:void = external {}`
 
-        # Makes a `vector2i` by component-wise truncation of `V` to `ints`s.
-        ToVector2i<public>(V:vector2)<varies><decides>:vector2i = external {}
+* 2-dimensional vector with `int` components.
+`vector2i<native><public> := struct<concrete><computes><persistable>:`
+            
+* @editable
+            
+`X<native><public>:int = external {}`
 
-        # Makes a `vector2i` by inverting the signs of `Operand`.
-        prefix'-'<public>(Operand:vector2i)<computes>:vector2i = external {}
+* @editable
+            
+`Y<native><public>:int = external {}`
 
-        # Makes a `vector2i` by component-wise addition of `Left` and `Right`.
-        operator'+'<public>(Left:vector2i, Right:vector2i)<computes>:vector2i = external {}
+* Returns the dot product of `V1` and `V2`.
+`DotProduct<public>(V1:vector2i, V2:vector2i)<computes>:int = external {}`
 
-        # Makes a `vector2i` by component-wise subtraction of `Right` from `Left`.
-        operator'-'<public>(Left:vector2i, Right:vector2i)<computes>:vector2i = external {}
+* Makes a `vector2i` that is component-wise equal to `V1` and `V2`.
+* Fails if any component of `V1` does not equal the corresponding component of `V2`.
+`Equals<public>(V1:vector2i, V2:vector2i)<computes><decides>:vector2i = external {}`
 
-        # Makes a `vector2i` by multiplying the components of `Left` by `Right`.
-        operator'*'<public>(Left:vector2i, Right:int)<computes>:vector2i = external {}
+* Makes a `string` representation of `V`.
+`ToString<native><public>(V:vector2i)<computes>:string`
 
-        # Makes a `vector2i` by multiplying the components of `Right` by `Left`.
-        operator'*'<public>(Left:int, Right:vector2i)<computes>:vector2i = external {}
+* Makes a `vector2i` by component-wise truncation of `V` to `ints`s.
+`ToVector2i<public>(V:vector2)<varies><decides>:vector2i = external {}`
 
-        # 3-dimensional vector with `float` components.
-        vector3<native><public> := struct<concrete><computes><persistable>:
-            @editable
-            X<native><public>:float = external {}
+* Makes a `vector2i` by inverting the signs of `Operand`.
+`prefix'-'<public>(Operand:vector2i)<computes>:vector2i = external {}`
 
-            @editable
-            Y<native><public>:float = external {}
+* Makes a `vector2i` by component-wise addition of `Left` and `Right`.
+`operator'+'<public>(Left:vector2i, Right:vector2i)<computes>:vector2i = external {}`
 
-            @editable
-            Z<native><public>:float = external {}
+* Makes a `vector2i` by component-wise subtraction of `Right` from `Left`.
+`operator'-'<public>(Left:vector2i, Right:vector2i)<computes>:vector2i = external {}`
 
-        # Makes a `vector3` by inverting the `SurfaceNormal` component of `Direction`.
-        # Fails if `not SurfaceNormal.MakeUnitVector[]`.
-        ReflectVector<native><public>(Direction:vector3, SurfaceNormal:vector3)<varies><decides>:vector3
+* Makes a `vector2i` by multiplying the components of `Left` by `Right`.
+`operator'*'<public>(Left:vector2i, Right:int)<computes>:vector2i = external {}`
 
-        # Returns the dot product of `V1` and `V2`.
-        DotProduct<native><public>(V1:vector3, V2:vector3)<varies>:float
+* Makes a `vector2i` by multiplying the components of `Right` by `Left`.
+`operator'*'<public>(Left:int, Right:vector2i)<computes>:vector2i = external {}`
 
-        # Returns the cross product of `V1` and `V2`.
-        CrossProduct<native><public>(V1:vector3, V2:vector3)<varies>:vector3
+* 3-dimensional vector with `float` components.
+`vector3<native><public> := struct<concrete><computes><persistable>:`
+            
+* @editable
+            
+`X<native><public>:float = external {}`
 
-        # Returns the Euclidean distance between `V1` and `V2`.
-        Distance<native><public>(V1:vector3, V2:vector3)<varies>:float
+            
+* @editable
+            
+`Y<native><public>:float = external {}`
 
-        # Returns the squared Euclidean distance between `V1` and `V2`.
-        DistanceSquared<native><public>(V1:vector3, V2:vector3)<varies>:float
+            
+* @editable
+            
+`Z<native><public>:float = external {}`
 
-        # Returns the 2-D Euclidean distance between `V1` and `V2` by ignoring the difference in `Z`.
-        DistanceXY<native><public>(V1:vector3, V2:vector3)<varies>:float
+* Fails if `not SurfaceNormal.MakeUnitVector[]`.
+        
+`ReflectVector<native><public>(Direction:vector3, SurfaceNormal:vector3)<varies><decides>:vector3`
 
-        # Returns the squared 2-D Euclidean distance between `V1` and `V2` by ignoring their difference in `Z`.
-        DistanceSquaredXY<native><public>(V1:vector3, V2:vector3)<varies>:float
+* Returns the dot product of `V1` and `V2`.
+`DotProduct<native><public>(V1:vector3, V2:vector3)<varies>:float`
 
-        # Makes a unit length `vector3` pointing in the same direction of `V`.
-        # Fails if `V.IsAlmostZero[] or not V.IsFinite[]`.
-        (V:vector3).MakeUnitVector<native><public>()<varies><decides>:vector3
+* Returns the cross product of `V1` and `V2`.
+`CrossProduct<native><public>(V1:vector3, V2:vector3)<varies>:vector3`
 
-        # Makes a `string` representation of `V`.
-        ToString<native><public>(V:vector3)<varies>:string
+* Returns the Euclidean distance between `V1` and `V2`.
+`Distance<native><public>(V1:vector3, V2:vector3)<varies>:float`
 
-        # Returns the length of `V`.
-        (V:vector3).Length<public>()<varies>:float = external {}
+* Returns the squared Euclidean distance between `V1` and `V2`.
+`DistanceSquared<native><public>(V1:vector3, V2:vector3)<varies>:float`
 
-        # Returns the squared length of `V`.
-        (V:vector3).LengthSquared<public>()<computes>:float = external {}
+* Returns the 2-D Euclidean distance between `V1` and `V2` by ignoring the difference in `Z`.
+`DistanceXY<native><public>(V1:vector3, V2:vector3)<varies>:float`
 
-        # Returns the length of `V` as if `V.Z = 0.0`.
-        (V:vector3).LengthXY<public>()<varies>:float = external {}
+* Returns the squared 2-D Euclidean distance between `V1` and `V2` by ignoring their difference in `Z`.
+`DistanceSquaredXY<native><public>(V1:vector3, V2:vector3)<varies>:float`
 
-        # Returns the squared length of `V` as if `V.Z = 0.0`.
-        (V:vector3).LengthSquaredXY<public>()<varies>:float = external {}
+* Makes a unit length `vector3` pointing in the same direction of `V`.
+* Fails if `V.IsAlmostZero[] or not V.IsFinite[]`.
+`(V:vector3).MakeUnitVector<native><public>()<varies><decides>:vector3`
 
-        # Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite.
-        # Returns `From*(1 - Parameter) + To*Parameter`.
-        Lerp<public>(From:vector3, To:vector3, Parameter:float)<varies>:vector3 = external {}
+* Makes a `string` representation of `V`.
+`ToString<native><public>(V:vector3)<varies>:string`
 
-        # Makes a `vector3` by inverting the signs of `Operand`.
-        prefix'-'<public>(Operand:vector3)<computes>:vector3 = external {}
+* Returns the length of `V`.
+`(V:vector3).Length<public>()<varies>:float = external {}`
 
-        # Makes a `vector3` by component-wise addition of `Left` and `Right`.
-        operator'+'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}
+* Returns the squared length of `V`.
+`(V:vector3).LengthSquared<public>()<computes>:float = external {}`
 
-        # Makes a `vector3` by component-wise subtraction of `Right` from `Left`.
-        operator'-'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}
+* Returns the length of `V` as if `V.Z = 0.0`.
+`(V:vector3).LengthXY<public>()<varies>:float = external {}`
 
-        # Makes a `vector3` by component-wise multiplication of `Left` and `Right`.
-        operator'*'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}
+* Returns the squared length of `V` as if `V.Z = 0.0`.
+`(V:vector3).LengthSquaredXY<public>()<varies>:float = external {}`
 
-        # Makes a `vector3` by multiplying the components of `Left` by `Right`.
-        operator'*'<public>(Left:vector3, Right:float)<computes>:vector3 = external {}
+* Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite.
+* Returns `From*(1 - Parameter) + To*Parameter`.
+`Lerp<public>(From:vector3, To:vector3, Parameter:float)<varies>:vector3 = external {}`
 
-        # Makes a `vector3` by multiplying the components of `Right` by `Left`.
-        operator'*'<public>(Left:float, Right:vector3)<computes>:vector3 = external {}
+* Makes a `vector3` by inverting the signs of `Operand`.
+`prefix'-'<public>(Operand:vector3)<computes>:vector3 = external {}`
 
-        # Makes a `vector3` by dividing the components of `Left` by `Right`.
-        operator'/'<public>(Left:vector3, Right:float)<computes>:vector3 = external {}
+* Makes a `vector3` by component-wise addition of `Left` and `Right`.
+`operator'+'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}`
 
-        # Makes a `vector3` by component-wise division of `Left` by `Right`.
-        operator'/'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}
+* Makes a `vector3` by component-wise subtraction of `Right` from `Left`.
+`operator'-'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}`
 
-        # Returns `V` if all components are finite.
-        # Fails if any of the components are not finite.
-        (V:vector3).IsFinite<public>()<computes><decides>:vector3 = external {}
+* Makes a `vector3` by component-wise multiplication of `Left` and `Right`.
+`operator'*'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}`
 
-        # Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
-        (V:vector3).IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides>:void = external {}
+* Makes a `vector3` by multiplying the components of `Left` by `Right`.
+`operator'*'<public>(Left:vector3, Right:float)<computes>:vector3 = external {}`
 
-        # Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
-        IsAlmostEqual<public>(V1:vector3, V2:vector3, AbsoluteTolerance:float)<computes><decides>:void = external {}
+* Makes a `vector3` by multiplying the components of `Right` by `Left`.
+`operator'*'<public>(Left:float, Right:vector3)<computes>:vector3 = external {}`
+
+* Makes a `vector3` by dividing the components of `Left` by `Right`.
+`operator'/'<public>(Left:vector3, Right:float)<computes>:vector3 = external {}`
+
+* Makes a `vector3` by component-wise division of `Left` by `Right`.
+ `operator'/'<public>(Left:vector3, Right:vector3)<computes>:vector3 = external {}`
+
+* Returns `V` if all components are finite.
+* Fails if any of the components are not finite.
+`(V:vector3).IsFinite<public>()<computes><decides>:vector3 = external {}`
+
+* Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
+`(V:vector3).IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides>:void = external {}`
+
+* Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
+`IsAlmostEqual<public>(V1:vector3, V2:vector3, AbsoluteTolerance:float)<computes><decides>:void = external {}`
 
