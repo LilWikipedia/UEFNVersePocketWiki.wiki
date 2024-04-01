@@ -884,22 +884,24 @@
         
 `(Rotation:rotation).GetLocalRight<public>()<transacts>:vector3 = external {}
 
-        # Makes a unit `vector3` pointing in the local space *up* direction in world space coordinates.
-        # This is equivalent to: `RotateVector(Rotation, vector3{X:=0.0, Y:=0.0, Z:=1.0})`.
-        (Rotation:rotation).GetLocalUp<public>()<transacts>:vector3 = external {}
+* Makes a unit `vector3` pointing in the local space *up* direction in world space coordinates.
+* This is equivalent to: `RotateVector(Rotation, vector3{X:=0.0, Y:=0.0, Z:=1.0})`.
+`(Rotation:rotation).GetLocalUp<public>()<transacts>:vector3 = external {}`
 
-        # Makes a `string` representation of `rotation` in axis/degrees format with a left-handed sign convention.
-        # `ToString(MakeRotation(vector3{X:=1.0, Y:=0.0, Z:=0.0}, PiFloat/2.0))` produces the string: `"Axis: {x=1.000000,y=0.000000,z=0.000000} Angle: 90.000000"`.
-        ToString<native><public>(Rotation:rotation)<varies>:string
+* Makes a `string` representation of `rotation` in axis/degrees format with a left-handed sign convention.
+* `ToString(MakeRotation(vector3{X:=1.0, Y:=0.0, Z:=0.0}, PiFloat/2.0))` produces the string: `"Axis: {x=1.000000,y=0.000000,z=0.000000} Angle: 90.000000"`.
+`ToString<native><public>(Rotation:rotation)<varies>:string`
 
-        # Returns radians from `Degrees`.
-        DegreesToRadians<public>(Degrees:float)<varies>:float = external {}
+* Returns radians from `Degrees`.
+`DegreesToRadians<public>(Degrees:float)<varies>:float = external {}`
 
-        # Returns degrees from `Radians`.
-        RadiansToDegrees<public>(Radians:float)<varies>:float = external {}
+* Returns degrees from `Radians`.
+`RadiansToDegrees<public>(Radians:float)<varies>:float = external {}`
+## transform
 
-        # A combination of scale, rotation, and translation, applied in that order.
-        transform<native><public> := struct<concrete><computes>:
+
+* A combination of scale, rotation, and translation, applied in that order.
+`transform<native><public> := struct<concrete><computes>:`
             @editable
             # The scale of this `transform`.
             Scale<native><public>:vector3 = external {}
