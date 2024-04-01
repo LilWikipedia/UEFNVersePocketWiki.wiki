@@ -77,7 +77,7 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 ## [13. Verse Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
 ## [14. Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
 ## [15. Language Reference](https://dev.epicgames.com/documentation/en-us/uefn/verse-language-reference)
-## [16 Official API](https://dev.epicgames.com/documentation/en-us/uefn/verse-api)
+## [16. Official API](https://dev.epicgames.com/documentation/en-us/uefn/verse-api)
 ## [17. Verse Scripting](https://forums.unrealengine.com/tags/c/development-discussion/programming-scripting/148/fortnite/l/latest)
 
 ***
