@@ -34,7 +34,7 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 ***
 # API
 
-## [1. Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest)
+## [10. Fortnite Digest](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest)
 
 ###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ui)
 
@@ -60,7 +60,7 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ###    [ai](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Fortnite-Digest#ai)
 
-## [2. Unreal Engine Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest)
+## [11. Unreal Engine Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest)
 
 ###    [ui](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#ui)
 
@@ -68,16 +68,16 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ###    [SpatialMath](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Unreal-Engine-Digest#spatialmath)
 
-## [3. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Verse-Digest)
+## [12. Verse Digest w.i.p.](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/Verse-Digest)
 
 ***
 
 # More Resources
 
-## [1. Verse Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
-## [2. Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
-## [3. Language Reference](https://dev.epicgames.com/documentation/en-us/uefn/verse-language-reference)
-## [4. Official API](https://dev.epicgames.com/documentation/en-us/uefn/verse-api)
-## [5. Verse Scripting](https://forums.unrealengine.com/tags/c/development-discussion/programming-scripting/148/fortnite/l/latest)
+## [13. Verse Onboarding Guide](https://dev.epicgames.com/documentation/en-us/uefn/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite)
+## [14. Programming with Verse](https://dev.epicgames.com/documentation/en-us/uefn/learn-programming-with-verse-in-unreal-editor-for-fortnite)
+## [15. Language Reference](https://dev.epicgames.com/documentation/en-us/uefn/verse-language-reference)
+## [16 Official API](https://dev.epicgames.com/documentation/en-us/uefn/verse-api)
+## [17. Verse Scripting](https://forums.unrealengine.com/tags/c/development-discussion/programming-scripting/148/fortnite/l/latest)
 
 ***
