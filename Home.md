@@ -74,6 +74,16 @@ This is a project is just the Epic Games Uefn, and verse documentation rewritten
 
 ###    [Tags](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest#tags)
 
+###    [Functions, Methods, and Getters](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest#functions-methods-and-getters)
+
+###    [Colors](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest#colors)
+
+###    [NamedColors](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest#namedcolors)
+
+###    [Native](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest#native)
+
+###    [Concurrency](https://github.com/LilWikipedia/UEFNVersePocketWiki/wiki/12.-Verse-Digest#concurrency)
+
 ***
 
 # More Resources
